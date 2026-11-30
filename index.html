@@ -62,7 +62,12 @@ th{background:var(--paper);font-weight:700}
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;border-top:2px solid var(--line);padding-top:16px}
 .pn a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:500;background:var(--paper)}
 .pn a:focus-visible{outline:2px solid var(--blue)}
-.top{display:none}
+.tog{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;margin-bottom:14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--blue);font:500 15px Heebo,sans-serif;cursor:pointer}
+.tog:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap.collapsed{grid-template-columns:minmax(0,1fr)}
+.wrap.collapsed .idx{display:none}
+.wrap.collapsed article{margin-inline:auto}
+.wrap.collapsed .tog{position:sticky;top:12px;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.idx{position:static;max-height:none}.idx h3,.idx ol{display:none}.idx.searching ol,.idx.searching h3{display:block}}
 @media(max-width:600px){body{font-size:16px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){article:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
@@ -113,6 +118,7 @@ th{background:var(--paper);font-weight:700}
 </ol>
 </aside>
 <main id="main">
+<button class="tog" id="tog" type="button" aria-controls="idx" aria-expanded="true">☰ הסתר אינדקס</button>
 <article id="s51" data-n="51" hidden>
 <header class="ah"><p class="kick">מלבן · יחידה 51</p><h1>מלבן – את מה אסור לכבס</h1>
 <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/51-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
@@ -1178,6 +1184,10 @@ q.addEventListener('input',()=>{const v=q.value.trim();idx.classList.toggle('sea
 document.querySelectorAll('.idx li').forEach(li=>{const id=li.querySelector('a').getAttribute('href').slice(1);const ok=!v||texts[id].includes(v);li.hidden=!ok;if(ok)any=true});
 document.querySelectorAll('.idx ol').forEach(o=>{const h=o.previousElementSibling;const vis=[...o.children].some(li=>!li.hidden);o.hidden=!vis;if(h)h.hidden=!vis});
 empty.hidden=any});
+const wrap=document.querySelector('.wrap'),tog=document.getElementById('tog');
+function setIdx(open){wrap.classList.toggle('collapsed',!open);tog.setAttribute('aria-expanded',String(open));tog.textContent=open?'☰ הסתר אינדקס':'☰ הצג אינדקס'}
+tog.addEventListener('click',()=>setIdx(wrap.classList.contains('collapsed')));
+idx.addEventListener('click',e=>{if(e.target.closest('li a'))setIdx(false)});
 document.addEventListener('keydown',e=>{if(e.target===q)return;const i=ids.indexOf(location.hash.slice(1)||ids[0]);
 if(e.key==='ArrowLeft'&&ids[i+1])location.hash=ids[i+1];if(e.key==='ArrowRight'&&ids[i-1])location.hash=ids[i-1]});
 }
