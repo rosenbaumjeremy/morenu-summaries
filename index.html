@@ -1242,7 +1242,7 @@ const groups=[['מלבן',51],['בונה',53],['צד',57],['קושר',58],['בו
 map.innerHTML=groups.map(([g,n])=>`<li><a href="#s${n}" data-g="${n}"><b>${n}</b>${g}</a></li>`).join('');
 for(const t of document.querySelectorAll('.body table')){const w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)}
 arts.forEach((a,i)=>{const p=a.querySelector('.pn');const prev=arts[i-1],next=arts[i+1];
-p.innerHTML=(next?`<a href="#${next.id}">→ יחידה ${next.dataset.n}</a>`:'<span></span>')+(prev?`<a href="#${prev.id}">יחידה ${prev.dataset.n} ←</a>`:'<span></span>')});
+p.innerHTML=(prev?`<a href="#${prev.id}" aria-label="יחידה קודמת">→ יחידה ${prev.dataset.n}</a>`:'<span></span>')+(next?`<a href="#${next.id}" aria-label="יחידה הבאה">יחידה ${next.dataset.n} ←</a>`:'<span></span>')});
 function show(){let h=location.hash.slice(1);if(!ids.includes(h))h=ids[0];
 arts.forEach(a=>a.hidden=a.id!==h);
 document.querySelectorAll('.idx li a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+h));
