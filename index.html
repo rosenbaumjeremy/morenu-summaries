@@ -76,7 +76,7 @@ th{background:var(--paper);font-weight:700}
 .wrap.collapsed .idx{display:none}
 .wrap.collapsed article{margin-inline:auto}
 .wrap.collapsed .tog{position:sticky;top:12px;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.idx{position:static;max-height:none}.idx h3,.idx ol{display:none}.idx.searching ol,.idx.searching h3{display:block}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.idx{position:static;max-height:none;border:1px solid var(--line);border-radius:14px;padding:12px}.idx ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:2px 12px}.wrap.collapsed .tog{position:static;box-shadow:none}}
 @media(max-width:600px){body{font-size:16px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){article:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
@@ -1260,7 +1260,8 @@ document.querySelectorAll('.idx ol').forEach(o=>{const h=o.previousElementSiblin
 empty.hidden=any});
 const wrap=document.querySelector('.wrap'),tog=document.getElementById('tog');
 function setIdx(open){wrap.classList.toggle('collapsed',!open);tog.setAttribute('aria-expanded',String(open));tog.textContent=open?'☰ הסתר אינדקס':'☰ הצג אינדקס'}
-tog.addEventListener('click',()=>setIdx(wrap.classList.contains('collapsed')));
+tog.addEventListener('click',()=>{const open=wrap.classList.contains('collapsed');setIdx(open);if(open&&matchMedia('(max-width:900px)').matches)idx.scrollIntoView({block:'start'})});
+if(matchMedia('(max-width:900px)').matches&&location.hash)setIdx(false);
 idx.addEventListener('click',e=>{if(e.target.closest('li a'))setIdx(false)});
 document.addEventListener('keydown',e=>{if(e.target===q)return;const i=ids.indexOf(location.hash.slice(1)||ids[0]);
 if(e.key==='ArrowLeft'&&ids[i+1])location.hash=ids[i+1];if(e.key==='ArrowRight'&&ids[i-1])location.hash=ids[i-1]});
