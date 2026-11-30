@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>סיכומי מורנו שבת 51–65</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מורנו">
+<meta name="theme-color" content="#1d3f8f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -53,6 +58,9 @@ article{max-width:780px}
 .body li{margin:5px 0}
 .body li>ul,.body li>ol{margin:4px 0}
 .body b{color:light-dark(#10275e,#cfdcff)}
+.flow{background:var(--paper);border-inline-start:4px solid var(--blue);border-radius:12px;padding:14px 18px;margin:16px 0 6px;line-height:1.8}
+.ask{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:18px;padding:8px 16px;border-radius:999px;background:#fff;color:#1d3f8f;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.ask:hover,.ask:focus-visible{background:#ffe3e8;outline:none}
 .note{background:var(--note);border:1px solid var(--noteb);border-radius:12px;padding:12px 16px;margin:14px 0;line-height:1.75}
 .next{margin-top:30px;padding:12px 16px;background:var(--paper);border-radius:12px;font-weight:500}
 .tw{overflow-x:auto;margin:12px 0}
@@ -78,6 +86,7 @@ th{background:var(--paper);font-weight:700}
 <div class="brand"><img class="logo" src="data:image/png;base64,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" alt="לוגו מורנו" width="82" height="95"><div>
 <h1>סיכומי מורנו שבת · יחידות 51–65</h1>
 <p>מלבן, בונה, צד, קושר, בורר, דש, טוחן ולש – סיכומי מקורות בסגנון מחברת לימוד. מבוסס על דפי המקורות של ארץ חמדה.</p>
+<a class="ask" id="ask" href="https://claude.ai/artifact/XhovTnbCtP9eJPWAX5ao7U">שאלו את Claude על הסיכומים ↗</a>
 </div></div>
 <ol class="map" id="map"></ol>
 </header>
@@ -120,490 +129,523 @@ th{background:var(--paper);font-weight:700}
 <main id="main">
 <button class="tog" id="tog" type="button" aria-controls="idx" aria-expanded="true">☰ הסתר אינדקס</button>
 <article id="s51" data-n="51" hidden>
-<header class="ah"><p class="kick">מלבן · יחידה 51</p><h1>מלבן – את מה אסור לכבס</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/51-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🧺 א. רקע: מלאכת מלבן</h2>
+    <header class="ah"><p class="kick">מלבן · יחידה 51</p><h1>מלבן – את מה אסור לכבס</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/51-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> פותחים את מלאכת מלבן בשאלה הבסיסית – <b>על אילו חומרים חל איסור כיבוס?</b> ברור שבגדים אסורים וכלים מותרים בהדחה, אבל מה עם עור? המקורות סותרים, והגמרא בזבחים מיישבת אותם בחילוק בין <b>שכשוך</b> (שטיפה) ל<b>כסכוס</b> (שפשוף). מתוך כך עולות שלוש שיטות במעמד העור, ובסוף – הפוסקים מנסים להגדיר את ההבדל המהותי בין אריג לעור, עם השלכה ישירה על <b>ניילון</b>.</div>
+
+<h2>🧺 א. רקע: מלאכת מלבן</h2>
 <ul>
-<li><b>משנה שבת ז, ב:</b> מלבן נמנה בין אבות המלאכה. הליבון המקורי הוא ניקוי והלבנה של הצמר הגולמי לפני הניפוץ והטוויה.</li>
-<li>🧼 <b>התולדה המרכזית: כיבוס.</b></li>
-<li>❓ שלוש שאלות יסוד בסדרה: <b>(1)</b> אילו חומרים אסור לכבס? (השיעור הזה) <b>(2)</b> האם הרטבה לבדה היא כיבוס? <b>(3)</b> האם יש כיבוס בלי מים? (שיעור 52)</li>
+<li><b>משנה שבת ז, ב:</b> מלבן נמנה בין אבות המלאכה. במשכן – ניקוי והלבנה של <b>הצמר הגולמי</b> לפני הניפוץ והטוויה.</li>
+<li>🧼 <b>התולדה המרכזית – כיבוס בגדים.</b> הקשר: בשניהם מוציאים לכלוך מתוך סיבי האריג.</li>
+<li>❓ הסדרה בנויה על שלוש שאלות:
+ <ol><li>אילו חומרים אסור לכבס? ← <b>שיעור זה</b></li><li>האם הרטבה לבדה היא כיבוס? ← שיעור 52</li><li>האם יש כיבוס בלי מים? ← שיעור 52</li></ol></li>
 </ul>
 
 <h2>📖 ב. המקורות הסותרים</h2>
+<p>הכיוון: לחפש בתורה מקום שבו נקבע מה "מתכבס" ומה לא – ולהשליך על שבת. אבל המקורות לא מסתדרים יחד:</p>
 <ul>
-<li><b>ויקרא ו, כ-כא (דם חטאת):</b> 👕 בגד – <b>מכבסים</b>. 🏺 כלי חרס – <b>שוברים</b>. 🥘 כלי נחושת – <b>מורקים ושוטפים</b>. ⇐ יש חלוקה בין חפצים שניקויים "כיבוס" לבין כלים שניקויים "שטיפה".</li>
-<li><b>משנה זבחים יא, ד:</b> דין כיבוס דם חטאת חל גם על <b>שק ועור</b>. ⇐ עור הוא בר כיבוס.</li>
-<li><b>משנה שבת כא, ב:</b> לשלשת על כר של <b>עור</b> – נותנים עליו מים עד שתכלה. ⇐ משמע שבעור אין כיבוס!</li>
+<li><b>ויקרא ו, כ-כא (דם חטאת שניתז):</b> 👕 בגד – <b>מכבסים</b>. 🏺 כלי חרס – <b>שוברים</b>. 🥘 כלי נחושת – <b>מורקים ושוטפים</b>. ⇐ התורה עצמה מבחינה: "כיבוס" לבגדים, "שטיפה" לכלים.</li>
+<li><b>משנה זבחים יא, ד:</b> דין הכיבוס מדם חטאת חל גם על <b>שק ועור</b> ⇐ עור הוא "בר כיבוס".</li>
+<li><b>משנה שבת כא, ב:</b> לשלשת על כר של <b>עור</b> – "נותנים עליו מים עד שתכלה" ⇐ מותר לשפוך מים על עור בשבת, כלומר אין בו כיבוס!</li>
 </ul>
+<p>❗ <b>הסתירה:</b> לפי זבחים עור מתכבס; לפי שבת – לא.</p>
 
-<h2>⚖️ ג. סוגיית זבחים צד ע"א – יישוב הסתירה</h2>
+<h2>⚖️ ג. סוגיית זבחים צד ע"א – איך מיישבים?</h2>
 <ol>
-<li>🗣️ <b>אביי:</b> מחלוקת תנאים אם עור הוא בר כיבוס.</li>
-<li>🗣️ <b>רבא:</b> מקשה מפסוק בנגעים ("כלי עור... וכובס"), ולכן מחלק בין <b>עור רך</b> ל<b>עור קשה</b>.</li>
-<li>🔑 <b>רבא (יסוד):</b> בעור – <b>כיבוס שאין בו כסכוס</b> (שפשוף כדרך המכבסים) <b>אינו כיבוס</b>. לכן מותר לשפוך מים על כר עור, אבל אסור לשפשף.</li>
-<li>👞 <b>מנעל:</b> רבא דרש שמותר לכבס מנעל בשבת, הקשו עליו מרב חייא בר אשי, וחזר בו: <b>"שכשוך – מותר, כיבוס – אסור"</b>.</li>
+<li>🗣️ <b>אביי:</b> פשוט מחלוקת תנאים אם עור בר כיבוס.</li>
+<li>🗣️ <b>רבא:</b> לא יתכן – יש פסוק מפורש בנגעים "כלי עור... וכובס". לכן מחלק בין <b>עור רך</b> (מתכבס) ל<b>עור קשה</b> (אולי לא).</li>
+<li>🔑 <b>רבא – היסוד:</b> בעור, "<b>כיבוס שאין בו כסכוס</b>" (בלי שפשוף כדרך המכבסים) <b>אינו כיבוס</b>. ⇐ זה מיישב: בשבת רק שפכו מים על הכר – שכשוך, לא כיבוס.</li>
+<li>👞 <b>המנעל:</b> רבא דרש בפומבי שמותר לכבס מנעל בשבת; רב חייא בר אשי הקשה עליו, ורבא חזר בו: "<b>שכשוך – מותר, כיבוס – אסור</b>".</li>
 </ol>
-<div class="note">💡 <b>בגד מול עור:</b> בבגד – "<b>שרייתו זהו כיבוסו</b>" (עצם השרייה יכולה להיות כיבוס). בעור – שטיפה לבדה אינה כיבוס, רק שפשוף. ⇐ מלבן מוגדר לא רק לפי התוצאה, אלא לפי <b>סוג החומר ודרך הניקוי המקובלת בו</b>.</div>
+<div class="note">💡 <b>ההבדל בין בגד לעור:</b> בבגד – "<b>שרייתו זהו כיבוסו</b>": עצם השרייה במים כבר יכולה להיות כיבוס. בעור – המים לבדם לא מנקים; רק <b>שפשוף</b> הוא כיבוס. ⇐ מלבן לא מוגדר רק לפי התוצאה (הלכלוך ירד), אלא לפי <b>החומר</b> ו<b>דרך הניקוי הרגילה שלו</b>.</div>
 
-<h2>🔀 ד. שלוש שיטות במסקנת הסוגיה</h2>
+<h2>🔀 ד. שלוש שיטות במסקנה</h2>
+<p>השאלה הפתוחה: מה בדיוק השתנה כשרבא חזר בו במנעל? האם זה משנה את החילוק בין עור רך לקשה?</p>
 <table>
 <tr><th>שיטה</th><th>עור רך</th><th>עור קשה</th><th>מי סובר כך</th></tr>
-<tr><td><b>א.</b> סוף הסוגיה לא שינה כלום</td><td>מותר להרטיב, אסור לכבס</td><td>מותר לכבס</td><td>רש"י, מאירי, ר"י מלוניל (ביאור אחד), תוספות רי"ד</td></tr>
-<tr><td><b>ב.</b> "מותר לכבס מנעל" = עור קשה</td><td>אסור <b>מדאורייתא</b></td><td>אסור <b>מדרבנן</b></td><td>ביאור הלכה, מרכבת המשנה (ביאור א) ⇐ <b>משנה ברורה להלכה</b> ✅</td></tr>
-<tr><td><b>ג.</b> רבא חזר בו מכל ההשוואה לדם חטאת</td><td colspan="2">כל עור אסור <b>מדרבנן בלבד</b></td><td>מרכבת המשנה להלכה, ר"י מלוניל (תירוץ ב), חידושים המיוחסים לר"ן, שו"ע הרב</td></tr>
+<tr><td><b>א.</b> סוף הסוגיה לא שינה כלום – החילוק רך/קשה נשאר</td><td>מותר להרטיב, אסור לכבס</td><td>מותר לכבס</td><td>רש"י, מאירי, ר"י מלוניל (ביאור אחד), תוספות רי"ד</td></tr>
+<tr><td><b>ב.</b> "מותר לכבס מנעל" עסק בעור קשה – ורבא חזר בו גם מזה</td><td>אסור <b>מדאורייתא</b></td><td>אסור <b>מדרבנן</b></td><td>ביאור הלכה, מרכבת המשנה (ביאור א) ⇐ <b>משנה ברורה להלכה</b> ✅</td></tr>
+<tr><td><b>ג.</b> רבא חזר בו מכל ההשוואה בין שבת לדם חטאת</td><td colspan="2">כל עור – אסור <b>מדרבנן בלבד</b></td><td>מרכבת המשנה להלכה, ר"י מלוניל (תירוץ ב), חידושים המיוחסים לר"ן, שו"ע הרב</td></tr>
 </table>
-<p><b>רמב"ם:</b> בהלכות מעשה הקרבנות (ח, ב) משמע שרק עור רך בר כיבוס, ובהלכות שבת (כב, יח) הוא פוסק אחרת. מרכבת המשנה דן ביישוב.</p>
+<p><b>רמב"ם:</b> בהלכות מעשה הקרבנות (ח, ב) משמע שרק עור רך בר כיבוס, ובהלכות שבת (כב, יח) הוא כותב אחרת – מרכבת המשנה דן ביישוב הסתירה, ומשם נולדו שני הביאורים (ב ו-ג).</p>
 
 <h2>🔬 ה. מה ההבדל המהותי בין אריג לעור?</h2>
+<p>אחרי שקבענו <b>שיש</b> הבדל, האחרונים מחפשים את <b>הסיבה</b> – כי רק כך אפשר להכריע בחומרים חדשים כמו ניילון.</p>
 <ul>
-<li>📕 <b>ציץ אליעזר (ה, י):</b> באריג הלכלוך <b>נבלע</b>, ולכן אסור אפילו להשרות. עור אינו סופג, ולכן מותר להשרות ואסור לכסכס. ⇐ <b>ניילון</b>: אסור לכסכס, כי גם הוא מתלכלך מבחוץ (כעור). כך פוסק <b>ילקוט יוסף</b>.</li>
-<li>📘 <b>אגרות משה (יו"ד ב, עו) – שלוש רמות בליעה:</b>
+<li>📕 <b>ציץ אליעזר (ה, י):</b> הכל תלוי ב<b>בליעה</b>. באריג הלכלוך נבלע בפנים ⇐ גם השרייה מוציאה אותו ⇐ אסור אפילו להשרות. עור אינו סופג ⇐ השרייה לא מנקה ⇐ רק שפשוף אסור. ⇐ <b>ניילון</b> דומה לעור (מתלכלך רק מבחוץ): מותר לשרות, <b>אסור לכסכס</b>. כך <b>ילקוט יוסף</b>.</li>
+<li>📘 <b>אגרות משה (יו"ד ב, עו) – שלוש רמות:</b>
  <ul>
  <li>🧵 <b>אריגים:</b> הלכלוך חודר לעומק ⇐ אסור אפילו לשרות.</li>
  <li>👞 <b>עורות:</b> חדירה שטחית ⇐ מותר לשרות, אסור לשפשף.</li>
- <li>🪵 <b>עץ ומתכת:</b> הלכלוך רק מעליהם ⇐ אין בהם כיבוס כלל.</li>
+ <li>🪵 <b>עץ, מתכת:</b> הלכלוך רק יושב עליהם ⇐ אין בהם כיבוס כלל, זו הדחה.</li>
  </ul>
- ⇐ לפי זה <b>ניילון</b> שייך לקטגוריה השלישית, ואין בו איסור כיבוס כלל.</li>
+ ⇐ <b>ניילון</b> לפי זה בקטגוריה השלישית – <b>אין בו כיבוס כלל</b>.</li>
 </ul>
 
-<h2>🧽 ו. שכשוך, כיבוס וכסכוס</h2>
+<h2>🧽 ו. מה נחשב "כסכוס"?</h2>
 <ul>
-<li><b>שו"ע (שב, ט) ושו"ע הרב (שב, יט):</b> אסור לשפשף עור בעור אחר (או בעור עצמו, מקופל). שפשוף שאינו עוצמתי כזה – מותר.</li>
-<li><b>ביאור הלכה:</b> מחלק מהראשונים משמע שמדרבנן אסורה <b>כל</b> פעולת ניקוי של עור, חוץ מהשרייה. <b>הציץ אליעזר</b> דוחה.</li>
+<li><b>שו"ע (שב, ט) ושו"ע הרב (שב, יט):</b> האסור הוא שפשוף עור בעור (או קיפול העור ושפשופו בעצמו) – כדרך המכבסים. ניקוי עדין יותר – מותר.</li>
+<li><b>ביאור הלכה:</b> מחמיר – מחלק מהראשונים משמע שמדרבנן אסורה <b>כל</b> פעולת ניקוי בעור, חוץ מהשרייה. <b>הציץ אליעזר</b> דוחה את ההוכחה.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
-<li>👕 <b>בגד/אריג:</b> החומר העיקרי של מלבן – "שרייתו זהו כיבוסו".</li>
-<li>👞 <b>עור:</b> מדרגת ביניים – שכשוך מותר, כסכוס (שפשוף) אסור.</li>
-<li>🍽️ <b>כלים:</b> אין בהם כיבוס, רק הדחה – מותר להדיח לצורך שבת.</li>
-<li>⚖️ להלכה (משנ"ב): עור רך אסור מדאורייתא, עור קשה מדרבנן.</li>
-<li>🧪 ניילון: מחלוקת – ציץ אליעזר/ילקוט יוסף מחמירים בכסכוס, האגרות משה מקל.</li>
+<li>👕 <b>בגד:</b> עיקר מלבן – "שרייתו זהו כיבוסו".</li>
+<li>👞 <b>עור:</b> מדרגת ביניים – שכשוך מותר, כסכוס אסור (משנ"ב: עור רך דאורייתא, קשה דרבנן).</li>
+<li>🍽️ <b>כלים:</b> אין כיבוס, רק הדחה.</li>
+<li>🧪 <b>ניילון:</b> ציץ אליעזר/ילקוט יוסף – אסור לשפשף; אגרות משה – אין בו כיבוס.</li>
 </ol>
 <p class="next">🔜 בשיעור הבא: תפקיד המים – האם הרטבה לבדה היא כיבוס, והאם יש כיבוס בלי מים.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s52" data-n="52" hidden>
-<header class="ah"><p class="kick">מלבן · יחידה 52</p><h1>מלבן – תפקיד המים בכיבוס</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/52-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>💧 א. השאלה: מה תפקיד המים בכיבוס?</h2>
+    <header class="ah"><p class="kick">מלבן · יחידה 52</p><h1>מלבן – תפקיד המים בכיבוס</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/52-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> רבא קבע ש"<b>שרייתו זהו כיבוסו</b>" – הרטבת בגד היא כיבוס מן התורה. אבל סוגיות אחרות מתירות לטבול בבגדים ולעבור בנהר. הראשונים מציעים ארבע דרכים ליישב, ומתוכן מתבררת ההגדרה: האיסור אינו המפגש של הבגד עם מים, אלא <b>ניקוי באמצעות מים</b>. אחר כך בודקים את הכיוון ההפוך – ניקוי <b>בלי</b> מים (ניעור, כסכוס יבש).</div>
+
+<h2>💧 א. "שרייתו זהו כיבוסו"</h2>
 <ul>
-<li>שתי שאלות שנשארו משיעור 51: <b>(1)</b> האם עצם הרטבת הבגד היא כיבוס? <b>(2)</b> האם אפשר לכבס בלי מים?</li>
-<li>📜 <b>זבחים צד ע"ב (רבא):</b> "בגד – <b>שרייתו זהו כיבוסו</b>". הזורק סודר למים – חייב. ⇐ שריית בגד היא כיבוס מדאורייתא.</li>
+<li>📜 <b>זבחים צד ע"ב (רבא):</b> "בגד – שרייתו זהו כיבוסו". הזורק סודר למים – חייב.</li>
+<li>⇐ לכאורה: כל הרטבה של בגד היא כיבוס מדאורייתא, גם בלי סבון ושפשוף.</li>
 </ul>
 
-<h2>🤔 ב. הקושיות – מקורות שמתירים הרטבה</h2>
+<h2>🤔 ב. הקושיות</h2>
+<p>אם כך, איך מתירים בכמה מקומות להרטיב בגדים?</p>
 <ul>
-<li>🛁 <b>ביצה יח ע"א:</b> נדה שאין לה בגדים טהורים – <b>טובלת בבגדיה</b> ביום טוב, למרות שהבגדים נשרים במים.</li>
-<li>🌊 <b>יומא עז ע"ב:</b> ההולך להקביל פני רבו ביום הכיפורים <b>עובר במים עד צווארו</b>, ואין חוששים לשריית הבגדים.</li>
-<li>⇐ ברור שרוב הראשונים לא הבינו שכל הרטבה היא כיבוס גמור.</li>
+<li>🛁 <b>ביצה יח ע"א:</b> נדה שאין לה בגדים טהורים – <b>טובלת בבגדיה</b> ביום טוב (כך גם הבגדים נטהרים).</li>
+<li>🌊 <b>יומא עז ע"ב:</b> ההולך להקביל פני רבו ביום הכיפורים – <b>עובר במים עד צווארו</b>. הגמרא דנה ברחיצה, ולא מזכירה בכלל שהבגדים נשרים.</li>
 </ul>
 
 <h2>🧭 ג. ארבעה כיווני יישוב בראשונים</h2>
 <table>
-<tr><th>#</th><th>הכיוון</th><th>מי</th></tr>
-<tr><td>א</td><td>❌ <b>דברי רבא נדחו להלכה</b> – הרי"ף והרמב"ם השמיטו אותם; הסוגיות המתירות חולקות עליו</td><td>נשמת אדם, ורבים מהפוסקים</td></tr>
-<tr><td>ב</td><td>🟤 <b>שרייה = כיבוס רק בבגד מלוכלך</b>. בגד נקי – המים לא מסירים כלום</td><td>תוספות (שבת קיא ע"ב), מאירי</td></tr>
-<tr><td>ג</td><td>🧼 <b>שרייה = כיבוס רק בדרך ניקוי</b>. דרך לכלוך (ניגוב ידיים במפה, הליכה במים) – מותר</td><td>רבנו תם</td></tr>
-<tr><td>ד</td><td>🧶 <b>שרייה = כיבוס רק בחומרים מסוימים</b> (בדים שהשרייה מנקה אותם בפועל, כמו צמר)</td><td>ספר הישר, מאירי בשם ראשונים. <b>יראים</b> (המחמיר ביותר): ההיתר רק בבגדי עור</td></tr>
+<tr><th>#</th><th>הכיוון</th><th>ההיגיון</th><th>מי</th></tr>
+<tr><td>א</td><td>❌ דברי רבא <b>נדחו</b></td><td>הרי"ף והרמב"ם לא הביאו אותם; הסוגיות המתירות חולקות</td><td>נשמת אדם, ורבים מהפוסקים</td></tr>
+<tr><td>ב</td><td>🟤 רק בבגד <b>מלוכלך</b></td><td>בבגד נקי המים לא מסירים כלום – אין ניקוי</td><td>תוספות (שבת קיא ע"ב), מאירי</td></tr>
+<tr><td>ג</td><td>🧼 רק <b>בדרך ניקוי</b></td><td>ניגוב ידיים במפה או הליכה במים – מלכלכים, לא מנקים</td><td>רבנו תם</td></tr>
+<tr><td>ד</td><td>🧶 רק <b>בחומרים מסוימים</b></td><td>יש בדים (צמר) שהשרייה מנקה אותם בפועל, ויש שלא</td><td>ספר הישר, מאירי בשם ראשונים</td></tr>
 </table>
-<div class="note">⚠️ <b>היראים (סימן רעד):</b> מחמיר מאוד – אין לתת מים על בגד, ואפילו לא לנגב ידיים רטובות מאוד בבגד. מעמיד את הנדה הטובלת בבגדי עור.</div>
+<div class="note">⚠️ <b>היראים (רעד) – הקיצון המחמיר:</b> לוקח את רבא כפשוטו – אין לתת מים על בגד כלל, ואפילו לא לנגב ידיים רטובות מאוד. את הנדה הטובלת הוא מעמיד ב<b>בגדי עור</b> (שאין בהם "שרייתו זהו כיבוסו" – ראה שיעור 51).</div>
 
-<h2>⚔️ ד. היחס בין תירוץ ב לתירוץ ג</h2>
+<h2>⚔️ ד. תוספות מול ר"ת – מחלוקת או הסכמה?</h2>
 <ul>
-<li>📘 <b>פרי מגדים:</b> הם חולקים, ולכל אחד צד קולא וצד חומרה:
+<li>📘 <b>פרי מגדים:</b> הם חולקים, וכל אחד מקל במקום שהשני מחמיר:
  <ul>
- <li><b>תוספות:</b> בגד נקי – מותר אפילו בדרך ניקוי. בגד מלוכלך – אסור אפילו בדרך לכלוך. (המוקד: <b>מצב הבגד</b>)</li>
- <li><b>ר"ת:</b> דרך לכלוך – מותר אפילו בבגד מלוכלך. דרך ניקוי – אסור אפילו בבגד נקי. (המוקד: <b>אופן הפעולה</b>)</li>
+ <li><b>תוספות</b> – המוקד <b>מצב הבגד</b>: נקי – מותר אפילו בדרך ניקוי; מלוכלך – אסור אפילו בדרך לכלוך.</li>
+ <li><b>ר"ת</b> – המוקד <b>אופן הפעולה</b>: דרך לכלוך – מותר אפילו בבגד מלוכלך; דרך ניקוי – אסור אפילו בבגד נקי.</li>
  </ul></li>
-<li>✅ <b>הרמ"א</b> פוסק את שניהם ⇐ לשיטתו אין מחלוקת: שרייה היא כיבוס <b>רק אם היא באמת מנקה</b>. בגד נקי, או הרטבה בדרך לכלוך – מותר. (וכך מעיר <b>הביאור הלכה</b>: דרך לכלוך מותרת לכולי עלמא.)</li>
+<li>✅ <b>הרמ"א</b> מביא את שניהם להקל ⇐ לשיטתו זו <b>הגדרה אחת</b>: שרייה היא כיבוס רק כשהיא <b>באמת מנקה</b>. בגד נקי – אין מה לנקות; דרך לכלוך – לא מנקה. בשני המקרים מותר. כך גם <b>ביאור הלכה</b>: דרך לכלוך מותרת לכולי עלמא.</li>
 </ul>
 
-<h2>📏 ה. להלכה – שיטת השו"ע</h2>
+<h2>📏 ה. שיטת השו"ע – וסתירה לכאורה</h2>
 <ul>
-<li><b>שב, ט:</b> אסור לשכשך במים בגד <b>שיש עליו לכלוך</b> ⇐ משמע שבגד נקי מותר. <b>שב, י:</b> ראוי להחמיר כיראים – <b>חומרה בלבד</b>.</li>
-<li><b>שיט, ט:</b> מותר לסנן מים דרך מפה (נקייה), אף שהיא נרטבת.</li>
-<li>🔥 <b>שלד, כד:</b> אסור לשפוך מים על טלית כדי להצילה מדליקה – כי זה כיבוס!</li>
+<li><b>שב, ט:</b> אסור לשכשך במים בגד <b>שיש עליו לכלוך</b> ⇐ משמע שבגד נקי מותר (כתוספות). <b>שב, י:</b> ראוי להחמיר כיראים – כ<b>חומרה</b> בלבד.</li>
+<li><b>שיט, ט:</b> מותר לסנן מים דרך מפה (נקייה) אף שהיא נרטבת – מתאים.</li>
+<li>🔥 <b>שלד, כד:</b> אסור לשפוך מים על טלית כדי להציל אותה מדליקה – "כי זה כיבוס"! ⇐ שם הטלית נקייה, ובכל זאת אסור.</li>
 <li>🔍 <b>יישובים:</b>
  <ul>
- <li><b>אבני נזר:</b> השו"ע התלבט – פוסק לחומרה היכן שיש חשש דאורייתא, ולקולא היכן שאין.</li>
- <li><b>דרכי נועם ומגן אברהם:</b> שרייה = כיבוס רק בבגד מלוכלך; בשלד, כד האיסור הוא שמא יסחט (מים מרובים). ⇐ כך פוסק <b>הרב עובדיה</b> (יביע אומר ז, מא; ילקוט יוסף).</li>
- <li><b>הגר"א:</b> לשון השו"ע לא בא להתיר בגד נקי – להלכה אסור להרטיב גם בגד נקי. אבל הגר"א עצמו פוסק ששרייה היא כיבוס רק בדרך כיבוס.</li>
- <li>⚖️ <b>משנ"ב ושש"כ</b> (טו, ד): חוששים למעשה.</li>
+ <li><b>אבני נזר:</b> השו"ע עצמו התלבט – מחמיר היכן שיש חשש דאורייתא, מקל היכן שאין.</li>
+ <li><b>דרכי נועם ומגן אברהם:</b> בשלד, כד האיסור הוא <b>שמא יסחוט</b> (שופך מים רבים), לא כיבוס. ⇐ ההלכה: רק בגד מלוכלך. כך פוסק <b>הרב עובדיה</b> (יביע אומר ז, מא; ילקוט יוסף).</li>
+ <li><b>הגר"א:</b> לשון השו"ע בשב לא בא להתיר בגד נקי – השו"ע אוסר גם נקי. אבל הגר"א בעצמו פוסק כר"ת: רק בדרך כיבוס.</li>
  </ul></li>
+<li>⚖️ <b>משנ"ב ושש"כ (טו, ד):</b> חוששים למעשה גם בבגד נקי.</li>
 </ul>
 
-<h2>🌬️ ו. ניקוי יבש – כיבוס בלי מים</h2>
+<h2>🌬️ ו. הכיוון ההפוך – ניקוי בלי מים</h2>
+<p>אם המים הם כלי הכיבוס, מה דין ניקוי יבש?</p>
 <ul>
 <li><b>משנה שבת כא, ב:</b> מותר לקנח לכלוך מכר בסמרטוט.</li>
-<li><b>שבת קמא ע"א (רב כהנא):</b> מותר לכסכס בגד <b>מבפנים</b>, לא מבחוץ. <b>רש"י:</b> ניקוי בלי נוזלים – אין איסור תורה, אבל יש איסור דרבנן. כך <b>ראב"ד ורמב"ם</b>.</li>
-<li><b>שבת קמ ע"א:</b> האם כסכוס יבש אסור מדרבנן תלוי בסוג הבגד – כך <b>הרמב"ם</b>. <b>הרי"ף</b> (והראב"ד): אין הבדל בין סוגי בגדים. <b>הרמב"ן</b> מיישב עם הגמרא.</li>
-<li>🧥 <b>שבת קמז ע"א (רב הונא):</b> "המנער טליתו בשבת – <b>חייב חטאת</b>"! למה?
+<li><b>שבת קמא ע"א (רב כהנא):</b> מותר לכסכס בגד <b>מבפנים</b> אבל לא מבחוץ. <b>רש"י:</b> בלי נוזלים אין איסור תורה – אבל יש איסור דרבנן (ולכן מבחוץ אסור). כך <b>ראב"ד ורמב"ם</b>.</li>
+<li><b>שבת קמ ע"א:</b> האם כסכוס יבש אסור תלוי בסוג הבגד – <b>רמב"ם</b>. <b>רי"ף וראב"ד:</b> אין הבדל בין בגדים.</li>
+<li>🧥 <b>הקושי – שבת קמז ע"א (רב הונא):</b> "המנער טליתו בשבת <b>חייב חטאת</b>"! איך ניעור יבש הוא דאורייתא?
  <ul>
- <li><b>רמב"ם:</b> מכה בפטיש – הכנת הבגד ללבישה.</li>
- <li><b>ר"ח:</b> מדובר בבגד רטוב – ניעור עם מים.</li>
- <li><b>רש"י:</b> מי שמקפיד על העפר – הניעור הוא <b>מלבן</b>. (רע"א מקשה איך זה מתיישב עם הסוגיות האחרות. <b>משנ"ב:</b> רש"י אוסר רק ניקוי שמסיר את הלכלוך <b>כליל</b>.)</li>
+ <li><b>רמב"ם:</b> זה לא מלבן אלא <b>מכה בפטיש</b> – גמר הכנת הבגד ללבישה.</li>
+ <li><b>ר"ח:</b> מדובר בבגד <b>רטוב</b> – ניעור עם מים.</li>
+ <li><b>רש"י:</b> מי שמקפיד על העפר – הניעור הוא <b>מלבן</b>. רע"א מקשה איך זה מסתדר עם ההיתרים לעיל; <b>משנ"ב:</b> רש"י אוסר רק ניקוי שמסיר את הלכלוך <b>כליל</b>.</li>
  </ul></li>
-<li>✅ <b>שו"ע:</b> כרוב הראשונים – אין איסור תורה בכיבוס בלי נוזלים, רק דרבנן. <b>רמ"א:</b> טוב לחוש לרש"י ולא לנער. <b>משנ"ב ושש"כ:</b> להחמיר בכל ניקוי שמסיר את הלכלוך כליל.</li>
+<li>✅ <b>שו"ע:</b> כרוב הראשונים – בלי נוזלים אין דאורייתא. <b>רמ"א:</b> טוב לחוש לרש"י ולא לנער. <b>משנ"ב ושש"כ:</b> להחמיר בכל ניקוי שמסיר את הלכלוך כליל.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
-<li>💧 "שרייתו זהו כיבוסו" – לא כל הרטבה; האיסור הוא <b>ניקוי באמצעות מים</b>.</li>
-<li>🟤 שאלות לבדיקה: האם הבגד מלוכלך? האם המים מנקים? דרך כיבוס או דרך לכלוך? איזה חומר?</li>
-<li>⚖️ הרמ"א: בגד נקי או הרטבה בדרך לכלוך – מותר. השו"ע מחמיר ביראים כחומרה.</li>
-<li>🌬️ ניקוי יבש: איסור דרבנן בלבד; משנ"ב ושש"כ מחמירים כשהלכלוך מוסר כליל.</li>
+<li>💧 האיסור הוא <b>ניקוי באמצעות מים</b>, לא כל הרטבה.</li>
+<li>🟤 ארבע שאלות לבדיקה: הבגד מלוכלך? המים מנקים? דרך ניקוי או לכלוך? איזה חומר?</li>
+<li>⚖️ רמ"א: בגד נקי או דרך לכלוך – מותר. משנ"ב ושש"כ חוששים גם בנקי.</li>
+<li>🌬️ ניקוי יבש – דרבנן; להחמיר כשמסיר את הלכלוך כליל.</li>
 </ol>
 <p class="next">🔜 בשיעור הבא: מלאכת בונה.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s53" data-n="53" hidden>
-<header class="ah"><p class="kick">בונה · יחידה 53</p><h1>בונה ומכה בפטיש, ובניין בקרקע</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/53-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🧱 א. המשנה: "הבונה כל שהוא"</h2>
+    <header class="ah"><p class="kick">בונה · יחידה 53</p><h1>בונה ומכה בפטיש, ובניין בקרקע</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/53-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> פותחים את מלאכת בונה בבניין המחובר לקרקע. המשנה מחייבת "<b>כל שהוא</b>" – אבל מהי בנייה מינימלית? מתברר שבנייה היא כל פעולה שממלאת <b>תפקיד במבנה</b>, גם בלי קיבוע. משם עוברים לגבול הדק בין <b>בונה</b> ל<b>מכה בפטיש</b> (גמר מלאכה), ומסיימים בשאלה מעשית: מה מותר לחבר לקיר קיים – וילון, קישוטים?</div>
+
+<h2>🧱 א. המשנה: "הבונה כל שהוא"</h2>
 <ul>
-<li><b>משנה שבת יב, א:</b> הבונה כל שהוא, המסתת, המכה בפטיש, הקודח – וכל העושה <b>מלאכה המתקיימת</b> – חייב.</li>
-<li>🔨 <b>רש"י:</b> המכה בפטיש הוא <b>גמר מלאכת חוצבי האבן</b>.</li>
-<li>⇐ בונה ומכה בפטיש קרובים: <b>בונה יוצר</b> את המבנה/החפץ, <b>מכה בפטיש מסיים</b> את הכנתו לשימוש.</li>
+<li><b>משנה שבת יב, א:</b> הבונה כל שהוא, המסתת, המכה בפטיש, הקודח – "וכל העושה <b>מלאכה המתקיימת</b>" – חייב.</li>
+<li>🔨 <b>רש"י:</b> מכה בפטיש = <b>גמר מלאכת חוצבי האבן</b> (המכה האחרונה שמיישרת את האבן).</li>
+<li>⇐ כבר במשנה בונה ומכה בפטיש יושבים יחד: <b>בונה יוצר</b> את המבנה, <b>מכה בפטיש מסיים</b> את הכנתו לשימוש. הגבול ביניהם ילווה את כל השיעור.</li>
 </ul>
 
-<h2>🤏 ב. מה הוא "כל שהוא" בבנייה?</h2>
+<h2>🤏 ב. מה הוא "כל שהוא"?</h2>
+<p>במלאכות אחרות יש שיעור (כגרוגרת, שתי אותיות). בבנייה – כלשהו. אבל איזו פעולה קטנה היא בנייה?</p>
 <ul>
-<li><b>שבת קב ע"ב:</b> הגמרא מציעה כמה דוגמאות, ובכל אחת מחפשת מקבילה במשכן:
+<li><b>שבת קב ע"ב:</b> הגמרא מציעה דוגמאות, ולכל אחת מחפשת <b>מקבילה במשכן</b>:
  <ul>
- <li>🕳️ חפירת גומה קטנה להצנעת פרוטות.</li>
- <li>🔥 עשיית "פטפוטי כירה" קטנה.</li>
- <li>🏠 סתימת נקב קטן בבית נאה ("בירה").</li>
+ <li>🕳️ חפירת גומה קטנה – כמו עני שמצניע בה פרוטות.</li>
+ <li>🔥 "פטפוטי כירה" – כירה קטנה לבישול סממנים.</li>
+ <li>🏠 סתימת נקב קטן ב"בירה" – בבית נאה גם חור קטן פוגם.</li>
  </ul></li>
-<li>💡 <b>ריטב"א ותוספות:</b> קודם צריך שהמלאכה תיעשה במשכן; אחרי שהוגדרה כאב מלאכה, השיעור נקבע לפי <b>אופי המלאכה</b>, לא לפי השימוש במשכן. במשכן בנו מבנה שלם מהרבה פעולות קטנות – לכן צריך לברר (1) למה פעולה זו היא חלק מבנייה, (2) האם נעשתה במשכן.</li>
+<li>💡 <b>ריטב"א ותוספות:</b> למה הטרחה למצוא מקור במשכן? כי צריך שני שלבים: (1) שהפעולה הזו <b>נעשתה במשכן</b> – וכך היא אב מלאכה; (2) רק אז קובעים את השיעור לפי <b>אופי המלאכה</b>. במשכן בנו מבנה שלם ממאות פעולות קטנות – לכן לא ברור מאליו איזו מהן היא "הבנייה המינימלית".</li>
 </ul>
 
 <h2>🪨 ג. הנחת אבן בבניין (שמואל)</h2>
 <ul>
-<li><b>"המצדד את האבן – חייב"</b>, אף שלא נתן טיט.</li>
-<li>שלוש מדרגות:
+<li><b>"המצדד את האבן – חייב"</b>, אפילו לא נתן טיט.</li>
+<li>הגמרא מחלקת לפי <b>מיקום</b> האבן:
  <ul>
- <li>⬇️ <b>שורה תחתונה (יסוד):</b> צידוד ועפר.</li>
+ <li>⬇️ <b>שורה תחתונה (יסוד):</b> צריך צידוד ועפר.</li>
  <li>↔️ <b>שורות אמצעיות:</b> צריך גם טיט.</li>
- <li>⬆️ <b>שורה עליונה:</b> הנחה בעלמא.</li>
+ <li>⬆️ <b>שורה עליונה:</b> הנחה בעלמא מספיקה – כך היו בונים אותה.</li>
  </ul></li>
-<li>⇐ <b>בנייה כדרכה היא בנייה, גם אם התוצר לא מקובע.</b> הכול לפי תפקיד הפעולה במבנה.</li>
-<li><b>רמב"ם (י, יב, יח):</b> לפעמים פעולה היא גם בונה וגם מכה בפטיש יחד.</li>
+<li>⇐ <b>המסקנה:</b> בנייה כדרכה היא בנייה גם אם התוצר <b>לא מקובע</b>. הקובע הוא תפקיד הפעולה במבנה.</li>
+<li><b>רמב"ם (י, יב, יח):</b> לפעמים פעולה אחת היא גם בונה וגם מכה בפטיש.</li>
 </ul>
 
 <h2>⚖️ ד. בין בונה למכה בפטיש</h2>
 <ul>
 <li><b>שבת עה ע"ב (רבה ור' זירא):</b> מכה בפטיש = "<b>כל מידי דאית ביה גמר מלאכה</b>".</li>
-<li><b>שבת קב ע"ב – מחלוקות רב ושמואל</b> (בונה או מכה בפטיש?):
- <ol><li>🪨 מסתת אבן ומכינה לבנייה.</li><li>🐔 נקיבת לול תרנגולים.</li><li>⛏️ הידוק יתד בבית יד של מעדר.</li></ol>
- הגמרא מסבירה למה צריך את שלושתן: כל מקרה פחות "בונה" מהקודם.</li>
-<li>🧩 <b>שאלת הבינאריות:</b> משמע שרב: חייב משום בונה ולא משום מכה בפטיש; שמואל: להפך. אבל עקרונית יכלו להיות עוד שתי שיטות (פטור משניהם / חייב בשניהם).</li>
+<li>הבעיה: כמעט כל בנייה כוללת גם "גמר". לכן <b>שבת קב ע"ב</b> מביאה שלוש מחלוקות רב ושמואל – בונה או מכה בפטיש:
+ <ol><li>🪨 מסתת אבן ומכינה לבנייה.</li><li>🐔 נוקב לול תרנגולים (לאוורור).</li><li>⛏️ מהדק יתד בבית יד של מעדר.</li></ol>
+ הגמרא מסבירה שצריך את שלושתן כי כל מקרה רחוק יותר מ"בונה" – ואולי שם רב יודה לשמואל.</li>
+<li>🧩 <b>שאלת הבינאריות:</b> מהלשון משמע שרב מחייב משום בונה (ולא מכה בפטיש), ושמואל להפך. אבל עקרונית יכלו להיות עוד שתי עמדות – פטור משניהם, או חייב בשניהם. למה לא?</li>
 </ul>
 <table>
 <tr><th>שיטה</th><th>הסבר</th></tr>
-<tr><td>📘 <b>מנחת חינוך</b></td><td>כולם מודים שחייב משום מכה בפטיש; המחלוקת רק אם <b>גם</b> בונה. (ראיה מהצריכותא)</td></tr>
-<tr><td>📗 <b>מאירי</b> (וכן ירושלמי, ערוך השולחן, רמב"ם בפיהמ"ש)</td><td>מכה בפטיש היא מלאכה <b>"שארית"</b> – רק אם אי אפשר לשייך את הפעולה לאב אחר. אם זה בונה – זה לא מכה בפטיש.</td></tr>
-<tr><td>📙 <b>פני יהושע</b></td><td><b>בונה</b> משלים את הכנת החפץ; <b>מכה בפטיש</b> עושה את ההכנה הסופית לשימוש. כשהשלבים חופפים – שם נחלקו רב ושמואל.</td></tr>
+<tr><td>📘 <b>מנחת חינוך</b></td><td>כולם מודים שחייב משום <b>מכה בפטיש</b>; המחלוקת רק אם <b>גם</b> בונה. ראיה: הצריכותא – ממקרה למקרה פחות מוצדק לחייב משום בונה.</td></tr>
+<tr><td>📗 <b>מאירי</b> (וכן ירושלמי, ערוה"ש, רמב"ם בפיהמ"ש)</td><td>מכה בפטיש היא מלאכה <b>"שארית"</b>: אם אפשר לשייך את הפעולה לאב אחר – שייכים לשם. רק כשאין אב מתאים – מכה בפטיש. ⇐ אם זה בונה, זה לא מכה בפטיש.</td></tr>
+<tr><td>📙 <b>פני יהושע</b></td><td><b>בונה</b> משלים את יצירת החפץ; <b>מכה בפטיש</b> עושה את ההכנה הסופית לשימוש. בדרך כלל אלו שני שלבים נפרדים; רב ושמואל חלקו דווקא כשהם <b>חופפים</b>.</td></tr>
 </table>
 
-<h2>🏠 ה. בניין במחובר לקרקע</h2>
+<h2>🏠 ה. חיבור דברים לבניין קיים</h2>
 <ul>
 <li><b>רש"י (עירובין קב ע"ב):</b> כל חיבור למחובר לקרקע הוא בונה.</li>
-<li>🪟 אבל <b>שבת קלח ע"א ועירובין קב ע"א:</b> <b>מותר לתלות וילון</b> בשבת!
+<li>🪟 אבל <b>שבת קלח ע"א ועירובין קב ע"א:</b> <b>מותר לתלות וילון</b> בשבת. איך?
  <ul>
- <li><b>תרומת הדשן (סח):</b> לפי רש"י – רק וילון זמני. כך <b>החזון איש</b> (נב, יג).</li>
- <li><b>בית יוסף:</b> וילון שמוסט בקלות ותדיר – אין בו בונה. כך <b>רמ"א (שטו, א), מג"א, משנ"ב, ילקוט יוסף</b>.</li>
+ <li><b>תרומת הדשן (סח):</b> לפי רש"י – רק וילון זמני. כך <b>חזון איש</b> (נב, יג).</li>
+ <li><b>בית יוסף:</b> וילון שמוסט בקלות ותדיר – אין בו בניין. כך <b>רמ"א (שטו, א), מג"א, משנ"ב, ילקוט יוסף</b>.</li>
  </ul></li>
-<li>🖼️ <b>קישוטים על הקיר:</b> מג"א (שטו, ב) מתיר כי אינם מקובעים (וכן ילקוט יוסף). <b>חזון איש</b> – רק אם (א) רגילים להסיר אותם, או (ב) תלייה רופפת. שש"כ (כד, כח-כט) מביא את שתי הדעות.</li>
+<li>🖼️ <b>קישוטים על הקיר:</b> מג"א (שטו, ב) מתיר כי אינם מקובעים (ילקוט יוסף כך). <b>חזון איש</b> – רק אם (א) רגילים להסיר אותם, או (ב) התלייה רופפת. שש"כ (כד) מביא את שתי הדעות.</li>
 </ul>
-<div class="note">📐 <b>פסקי תשובות (שיג, ד) – שלוש מדרגות:</b><br>
-<b>א.</b> תוספת <b>בבניין עצמו</b> (סתימת חור, הנחת אריח) ⇐ אסור משום בונה ב<b>כל שהוא</b>.<br>
-<b>ב.</b> חיבור דבר חיצוני <b>לבניין</b> (תליית וילון) ⇐ אסור רק אם <b>מהודק</b>.<br>
-<b>ג.</b> חפצים <b>שמספיחים לקרקע</b> בלי לחבר ⇐ אסור מדרבנן (משנה עירובין י, ח; רמב"ם כו, ח).</div>
+<div class="note">📐 <b>פסקי תשובות (שיג, ד) – סיכום בשלוש מדרגות:</b><br>
+<b>א.</b> תוספת <b>בבניין עצמו</b> (סתימת חור, הנחת אריח) ⇐ בונה ב<b>כל שהוא</b>.<br>
+<b>ב.</b> חיבור דבר חיצוני <b>לבניין</b> (וילון, קישוט) ⇐ אסור רק אם <b>מהודק</b>.<br>
+<b>ג.</b> חפצים <b>שמונחים</b> על הקרקע בלי חיבור ⇐ אסור רק מדרבנן (משנה עירובין י, ח; רמב"ם כו, ח).</div>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
-<li>🧱 בונה בקרקע – גם תיקון קטן (חור בקיר) הוא מלאכה מדאורייתא.</li>
-<li>🪨 בנייה כדרכה היא בנייה גם בלי קיבוע (השורה העליונה).</li>
-<li>🔨 בונה = יוצר את החפץ; מכה בפטיש = גמר מלאכה לשימוש. הגבול דורש בירור בכל מקרה.</li>
-<li>🪟 וילון שמזיזים תדיר – מותר (רמ"א); החזון איש מגביל לזמני.</li>
+<li>🧱 בונה בקרקע – גם תיקון קטן (חור בקיר) הוא דאורייתא.</li>
+<li>🪨 בנייה כדרכה היא בנייה גם בלי קיבוע.</li>
+<li>🔨 בונה = יצירה; מכה בפטיש = גמר לשימוש. הגבול מטושטש כשהשלבים חופפים.</li>
+<li>🪟 וילון שמזיזים תדיר – מותר (רמ"א); החזו"א מגביל לזמני.</li>
 </ol>
 <p class="next">🔜 בשיעור הבא: בנייה בכלים. ואחריו: אוהל.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s54" data-n="54" hidden>
-<header class="ah"><p class="kick">בונה · יחידה 54</p><h1>בונה – בניין בכלים</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/54-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🛠️ א. השאלה: "אין בניין בכלים"?</h2>
+    <header class="ah"><p class="kick">בונה · יחידה 54</p><h1>בונה – בניין בכלים</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/54-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> בית הלל קובעים "<b>אין בניין בכלים</b>" – ובכל זאת סוגיות רבות אוסרות הרכבת כלים מן התורה. השיעור מברר איך שני הדברים חיים יחד: רש"י מעביר את האיסור ל<b>מכה בפטיש</b>, התוספות מחלקים לפי <b>חוזק החיבור</b>, והרמב"ן לפי <b>יצירת כלי חדש</b>. משם נגזרות שלוש רמות חיבור (רפוי, הדוק, תקוע) ומחלוקת הרמ"א והחזון איש – עם השלכות על פקקים, טרמוס, מטאטא, בלונים ולגו.</div>
+
+<h2>🛠️ א. הסתירה</h2>
 <ul>
-<li>🕎 <b>משנה ביצה ב, ו + גמרא כב ע"א:</b> מנורה של חוליות ביום טוב – <b>בית שמאי</b> אוסרים לזקוף, <b>בית הלל</b> מתירים. ⇐ לבית הלל <b>אין בניין וסתירה בכלים</b>.</li>
-<li><b>רש"י:</b> בניין נאמר בעיקר בבתים ואוהלים.</li>
-<li>❗ אבל סוגיות אחרות מראות שיש איסור בכלים:
+<li>🕎 <b>משנה ביצה ב, ו + גמרא כב ע"א:</b> מנורה של חוליות (מתפרקת) ביום טוב – <b>בית שמאי</b> אוסרים להרכיב, <b>בית הלל</b> מתירים. הגמרא: המחלוקת היא אם יש <b>בניין וסתירה בכלים</b>. ⇐ לבית הלל – אין.</li>
+<li><b>רש"י:</b> "בניין" שייך בעיקר בבתים ואוהלים.</li>
+<li>❗ <b>אבל:</b>
  <ul>
- <li>⛏️ <b>שבת קב ע"ב:</b> הידוק יתד במעדר – רב: בונה, שמואל: מכה בפטיש. לשניהם – <b>איסור תורה</b>.</li>
- <li>🛏️ <b>שבת מז ע"א-ע"ב:</b> מיטה מתקפלת ("של טרסיים") – ר' אבא ורב הונא בר חייא: מותר. רב ושמואל: <b>חייב חטאת</b>. ברייתא: הרכבת מנורה – חייב; קנה סיידים – אסור. ברייתא נוספת: תקיעת חלקי מיטה – דאורייתא; <b>רשב"ג: אם רפוי – מותר</b>. אצל רב חמא נהגו כרשב"ג.</li>
+ <li>⛏️ <b>שבת קב ע"ב:</b> הידוק יתד במעדר – רב: בונה, שמואל: מכה בפטיש. לשניהם – <b>חיוב חטאת</b> בכלי.</li>
+ <li>🛏️ <b>שבת מז ע"א-ע"ב:</b> מיטה מתקפלת – ר' אבא ורב הונא בר חייא מתירים; רב ושמואל: <b>חייב חטאת</b>. ברייתא: המרכיב מנורה – חייב; קנה סיידים – אסור. ברייתא נוספת: תקיעת חלקי מיטה – דאורייתא; <b>רשב"ג: אם רפוי – מותר</b>. אצל רב חמא נהגו כרשב"ג.</li>
  </ul></li>
+<li>⇐ "אין בניין בכלים" <b>לא</b> יכול להיות היתר גורף. צריך לחלק – אבל איפה עובר הקו?</li>
 </ul>
 
-<h2>🧭 ב. שיטות הראשונים</h2>
+<h2>🧭 ב. שלוש דרכים בראשונים</h2>
 <table>
-<tr><th>שיטה</th><th>הסבר</th></tr>
-<tr><td>📕 <b>רש"י</b></td><td>אין בניין בכלים כלל ⇐ הסוגיות עוסקות ב<b>מכה בפטיש</b>. ❓ אבל עדיין קשה: למה ב"ה מתירים להעמיד מנורה?</td></tr>
-<tr><td>📗 <b>תוספות</b></td><td>בקרקע – אסור גם חיבור לא גמור. בכלים – אסור רק <b>חיבור בחוזק ואומנות</b>. חיבור פשוט – מותר.</td></tr>
-<tr><td>📘 <b>רמב"ן</b></td><td>החילוק: <b>בניין בכלים</b> (תוספת לכלי קיים) – מותר; <b>בניין כלים</b> (יצירת כלי שאיננו) – אסור. כולל הרכבת כלי שאי אפשר להשתמש בו בלי הרכבה של מומחה. ותוספת לכלי – אסורה רק אם <b>מחדשת</b> בו משהו.</td></tr>
-<tr><td>📙 <b>רשב"א</b></td><td>לפי יסוד הרמב"ן: <b>המגבן</b> (שבת צה ע"א) חייב משום בונה – כי נותן צורה לחפץ חדש.</td></tr>
-<tr><td>📓 <b>רמב"ם (י, יג)</b></td><td>איחוד חלקים נפרדים = בניין (וכך במגבן ובתקיעת חלקים).</td></tr>
+<tr><th>שיטה</th><th>היסוד</th><th>מה נשאר פתוח</th></tr>
+<tr><td>📕 <b>רש"י</b></td><td>באמת אין בניין בכלים כלל ⇐ הסוגיות שאוסרות עוסקות ב<b>מכה בפטיש</b> (גמר הכלי).</td><td>❓ אם כך, למה ב"ה מתירים להעמיד מנורה? הרי גם זה גמר כלי! ⇐ גם לרש"י צריך חילוק בין הרכבה רפויה לחיבור שמתקן.</td></tr>
+<tr><td>📗 <b>תוספות</b></td><td>יש בניין בכלים, אבל בשונה מקרקע: בקרקע אסור גם חיבור לא גמור; בכלי – רק <b>חיבור בחוזק ובאומנות</b>.</td><td>המנורה של חוליות – הרכבה פשוטה, לא בנייה.</td></tr>
+<tr><td>📘 <b>רמב"ן</b></td><td>"<b>בניין בכלים</b>" (תוספת לכלי קיים) – מותר; "<b>בניין כלים</b>" (יצירת כלי שאיננו) – אסור. כולל הרכבה שצריכה מומחה. ותוספת לכלי – אסורה רק אם <b>מחדשת</b> בו משהו.</td><td>—</td></tr>
 </table>
-<div class="note">🪑 <b>שבט הלוי (ו, לב):</b> לפי הרמב"ן – מותר לשנות ולקבע גובה של <b>סטנדר</b>, כי לא מחדש בו כלום. (גם לתוספות – מותר אם הקיבוע לא בגבורה ואומנות.)</div>
-<p><b>הערה על רש"י:</b> רש"י כותב (שבת כב, ג) שאין איסור קלקול. <b>אבני נזר:</b> כוונתו – כיוון שאין בניין בכלים, גם אין סתירה בכלים (האיסור הוא מכה בפטיש, ואין "סותר" למכה בפטיש).</p>
+<ul>
+<li>🧀 <b>רשב"א:</b> לפי יסוד הרמב"ן מובן ש<b>המגבן</b> (שבת צה ע"א) חייב משום בונה – הוא נותן צורה לחפץ חדש.</li>
+<li>📓 <b>רמב"ם (י, יג):</b> איחוד חלקים נפרדים לאחד – זו בנייה (גבינה, תקיעת חלקים).</li>
+</ul>
+<div class="note">🪑 <b>יישום – שבט הלוי (ו, לב):</b> מותר לשנות ולקבע את גובה ה<b>סטנדר</b> – כרמב"ן, לא מחדש בו כלום. (גם לתוספות כנראה מותר, כל עוד הקיבוע לא בחוזק ואומנות – וזה המצב הרגיל.)</div>
+<p><b>הערה על רש"י:</b> רש"י כותב (על שבת כב, ג) ש"אין איסור קלקול" – והראשונים מקשים, הרי קלקול אסור מדרבנן! <b>אבני נזר</b> ואחרונים: כוונתו – כיוון שאין בניין בכלים, גם <b>אין סתירה בכלים</b> (מכה בפטיש אין לו "סותר"). זה יוביל לשיעור הבא.</p>
 
 <h2>🔩 ג. שלוש רמות חיבור: רפוי, הדוק, תקוע</h2>
+<p>מהסוגיות עולה: תקוע – חייב; רפוי – מותר (רשב"ג). אבל מה עם חיבור שאפשר להדק?</p>
 <ul>
-<li>✅ <b>רפוי</b> – מותר (רשב"ג). ❌ <b>תקוע</b> – חייב חטאת.</li>
-<li><b>רשב"א ותוספות:</b> מותר רק אם החיבור <b>בהכרח</b> יישאר רופף. אם אפשר לתקוע – אסור.</li>
-<li><b>ראב"ד (במאירי), בית יוסף, רמ"א, לבושי שרד, שו"ע הרב:</b></li>
+<li><b>רשב"א ותוספות:</b> מותר רק אם החיבור <b>בהכרח</b> יישאר רופף. אם יש אפשרות לתקוע – אסור.</li>
+<li><b>ראב"ד (במאירי), בית יוסף, רמ"א, לבושי שרד, שו"ע הרב:</b> מסתכלים על <b>דרך החיבור הרגילה</b> של הכלי.</li>
 </ul>
 <table>
-<tr><th>סוג החיבור</th><th>שיטת הראב"ד ורמ"א</th><th>חזון איש (נ, ט-י)</th></tr>
-<tr><td>דרכו <b>לתקוע</b></td><td>❌ אסור אפילו רופף</td><td>❌ אסור להדק, ✅ מותר רופף</td></tr>
-<tr><td>דרכו <b>להדק</b></td><td>✅ רופף, ❌ הידוק</td><td rowspan="2">אין דרכו לתקוע ⇐ ✅ מותר בכל דרך</td></tr>
-<tr><td>חיבור <b>קבוע</b></td><td>❌</td></tr>
+<tr><th>סוג החיבור</th><th>ראב"ד ורמ"א</th><th>חזון איש (נ, ט-י)</th></tr>
+<tr><td>דרכו <b>לתקוע</b></td><td>❌ אסור אפילו רופף</td><td>❌ אסור להדק · ✅ רופף מותר</td></tr>
+<tr><td>דרכו <b>להדק</b> (לא לתקוע)</td><td>✅ רופף · ❌ הידוק</td><td rowspan="2">✅ מותר בכל דרך (כשאין דרכו לתקוע)</td></tr>
+<tr><td>אין דרכו לתקוע ולא להדק</td><td>✅</td></tr>
 </table>
-<p>⇐ <b>שש"כ</b> (כג, מא) סומך על החזו"א ומתיר להדק חיבור שלא מקובל לתקוע. (החזו"א מודה: חיבור קבוע – אסור אפילו רופף.)</p>
+<p>⇐ <b>שש"כ</b> (כג, מא) סומך על החזו"א ומתיר להדק חיבור שלא נהוג לתקוע. (החזו"א מודה: חיבור <b>קבוע</b> – אסור אפילו רופף.)</p>
 
-<h2>🍾 ד. קולות מעשיות</h2>
+<h2>🍾 ד. היישום: פקקים ומה שביניהם</h2>
 <ul>
-<li>🍾 <b>פקקים – ט"ז (שיג, ז):</b> מותר להדק פקק על בקבוק, כי השימוש בבקבוק הוא דווקא בהסרת הפקק.
+<li>🍾 <b>ט"ז (שיג, ז):</b> מותר להדק פקק על בקבוק – כי משתמשים בבקבוק דווקא ע"י הסרת הפקק. שני הסברים לדבריו:
  <ul>
- <li><b>חזון איש:</b> מטרת הכלי היא להיפתח; הבקבוק לא "שלם יותר" עם הפקק – שני המצבים נצרכים.</li>
- <li><b>הגרש"ז (מנחת שלמה א, ט):</b> ההיתר כי החיבור <b>בהכרח עראי</b>. ⇐ הקריטריון: עראיות, לא צורת השימוש.</li>
+ <li>📘 <b>חזון איש:</b> תכלית הכלי היא להיפתח; הבקבוק אינו "שלם יותר" כשהוא סגור. ⇐ הקריטריון: <b>מה המצב השלם של הכלי</b>.</li>
+ <li>📙 <b>הגרש"ז (מנחת שלמה א, ט):</b> החיבור <b>בהכרח עראי</b>. ⇐ הקריטריון: <b>עראיות</b> החיבור.</li>
  </ul></li>
 </ul>
 <table>
-<tr><th>מקרה</th><th>שש"כ (עראיות)</th><th>חזון איש (שלמות הכלי)</th></tr>
-<tr><td>🧴 הברגה חיצונית של טרמוס (נעשית לעתים רחוקות)</td><td>❌ אוסר</td><td>✅ כנראה מקל</td></tr>
-<tr><td>🧹 מקל מטאטא שמחברים ומפרקים תדיר</td><td>✅ מתיר</td><td>❌ כנראה אוסר</td></tr>
-<tr><td>🎈 ניפוח וסגירת בלונים</td><td>✅ מתיר (שורדים זמן קצר)</td><td>❌ כנראה מחמיר</td></tr>
-<tr><td>🧱 לגו שמרכיבים ומשאירים</td><td colspan="2">❌ אסור לשניהם</td></tr>
-<tr><td>🧱 לגו שמרכיבים ומפרקים</td><td colspan="2">✅ מותר לשניהם (שש"כ: לא קבוע; חזו"א: השלמות היא המשחק עצמו)</td></tr>
+<tr><th>מקרה</th><th>שש"כ (עראיות)</th><th>חזון איש (שלמות)</th></tr>
+<tr><td>🧴 הברגה חיצונית של טרמוס (נעשית לעתים רחוקות)</td><td>❌ אוסר – לא עראי</td><td>✅ כנראה מקל – לא שלם יותר</td></tr>
+<tr><td>🧹 מקל מטאטא שמחברים ומפרקים תדיר</td><td>✅ מתיר – עראי</td><td>❌ כנראה אוסר – המטאטא שלם כשמחובר</td></tr>
+<tr><td>🎈 ניפוח וסגירת בלונים</td><td>✅ מתיר – שורד זמן קצר</td><td>❌ כנראה מחמיר – מטרת הבלון להישאר מנופח</td></tr>
+<tr><td>🧱 לגו שמרכיבים ומשאירים</td><td colspan="2">❌ אסור לשניהם (קבוע / זה מצבו השלם)</td></tr>
+<tr><td>🧱 לגו שמרכיבים ומפרקים</td><td colspan="2">✅ מותר לשניהם (לא קבוע / השלמות היא עצם המשחק)</td></tr>
 </table>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
-<li>🛠️ "אין בניין בכלים" אינו היתר גורף – רק להרכבות קלות ורפויות.</li>
-<li>⚖️ רש"י: מכה בפטיש; תוספות: בניין בחוזק; רמב"ן: יצירת כלי חדש.</li>
-<li>🔩 רפוי – מותר; תקוע – חייב; דרכו לתקוע – מחלוקת הרמ"א והחזו"א.</li>
-<li>🍾 פקקים: מותר (ט"ז). מחלוקת השש"כ והחזו"א בטרמוס, מטאטא ובלונים.</li>
+<li>🛠️ "אין בניין בכלים" – רק להרכבות קלות ורפויות; חיבור חזק או יצירת כלי – אסור.</li>
+<li>⚖️ רש"י: מכה בפטיש · תוספות: חוזק ואומנות · רמב"ן: כלי חדש.</li>
+<li>🔩 רפוי – מותר; תקוע – חייב; דרכו לתקוע – מחלוקת רמ"א וחזו"א.</li>
+<li>🍾 פקקים – מותר. טרמוס, מטאטא ובלונים – תלוי אם הולכים לפי עראיות (שש"כ) או שלמות (חזו"א).</li>
 </ol>
 <p class="next">🔜 בשיעור הבא: מכה בפטיש וסותר בכלים – פתיחת קופסאות, שימורים ובקבוקים.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s55" data-n="55" hidden>
-<header class="ah"><p class="kick">בונה · יחידה 55</p><h1>מכה בפטיש וסותר בכלים</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/55-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🏺 א. המשנה: שבירת חבית</h2>
+    <header class="ah"><p class="kick">בונה · יחידה 55</p><h1>מכה בפטיש וסותר בכלים</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/55-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> אחרי הרכבת כלים – הצד ההפוך: <b>פתיחה ושבירה</b>. המשנה מתירה לשבור חבית כדי להגיע לתוכה, "ובלבד שלא יתכוין לעשות כלי". מכאן שני צירים: (1) <b>פתח</b> – מתי פתיחה היא תיקון כלי (פתח להכניס ולהוציא מול להוציא בלבד); (2) <b>סתירה</b> – האם בכלל יש איסור לשבור כלים. בסוף – היישום המעשי: פחיות, שקיות חלב, אריזות וקופסאות שימורים.</div>
+
+<h2>🏺 א. המשנה: שבירת חבית</h2>
 <ul>
 <li><b>משנה שבת כב, ג:</b> "שובר אדם את החבית לאכול הימנה גרוגרות, <b>ובלבד שלא יתכוין לעשות כלי</b>".</li>
-<li><b>רש"י:</b> שבירה היא קלקול – מותר. אבל נקב יפה = תיקון פתח ⇐ תיקון כלי.</li>
+<li><b>רש"י:</b> שבירה גסה היא <b>קלקול</b> – מותר. אבל נקב <b>יפה</b> הוא תיקון פתח ⇐ תיקון כלי – אסור.</li>
 </ul>
 
 <h2>🕳️ ב. פתחים בכלים (שבת קמו ע"א)</h2>
 <ul>
-<li>אין נוקבים נקב חדש. מחלוקת אם מותר להוסיף על נקב קיים. כולם מודים: מותר לפתוח נקב ישן שנסתם.</li>
-<li>📏 <b>רבה:</b> מדאורייתא – רק <b>פתח העשוי להכניס ולהוציא</b>. פתח <b>להוציא בלבד</b> – מדרבנן, גזירה משום <b>לול של תרנגולים</b> (פתח שמכניס אוויר ומוציא הבל).</li>
-<li>⚖️ <b>מה האיסור?</b> <b>רש"י ורמב"ם (כג, א):</b> מכה בפטיש. <b>ר"ן המיוחס ומאירי:</b> בונה (בניין בכלים).</li>
-<li>🔍 <b>חזון איש (נא, י):</b> פתח להכניס ולהוציא הופך את הכלי לשימושי במלואו (אחסון וריקון). פתח להוציא בלבד לא משפר את הכלי – רק מאפשר שימוש חד-פעמי בתוכן.</li>
+<li>ברייתא: אין נוקבים נקב <b>חדש</b>; מחלוקת אם מוסיפים על נקב קיים; כולם מודים שפותחים נקב ישן שנסתם.</li>
+<li>📏 <b>רבה – מה הופך פתח לאיסור תורה?</b> רק פתח <b>העשוי להכניס ולהוציא</b>. פתח <b>להוציא בלבד</b> – מדרבנן, גזירה משום <b>לול של תרנגולים</b> (פתח שמכניס אוויר ומוציא הבל – ושם זה דאורייתא).</li>
+<li>⚖️ <b>איזו מלאכה?</b> <b>רש"י ורמב"ם (כג, א):</b> מכה בפטיש – גמר הכלי. <b>ר"ן המיוחס ומאירי:</b> בונה – בניין בכלי.</li>
+<li>🔍 <b>חזון איש (נא, י) – למה דווקא להכניס ולהוציא?</b> מהות כלי היא <b>אחסון וריקון</b>. פתח כזה הופך אותו לכלי שימושי במלואו. פתח להוציא בלבד לא משפר את הכלי – רק מאפשר להשתמש פעם אחת בתוכן.</li>
 </ul>
 
 <h2>🥫 ג. פחיות, שקיות ושני נקבים</h2>
 <ul>
-<li>✅ <b>ילקוט יוסף ושש"כ (ט, ג):</b> מותר לפתוח <b>פחיות שתייה, שקיות חלב</b> וכדו' – הפתח נועד רק לריקון.</li>
-<li>🥛 <b>הגרש"ז:</b> בשקית חלב – ראוי לעשות נקב קטן מאוד, להוצאה בלבד.</li>
-<li>🧃 <b>שני נקבים בפחית תרכיז</b> (אחד לאוויר, אחד לנוזל):
+<li>✅ <b>ילקוט יוסף ושש"כ (ט, ג):</b> מותר לפתוח <b>פחיות שתייה, שקיות חלב</b> וכדו' – הפתח נועד רק לריקון, והאריזה נזרקת.</li>
+<li>🥛 <b>הגרש"ז:</b> בשקית חלב – עדיף נקב קטן מאוד, שמתאים רק להוצאה.</li>
+<li>🧃 <b>שני נקבים בפחית תרכיז</b> (אחד לאוויר, אחד לנוזל – כדי שיזרום):
  <ul>
- <li>❌ <b>חזון איש (נא, יג):</b> אוסר – זה פתח להכניס (אוויר) ולהוציא (נוזל).</li>
- <li>✅ <b>הגרש"ז (מנחת שלמה ב, יב):</b> מתיר – "להכניס" = להכניס תכולה שהכלי אמור <b>להכיל</b>. לאוויר אין מטרה עצמאית (מלאכה שאינה צריכה לגופה). ולפי החזו"א, גם נקב אחד היה אסור – הרי גם בו נכנס אוויר!</li>
- <li>💡 <b>החזו"א יענה:</b> בנקב אחד האוויר נכנס אבל הפתח לא <b>נועד</b> לכך; כשפותח פתח <b>במיוחד</b> לאוויר – הוא נועד להכנסה.</li>
+ <li>❌ <b>חזון איש (נא, יג):</b> אוסר – יש כאן פתח להכניס (אוויר) ופתח להוציא (נוזל).</li>
+ <li>✅ <b>הגרש"ז (מנחת שלמה ב, יב):</b> מתיר. "להכניס" = להכניס דבר שהכלי אמור <b>להכיל</b>. אוויר אינו כזה – אין לאדם עניין בו (מלאכה שאינה צריכה לגופה). ועוד: לפי החזו"א גם נקב אחד היה אסור – הרי גם דרכו נכנס אוויר!</li>
+ <li>💡 <b>החזו"א יענה:</b> בנקב אחד האוויר נכנס אבל הפתח לא <b>נועד</b> לכך; כשפותחים פתח <b>במיוחד</b> לאוויר – הוא נועד להכנסה.</li>
  </ul></li>
 </ul>
 
-<h2>🔧 ד. תיקון כלאחר יד וגזירה שמא יתכוון לתקן</h2>
+<h2>🔧 ד. הגזירה "שמא יתכוון לתקן"</h2>
+<p>מדוע צריך את התנאי "ובלבד שלא יתכוון"? כי שבירה עלולה להפוך לתיקון.</p>
 <ul>
-<li><b>ביצה לג ע"ב – ר' אליעזר וחכמים:</b> (א) האם תיקון כלי כלאחר יד הוא דאורייתא? (ב) האם גוזרים על שבירת כלי שאפשר לתקנו בשבירה, שמא יתכוון לתקנו?</li>
-<li>📗 <b>תוספות (שבת קמו ע"א):</b> לכולי עלמא גוזרים; המחלוקת רק בתיקון כלאחר יד. ⇐ המשנה מותרת רק ב<b>חבית מוסתקי</b> (שבורה ומודבקת) – גם לחכמים.</li>
-<li>📙 <b>רשב"א ורבים:</b> שתי מחלוקות נפרדות. מוסתקי נצרך רק לר' אליעזר. לחכמים אין גזירה – מותר לשבור כל כלי.</li>
-<li>למה במוסתקי אין גזירה? <b>רש"י:</b> צריך זהירות רבה, ואנשים לא יטרחו. <b>ר"י:</b> כלי שבכלל אי אפשר לשבור כך שיישאר שמיש (מחמיר יותר).</li>
+<li><b>ביצה לג ע"ב – ר' אליעזר וחכמים</b> חולקים בשתי שאלות: (א) האם תיקון כלי <b>כלאחר יד</b> הוא דאורייתא? (ב) האם גוזרים על שבירת כלי שאפשר לתקנו תוך כדי שבירה?</li>
+<li>📗 <b>תוספות (שבת קמו ע"א):</b> שאלה (ב) מוסכמת – <b>כולם גוזרים</b>; המחלוקת רק ב(א). ⇐ המשנה מתירה רק ב<b>חבית מוסתקי</b> (שבורה ומודבקת), גם לחכמים.</li>
+<li>📙 <b>רשב"א ורבים:</b> שתי מחלוקות נפרדות; מוסתקי נצרך רק לר' אליעזר. לחכמים אין גזירה – מותר לשבור כל כלי.</li>
+<li>❓ <b>למה במוסתקי אין גזירה?</b> <b>רש"י:</b> לשבור אותה בלי להרוס צריך זהירות רבה – אנשים לא יטרחו. <b>ר"י:</b> כלי שבכלל אי אפשר לשבור באופן שיישאר שמיש. (ר"י מחמיר יותר.)</li>
 </ul>
 
 <h2>💥 ה. סתירת כלים</h2>
 <ul>
-<li>📜 <b>משנה עירובין ג, ג:</b> משמע שאסור לשבור ארון. 📜 <b>משנה שבת כב, ג:</b> מותר לשבור חבית.</li>
+<li>📜 <b>משנה עירובין ג, ג:</b> משמע שאסור לשבור <b>ארון</b>. 📜 <b>משנה שבת כב, ג:</b> מותר לשבור <b>חבית</b>. ⇐ האם יש איסור סותר בכלים?</li>
 </ul>
 <table>
-<tr><th>אין איסור סתירה בכלים</th><th>יש איסור סתירה בכלים</th></tr>
-<tr><td><b>רש"י</b> (אבני נזר: כי אין בניין בכלים). <b>תוספות בשבת:</b> האיסור רק משום שמא יתקן; במוסתקי אין חשש.</td><td><b>תוספות בעירובין:</b> כשם שיש בניין יש סתירה; במוסתקי – גם אין סתירה. <b>רשב"א:</b> לחכמים מותר אפילו חבית בריאה – קלקול דרבנן שהותר לצורך שבת; הארון בעירובין גדול ונחשב מחובר לקרקע.</td></tr>
+<tr><th>❌ אין איסור סתירה בכלים</th><th>✅ יש איסור סתירה בכלים</th></tr>
+<tr><td><b>רש"י</b> (אבני נזר: כי אין בניין בכלים). <b>תוספות בשבת:</b> האיסור היחיד הוא שמא יתקן; במוסתקי אין חשש.</td><td><b>תוספות בעירובין:</b> כמו שיש בניין יש סתירה; מוסתקי – כלי שאינו חשוב, אין בו לא תיקון ולא סתירה. <b>רשב"א:</b> לחכמים מותר אפילו חבית בריאה – זה קלקול, דרבנן, והותר לצורך שבת. הארון בעירובין גדול ונחשב כמחובר.</td></tr>
 </table>
-<p>⚖️ <b>להלכה:</b> <b>שו"ע (שיד, א)</b> כתוספות בעירובין – אסור לסתור כלים, חוץ ממוסתקי. <b>רמ"א</b> מוסיף: כלי של 40 סאה = מחובר. <b>הגר"א, ערוך השולחן, הרב עובדיה</b> (יחוה דעת ב, מב) – כרשב"א והר"ן.</p>
+<p>⚖️ <b>להלכה:</b> <b>שו"ע (שיד, א)</b> כתוספות בעירובין – אסור, חוץ ממוסתקי. <b>רמ"א:</b> כלי של 40 סאה – כמחובר. <b>הגר"א, ערוך השולחן, הרב עובדיה</b> (יחוה דעת ב, מב) – כרשב"א והר"ן: מותר.</p>
 
 <h2>📦 ו. אריזות</h2>
 <ul>
-<li><b>שבת קמו ע"א:</b> מותר לחתוך כלים שבישלו בהם תמרים. <b>כלבו:</b> הכלי הוא רק <b>קליפה</b> לאוכל. <b>חזון איש:</b> הפתיחה בדרך קלקול, והוא מתעניין בתוכן – אין אפילו איסור דרבנן. <b>ר"ן המיוחס:</b> כך גם בחבית – מותר אפילו כלי רגיל אם מתעניין בתכולתו.</li>
-<li><b>מגן אברהם ומשנ"ב (שיד, מ):</b> הקולא רק בכלים שאינם כלים גמורים.</li>
-<li>✅ <b>להלכה:</b> מותר לפתוח אריזות שאינן כלים קבועים, כשרוצה רק בתכולה.</li>
+<li><b>שבת קמו ע"א:</b> מותר לחתוך כלים (חותלות) שבישלו בהם תמרים.</li>
+<li><b>כלבו:</b> האריזה היא רק <b>קליפה</b> לאוכל. <b>חזון איש:</b> הפתיחה היא בדרך קלקול, והעניין הוא בתוכן – אין אפילו דרבנן. <b>ר"ן המיוחס:</b> כך גם בחבית – מותר לשבור אפילו כלי רגיל אם העניין הוא בתכולה.</li>
+<li><b>מגן אברהם ומשנ"ב (שיד, מ):</b> רק כלים שאינם כלים גמורים.</li>
+<li>✅ <b>להלכה:</b> מותר לפתוח אריזות שאינן כלי קבוע, כשרוצים רק בתוכן.</li>
 </ul>
 
 <h2>🥫 ז. קופסאות שימורים</h2>
 <ul>
-<li>📘 <b>חזון איש (נא, יא):</b> קופסה מרותכת <b>איבדה שם כלי</b> – הפתיחה <b>יוצרת</b> כלי! קל וחומר מנקב יפה – מתלבט אם לאסור, אפילו כשמרוקן ומשליך מיד. (יתרון: מותר להרוס אותה, כי סגורה אינה כלי.) כך <b>מנחת יצחק ושש"כ</b>.</li>
-<li>✅ <b>הגרש"ז ומנחת יצחק:</b> מותר לפתוח קופסאות שלא רגילים לשמור אחרי הריקון ⇐ כמעט כל קופסת שימורים היום.</li>
-<li>📙 <b>מנוחת אהבה:</b> הקופסה היא כלי גם כשסגורה ⇐ אסור לנקב; עדיף להרוס אותה, או לפתוח לפני שבת.</li>
-<li>📗 <b>ילקוט יוסף בשם הרב עובדיה:</b> מותר – (א) אין סתירה בכלים, (ב) מדין חותלות (אריזה כקליפה).</li>
+<li>📘 <b>חזון איש (נא, יא):</b> קופסה מרותכת <b>איבדה שם כלי</b> – אי אפשר להשתמש בה. ⇐ הפתיחה <b>יוצרת</b> כלי! קל וחומר מפתח יפה ⇐ מתלבט אם לאסור, אפילו כשמרוקן וזורק מיד. (מצד שני – מותר להרוס אותה, כי סגורה אינה כלי.) <b>מנחת יצחק ושש"כ</b> הולכים בדרכו.</li>
+<li>✅ <b>הגרש"ז ומנחת יצחק:</b> מותר לפתוח קופסאות שלא שומרים אחרי הריקון ⇐ כמעט כל קופסה היום.</li>
+<li>📙 <b>מנוחת אהבה:</b> חולק – הקופסה היא כלי גם סגורה. אסור לנקב; עדיף להרוס אותה בפתיחה, או לפתוח לפני שבת.</li>
+<li>📗 <b>ילקוט יוסף בשם הרב עובדיה:</b> מותר – (א) אין סתירה בכלים, (ב) דין חותלות.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
-<li>🏺 מותר לשבור/לפתוח כלי כדי להגיע לתכולה – אסור לעשות פתח יפה/שימושי.</li>
+<li>🏺 מותר לשבור/לפתוח כדי להגיע לתוכן – לא לעשות פתח יפה ושימושי.</li>
 <li>🕳️ פתח להכניס ולהוציא – דאורייתא; להוציא בלבד – דרבנן.</li>
-<li>🥤 פחיות ושקיות חלב – מותר (נזרקות). שני נקבים: החזו"א אוסר, הגרש"ז מתיר.</li>
-<li>💥 סתירת כלים: השו"ע אוסר (חוץ ממוסתקי); הגר"א והרב עובדיה מקלים.</li>
-<li>🥫 שימורים: החזו"א מתלבט; הגרש"ז והרב עובדיה מתירים.</li>
+<li>🥤 פחיות ושקיות חלב – מותר. שני נקבים: חזו"א אוסר, גרש"ז מתיר.</li>
+<li>💥 סתירת כלים: שו"ע אוסר (חוץ ממוסתקי); הגר"א והרב עובדיה מקלים.</li>
+<li>🥫 שימורים: חזו"א מתלבט; גרש"ז והרב עובדיה מתירים.</li>
 </ol>
 <p class="next">🔜 בשיעור הבא: חזרה לבונה – נטיית אוהל.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s56" data-n="56" hidden>
-<header class="ah"><p class="kick">בונה · יחידה 56</p><h1>מלאכת בונה – אוהל</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/56-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>⛺ א. אוהל – תולדת בונה</h2>
+    <header class="ah"><p class="kick">בונה · יחידה 56</p><h1>מלאכת בונה – אוהל</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/56-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> החלק האחרון של בונה – <b>אוהל</b>. אוהל הוא תולדת בונה, אבל שונה מבניין רגיל: הוא לא מחבר חלקים, אלא <b>יוצר מרחב</b> מכוסה או תחום. מכאן ההבחנה בין <b>גג</b> (תמיד אוהל) ל<b>מחיצה</b> (רק כשהיא מגדירה מרחב בעל משמעות). אחר כך – אוהל שנוצר בלי כוונה להאהיל (חביות, כסא מתקפל, גגון עגלה, חופה), ולבסוף הגדרת אוהל עראי ודין <b>טפח</b> שהיה פרוס מערב שבת.</div>
+
+<h2>⛺ א. אוהל – תולדת בונה</h2>
 <ul>
-<li><b>רמב"ם (י, יג):</b> העושה אוהל קבוע – <b>תולדת בונה</b>.</li>
-<li>🪟 <b>משנה שבת יז, ז – פקק החלון:</b> ר' אליעזר מתיר רק אם קשור ותלוי; חכמים מתירים גם בלי.</li>
-<li><b>ר' יוחנן (קכה ע"ב):</b> כולם מודים שאין עושים <b>אוהל עראי בתחילה</b>; המחלוקת רק ב<b>הוספה</b> על אוהל עראי קיים. ⇐ להלכה כחכמים: מותר להוסיף.</li>
+<li><b>רמב"ם (י, יג):</b> העושה אוהל קבוע – <b>תולדת בונה</b>. אוהל עראי – אסור מדרבנן.</li>
+<li>🪟 <b>משנה שבת יז, ז – פקק החלון:</b> ר' אליעזר מתיר לפקוק רק אם הפקק קשור ותלוי; חכמים – גם בלי.</li>
+<li><b>ר' יוחנן (קכה ע"ב):</b> כולם מודים שאין עושים <b>אוהל עראי בתחילה</b>; המחלוקת רק ב<b>הוספה</b> על אוהל עראי קיים. ⇐ להלכה כחכמים: <b>מותר להוסיף</b>.</li>
 </ul>
 
 <h2>🧱 ב. גג מול מחיצה</h2>
+<p>אם וילון מותר וסוכה אסורה – מה ההבדל? התשובה תלויה בשאלה <b>מה המחיצה עושה</b>.</p>
 <ul>
-<li>🪟 <b>שבת קלח ע"א:</b> מותר לנטות וילון. <b>רש"י:</b> "אין אוהל אלא דבר העשוי כעין גג". מחיצה לצניעות – מותרת.</li>
-<li>🌿 <b>עירובין מד ע"א:</b> אסור להעמיד דופן <b>שלישית</b> של סוכה (מכשירה) – מותר דופן רביעית (תוספת).</li>
-<li><b>רש"י:</b> מחיצות מותרות, אבל אסור להקים מחיצות <b>המייצרות אוהל</b> – כלומר תוחמות שטח מוגדר.</li>
+<li>🪟 <b>שבת קלח ע"א:</b> מותר לנטות וילון. <b>רש"י:</b> "אין אוהל אלא דבר העשוי כעין גג" – מחיצה לצניעות אינה אוהל.</li>
+<li>🌿 <b>עירובין מד ע"א:</b> אסור להעמיד דופן <b>שלישית</b> של סוכה (היא מכשירה את הסוכה); מותר דופן <b>רביעית</b> (רק מוסיפה).</li>
+<li><b>רש"י (שבת קכה ע"ב):</b> מחיצות בעיקרון מותרות, אבל אסור להקים מחיצות <b>המייצרות אוהל</b> – כלומר תוחמות שטח מוגדר. בסוכה זה ברור (ההלכה מזהה את השטח כסוכה); בשאר מקומות צריך לברר.</li>
 </ul>
 <div class="note">📗 <b>ר"ת (תוספות, ריטב"א) – שלושה סוגי מחיצות:</b><br>
-✅ מחיצה <b>לצניעות</b> בלבד – מותר.<br>
-❌ מחיצה <b>המכשירה</b> (סוכה, היתר טלטול) – אסור.<br>
+✅ מחיצה <b>לצניעות</b> בלבד, שאינה תוחמת – מותר.<br>
+❌ מחיצה <b>המכשירה</b> – בעלת משמעות הלכתית (סוכה, היתר טלטול) – אסור.<br>
 ✅ <b>תוספת</b> על מחיצה קיימת – מחלוקת ר"א וחכמים, להלכה מותר.<br>
 ⚖️ כך <b>שו"ע ורמ"א (שטו, א)</b>.</div>
 
 <h2>🔬 ג. מה ההבדל בין אוהל לבניין?</h2>
 <ul>
-<li>📙 <b>אבן האזל (י, יז):</b> בונה = <b>חיבור חלקים</b> שנועד ליצור <b>מרחב תחום</b>. כל אחד מהמאפיינים הוא תולדה נפרדת:
+<li>📙 <b>אבן האזל (י, יז):</b> בונה במהותו = <b>חיבור חלקים</b> שנועד ליצור <b>מרחב תחום</b>. כל אחד משני המרכיבים יוצר תולדה בפני עצמה:
  <ul>
- <li>🧀 חיבור חלקים בלי מרחב (גבינה, בניין בכלים).</li>
- <li>⛺ יצירת מרחב בלי חיבור חלקים – <b>אוהל</b> (סכך, ומחיצות שמגדירות מרחב – לרש"י: תחום; לר"ת: היתר הלכתי).</li>
+ <li>🧀 <b>חיבור חלקים</b> בלי מרחב – גבינה, בניין בכלים.</li>
+ <li>⛺ <b>יצירת מרחב</b> בלי חיבור חלקים – <b>אוהל</b>.</li>
+ </ul></li>
+<li>⇐ זה מסביר למה גג (מגדיר מרחב מתחתיו) תמיד אוהל, ומחיצה – רק כשהיא מגדירה מרחב בעל משמעות (רש"י: תחום; ר"ת: היתר הלכתי).</li>
+</ul>
+
+<h2>🛢️ ד. האהלה בלי כוונה – קדרה על חביות</h2>
+<ul>
+<li><b>משנה ביצה ד, ה:</b> אסור להעמיד קדרה על גבי חביות – נוצר מבנה כעין אוהל, גם בלי כוונה להאהיל. <b>גמרא (לב ע"ב):</b> מותר בשינוי – גג לפני מחיצות (להחזיק את הקדרה ואז להכניס את החביות).</li>
+<li><b>רש"י:</b> זה רק לר' יהודה (דבר שאינו מתכוון – אסור). להלכה מותר.</li>
+<li><b>תוספות ורשב"א:</b> חולקים. זה לא "דבר שאינו מתכוון" – הוא מתכוון בדיוק לצורה שהוא בונה, רק לא להאהיל. ⇐ אסור גם להלכה.
+ <ul>
+ <li><b>תוספות:</b> אבל רק כשיש מחיצות; ואם השטח צר – רק כשהקים את המחיצות בשבת.</li>
+ <li><b>רשב"א בשם תוספות אחרים:</b> רק כשיש צורך בחלל שנוצר מתחת.</li>
  </ul></li>
 </ul>
 
-<h2>🛢️ ד. האהלה בלי כוונה</h2>
-<ul>
-<li><b>משנה ביצה ד, ה:</b> אסור להעמיד קדרה על גבי חביות (נוצר כעין אוהל). <b>גמרא (לב ע"ב):</b> בשינוי – גג לפני מחיצות – מותר.</li>
-<li><b>רש"י:</b> זה רק לר' יהודה (דבר שאינו מתכוון אסור).</li>
-<li><b>תוספות ורשב"א:</b> חולקים – הוא מתכוון ליצור את הצורה, רק לא להאהיל. <b>תוספות:</b> אסור רק אם יש מחיצות, ואם השטח לא רחב מדי – רק כשמקים את המחיצות בשבת. <b>רשב"א בשם תוספות אחרים:</b> רק אם יש צורך בחלל שמתחת.</li>
-</ul>
-
 <h2>🪑 ה. כסא טרסקל, גגון עגלה וחופה</h2>
-<ul>
-<li><b>שבת קלח ע"א:</b> מותר להקים <b>כסא טרסקל</b> (מתקפל).</li>
-</ul>
+<ul><li><b>שבת קלח ע"א:</b> מותר לפתוח <b>כסא טרסקל</b> (מתקפל, עם עור מתוח). למה?</li></ul>
 <table>
 <tr><th></th><th>📕 נודע ביהודה (תניינא, ל)</th><th>📘 חזון איש (נב, ו)</th></tr>
-<tr><td>טעם ההיתר בטרסקל</td><td>אין כוונה להאהיל (כרשב"א)</td><td>מחובר מראש – יחידה אחת לפרישה וקיפול</td></tr>
-<tr><td>👶 גגון עגלה / ☂️ מטרייה</td><td>❌ אסור – יש כוונה להאהיל</td><td>✅ מותר – בנוי מראש ומוכן לפרישה</td></tr>
+<tr><td>טעם ההיתר בטרסקל</td><td>אין כוונה <b>להאהיל</b> (כרשב"א) – רוצים לשבת, לא לכסות</td><td>הכסא <b>מחובר ומוכן מראש</b> – יחידה אחת לפרישה וקיפול</td></tr>
+<tr><td>👶 גגון עגלה / ☂️ מטרייה</td><td>❌ אסור – כאן בדיוק יש כוונה להאהיל</td><td>✅ מותר – בנוי מראש, רק נפרש</td></tr>
 </table>
-<p>⚖️ <b>שש"כ והרב עובדיה</b> – כחזון איש: מותר לפתוח גגון עגלה.</p>
+<p>⚖️ <b>שש"כ והרב עובדיה</b> – כחזון איש: מותר לפתוח גגון של עגלה.</p>
 <ul>
-<li>💒 <b>חופה וטלית:</b> מג"א (שטו, ח) – מותר כי מורכבת מראש. לנו"ב – "האהלה" היא רק כשמתכוון <b>להגן</b> על מה שתחת. ⇐ מותר לפרוש טליתות מעל החתנים בשבת ובשמחת תורה.</li>
+<li>💒 <b>חופה וטלית:</b> <b>מג"א (שטו, ח):</b> מותר לפרוש חופה – כי מורכבת מראש (מתאים לחזו"א). לנו"ב צריך להגדיר אחרת: "האהלה" היא רק כשמתכוון <b>להגן</b> על מה שמתחת – ובחופה אין זו המטרה. ⇐ מותר לפרוש טליתות מעל החתנים בשבת ובשמחת תורה.</li>
 </ul>
 
-<h2>📏 ו. הגדרת אוהל עראי – הטפח</h2>
+<h2>📏 ו. אוהל עראי ודין הטפח</h2>
 <ul>
-<li>אוהל עראי – "פטור אבל אסור". <b>רמב"ם:</b> גזירה שמא יבנה קבע. חלה רק על אוהל <b>חדש</b>.</li>
-<li><b>עירובין קב ע"א (רב עמרם בשם רב אסי):</b> גג ברוחב <b>טפח</b> מלפני שבת – מותר להרחיב. הגג צריך להיות <b>ניכר</b> ⇐ <b>ריטב"א:</b> חלק גלול אינו נחשב. כך <b>שו"ע</b>.</li>
+<li>אוהל עראי – "פטור אבל אסור". <b>רמב"ם:</b> גזירה שמא יבנה אוהל קבע. הגזירה חלה רק על יצירת אוהל <b>חדש</b>.</li>
+<li><b>עירובין קב ע"א (רב עמרם בשם רב אסי):</b> אם היה גג ברוחב <b>טפח</b> מלפני שבת – מותר להרחיב אותו בשבת. כיוון שהגזירה היא שמא יבנה קבע, הטפח צריך להיות <b>ניכר</b> ⇐ <b>ריטב"א:</b> חלק מגולגל אינו נחשב. כך <b>שו"ע</b>.</li>
+<li>❓ מה משמעות הטפח? כאן נחלקו:</li>
 </ul>
 <table>
 <tr><th></th><th>רש"י</th><th>רי"ף ורמב"ם (ר"ן, לבוש)</th><th>פרי מגדים</th></tr>
-<tr><td>אוהל <b>קבוע</b> בלי טפח</td><td>✅ אינו אוהל</td><td colspan="2">❌ אוהל עראי</td></tr>
-<tr><td>אוהל <b>זמני</b> עם טפח</td><td>אוהל עראי</td><td>❌ אוהל קבוע (דאורייתא)</td><td>אוהל עראי (צריך טפח <b>וגם</b> קביעות)</td></tr>
+<tr><td>ההבנה</td><td>פחות מטפח – אינו גג כלל</td><td>גג בלי טפח = אוהל עראי; עם טפח = קבע</td><td>קבע צריך טפח <b>וגם</b> קביעות</td></tr>
+<tr><td>אוהל קבוע בלי טפח</td><td>✅ אינו אוהל</td><td colspan="2">❌ אוהל עראי</td></tr>
+<tr><td>אוהל זמני עם טפח</td><td>אוהל עראי</td><td>❌ אוהל קבוע (דאורייתא)</td><td>אוהל עראי</td></tr>
 </table>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
-<li>⛺ אוהל קבוע – דאורייתא; עראי – דרבנן, רק ביצירה חדשה. מותר להוסיף על טפח קיים.</li>
+<li>⛺ אוהל = יצירת מרחב. קבוע – דאורייתא; עראי – דרבנן, רק ביצירה חדשה.</li>
 <li>🧱 גג – אסור; מחיצה לצניעות – מותרת; מחיצה מכשירה – אסורה.</li>
-<li>☂️ גגון עגלה: החזו"א, שש"כ והרב עובדיה מתירים; הנו"ב אוסר.</li>
+<li>📏 טפח שפרוס מערב שבת (ניכר) – מותר להרחיב.</li>
+<li>☂️ גגון עגלה: חזו"א, שש"כ, הרב עובדיה – מותר; נו"ב – אסור.</li>
 <li>💒 חופה וטלית מעל החתנים – מותר.</li>
 </ol>
 <p class="next">🏁 סיום מלאכת בונה. 🔜 בשיעור הבא: מלאכת צד.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s57" data-n="57" hidden>
-<header class="ah"><p class="kick">צד · יחידה 57</p><h1>מלאכת צד</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/57-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🦌 א. המשנה: מהי צידה?</h2>
+    <header class="ah"><p class="kick">צד · יחידה 57</p><h1>מלאכת צד</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/57-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> צידה אינה "לסגור דלת על חיה" – היא <b>הבאת החיה לשליטת האדם</b>, למצב שהיא כבר לא "מחוסרת צידה". השיעור מגדיר מתי חיה נחשבת ניצודה (ביבר קטן/גדול, אריה, חיה חולה), על אילו חיות בכלל יש צידה (<b>דבר שבמינו ניצוד</b> – ויסוד האבני נזר שהתוצר בצידה <b>סובייקטיבי</b>), חיות שברשות האדם, היתרים לחיות מסוכנות ומציקות, ולבסוף פסיק רישא בצידה.</div>
+
+<h2>🦌 א. המשנה: מתי החיה ניצודה?</h2>
 <ul>
 <li><b>משנה שבת יג, ה:</b> הצד צפור למגדל וצבי לבית – חייב. <b>חכמים:</b> גם לגינה, לחצר ולביברים.</li>
-<li>🔑 <b>רשב"ג (כלל):</b> "<b>מחוסר צידה – פטור</b> (אבל אסור מדרבנן), <b>שאינו מחוסר צידה – חייב</b>".</li>
-<li>📜 <b>משנה ביצה ג, א:</b> מגדירה אילו חיות "<b>ניצודות ועומדות</b>" ⇐ מותר לתופסן ביום טוב.</li>
-<li>⇐ <b>צידה = הבאת החיה למצב שבו היא נתונה לשליטת האדם</b> ואינה יכולה להימלט. לא מספיק "לסגור דלת".</li>
+<li>🔑 <b>רשב"ג – הכלל:</b> "<b>מחוסר צידה – פטור</b> (ואסור מדרבנן), <b>שאינו מחוסר צידה – חייב</b>". כלומר: אם צריך עוד מאמץ כדי לתפוס אותה – הצידה לא הושלמה.</li>
+<li>📜 <b>משנה ביצה ג, א:</b> מגדירה חיות "<b>ניצודות ועומדות</b>" – מותר לתופסן ביום טוב. ⇐ יש נקודה שממנה החיה כבר בשליטה, ותפיסתה אינה צידה.</li>
 </ul>
 
-<h2>📐 ב. ביבר קטן וביבר גדול (שבת קו ע"ב – רב אשי)</h2>
+<h2>📐 ב. ביבר קטן וביבר גדול</h2>
+<p><b>שבת קו ע"ב – רב אשי</b> מציע שלושה מבחנים למקום שבו החיה נחשבת ניצודה:</p>
 <ol>
-<li>🏃 <b>"שחייה אחת"</b> – האם האדם יכול להגיע ולתפוס את החיה בריצה/שחייה אחת (קריטריון סובייקטיבי).</li>
-<li>🌗 <b>רוחב הביבר</b> – כשצל הכתלים נוגע זה בזה (<b>תוספות:</b> היה גובה סטנדרטי לכתלים, ולכן זה רוחב קבוע).</li>
-<li>🕳️ <b>פינות וחרכים</b> – האם יש לחיה מקומות להתחמק.</li>
+<li>🏃 <b>"שחייה אחת"</b> – האדם יכול להגיע ולתפוס אותה בריצה/זינוק אחד (מבחן לפי יכולת האדם).</li>
+<li>🌗 <b>רוחב</b> – כשצל הכתלים נוגע זה בזה (<b>תוספות:</b> לכתלי ביברים היה גובה קבוע, ולכן זה רוחב מוגדר).</li>
+<li>🕳️ <b>מסתור</b> – אין פינות וחרכים שבהם החיה יכולה להתחמק.</li>
 </ol>
-<p>⇐ בכל ההגדרות: אם החיה יכולה לחמוק – אינה ניצודה. <b>רמב"ם (י, כ)</b> פוסק גם את הסובייקטיבי וגם את האובייקטיבי. כך <b>שו"ע (שטז, א)</b>.</p>
+<p>⇐ המכנה המשותף: <b>אם החיה יכולה לחמוק – היא לא ניצודה</b>. <b>רמב"ם (י, כ)</b> פוסק גם מבחן סובייקטיבי וגם אובייקטיבי; כך <b>שו"ע (שטז, א)</b>.</p>
 <ul>
-<li>🦁 <b>אריה</b> – אינו ניצוד עד שיכניסנו ל<b>כלוב</b> שלו (גם בידו הוא מסוכן).</li>
-<li>🤒 חיה <b>חולה מאוד, זקנה, חגרת או עייפה</b> – כבר "ניצודה ועומדת" – אין איסור דאורייתא (משוחררת – דרבנן).</li>
-<li>😴 צבי <b>ישן או סומא</b> – חייב, כי כשירגיש יברח.</li>
+<li>🦁 <b>אריה:</b> אינו ניצוד עד שיכניסנו ל<b>כלוב</b> שלו – גם כשהוא ביד, הוא מסוכן ויכול להשתחרר.</li>
+<li>🤒 <b>חיה חולה מאוד, זקנה, חגרת או עייפה</b> שלא יכולה לברוח – כבר "ניצודה ועומדת": אין דאורייתא (אבל אם משוחררת – דרבנן).</li>
+<li>😴 <b>צבי ישן או סומא:</b> חייב – כשירגיש באדם הוא יברח.</li>
 </ul>
 
 <h2>🐜 ג. "דבר שבמינו ניצוד"</h2>
 <ul>
-<li><b>שבת קז ע"ב:</b> ר' אליעזר ור' יהושע – האם חייב על צידת <b>פרעוש</b>? <b>רב אשי:</b> מחלוקת בדבר <b>שאין במינו ניצוד</b>.</li>
-<li>❓ אבל הגמרא אומרת שהמשנה שתולה את החיוב בצורך – היא ר' שמעון (מלאכה שאינה צל"ג), ור' יהודה מחייב תמיד. אז מה החידוש?</li>
+<li><b>שבת קז ע"ב:</b> ר' אליעזר ור' יהושע חולקים אם חייב על צידת <b>פרעוש</b>. <b>רב אשי:</b> המחלוקת היא בדבר <b>שאין במינו ניצוד</b>.</li>
+<li>❓ <b>הקושי:</b> במקום אחר הגמרא אומרת שהמשנה שתולה את החיוב ב<b>צורך</b> – היא ר' שמעון (מלאכה שאינה צריכה לגופה פטור), ור' יהודה מחייב תמיד. אז מה חדש כאן?</li>
 </ul>
 <table>
-<tr><th>תוספות – שלוש קטגוריות</th><th>דין</th></tr>
-<tr><td>🐜 <b>אין במינו ניצוד</b></td><td>מחלוקת ר"א ור' יהושע – אפילו אם צד לצורך</td></tr>
-<tr><td>🐇 <b>במינו ניצוד</b></td><td>תלוי בכוונת הצד (מחלוקת ר' יהודה ור' שמעון)</td></tr>
-<tr><td>🦌 חיות ש<b>השימוש בהן רחב</b></td><td>חייב גם בלי כוונת שימוש – מעין "פסיק רישא" של תועלת</td></tr>
+<tr><th>📗 תוספות – שלוש קטגוריות</th><th>הדין</th></tr>
+<tr><td>🐜 <b>אין במינו ניצוד</b></td><td>מחלוקת ר"א ור' יהושע – אפילו כשצד לצורך</td></tr>
+<tr><td>🐇 <b>במינו ניצוד</b></td><td>תלוי בכוונת הצד: לצורך – חייב; שלא לצורך – מחלוקת ר' יהודה ור' שמעון</td></tr>
+<tr><td>🦌 חיה ש<b>שימושה רחב</b></td><td>חייב גם בלי כוונת שימוש – הכניסה לשליטת האדם שימושית ממילא ("פסיק רישא" של תועלת)</td></tr>
 </table>
 <ul>
-<li><b>רש"י:</b> רק שני סוגים; המחלוקת רק כשצד <b>שלא לצורך</b>.</li>
-<li>❓ <b>הרמב"ם</b> פוסק כר' יהודה (מלאכה שאינה צל"ג – חייב), ובכל זאת חייב רק על מין שבמינו ניצוד. למה?</li>
-<li>💡 <b>אבני נזר (קפט, ז):</b> בשאר המלאכות יש <b>תוצר אובייקטיבי</b>. בצידה אין – התוצר הוא <b>סובייקטיבי</b>, תלוי בצורך האדם (לכן גם "שחייה אחת"). ⇐ צידת מה שאין במינו ניצוד – <b>אינה המלאכה כלל</b>.</li>
+<li>📕 <b>רש"י:</b> רק שני סוגים, והמחלוקת היא רק בצד שלא לצורך.</li>
+<li>❓ <b>הרמב"ם</b> פוסק כר' יהודה (מלאכה שאינה צל"ג – חייב), ובכל זאת חייב רק על מין שבמינו ניצוד. איך?</li>
+<li>💡 <b>אבני נזר (קפט, ז):</b> בשאר המלאכות יש <b>תוצר אובייקטיבי</b> (קמח, בגד) – לא משנה אם האדם צריך אותו. בצידה אין: התוצר הוא <b>החיה מוכנה לשימוש האדם</b> – זה <b>סובייקטיבי</b>. (לכן גם המבחן של "שחייה אחת".) ⇐ צידת מה שאין במינו ניצוד – <b>אינה המלאכה כלל</b>, לא רק "אינה צריכה לגופה".</li>
+<li>⇐ כך מובנות שלוש הקטגוריות: אין במינו ניצוד – גם אחרי שנלכד אינו מוכן לשימוש; במינו ניצוד – תלוי בכוונה; שימוש רחב – תמיד שימושי.</li>
 </ul>
 
 <h2>🐄 ד. חיות שברשותו</h2>
 <ul>
-<li><b>משנה שבת יד, א:</b> פטור על צידת חיה ועוף שברשותו. <b>ירושלמי (ר' יוסה):</b> שור שמרד מול שלא מרד.</li>
-<li>⚖️ <b>שו"ע שטז, ב</b> (מג"א, ערוה"ש, משנ"ב נט, שש"כ כז, לד-לו) – שלוש מדרגות:
+<li><b>משנה שבת יד, א:</b> פטור על צידת חיה ועוף <b>שברשותו</b>. <b>ירושלמי (ר' יוסה):</b> מחלק בין שור שמרד לשור שלא מרד.</li>
+<li>⚖️ <b>שו"ע שטז, ב</b> (ומג"א, ערוה"ש, משנ"ב נט, שש"כ כז) – שלוש מדרגות:
  <ol>
- <li>✅ בהמות <b>שאינן מתחמקות</b> כלל – אין איסור צידה.</li>
- <li>⚖️ חיות שלא נתפסות בכל עת, אבל <b>חוזרות</b> לבסוף – מחלוקת <b>שו"ע ורמ"א</b>.</li>
- <li>❌ חיות <b>שמרדו</b> ואינן מאפשרות לתופסן – צידה <b>מדאורייתא</b>.</li>
+ <li>✅ בהמות <b>שאינן מתחמקות</b> מאנשים – אין צידה כלל.</li>
+ <li>⚖️ חיות שלא נתפסות בכל עת, אבל <b>חוזרות</b> למרות האדם – מחלוקת <b>שו"ע ורמ"א</b>.</li>
+ <li>❌ חיות <b>שמרדו</b> ואינן מאפשרות תפיסה כרגע – צידה <b>מדאורייתא</b>.</li>
  </ol></li>
 </ul>
 
 <h2>🐍 ה. חיות מסוכנות ומציקות</h2>
 <ul>
-<li><b>שבת קז ע"א:</b> מותר לצוד <b>נחשים ועקרבים</b> (שאינם ארסיים) – צידתם רק דרבנן. ארסיים – <b>חובה</b> לצוד ולהרוג (פיקוח נפש).</li>
-<li>🦟 <b>תוספות:</b> מותר לצוד ולהשליך <b>פרעושים</b> וכדומה.</li>
-<li>🦂 <b>שבת קכא ע"ב:</b> מותר להרוג צרעות ועקרבים "<b>לפי תומו</b>". <b>רשב"א:</b> מותר לדרוס בכוונה, אבל שלא ייראה שבכוונה. כך <b>שו"ע (שטז, י)</b>.</li>
-<li>💡 <b>מרכבת המשנה:</b> למה הריגה חמורה מצידה? צידה אינה יוצרת מציאות אובייקטיבית חדשה – אפשר להקל בדרבנן. נטילת נשמה – כן.</li>
+<li><b>שבת קז ע"א:</b> מותר לצוד <b>נחשים ועקרבים</b> (שאינם ארסיים) – כי צידתם דרבנן בלבד (אין במינם ניצוד). ארסיים – <b>חובה</b> לצוד ולהרוג.</li>
+<li>🦟 <b>תוספות:</b> הרחיבו – מותר לצוד ולהשליך <b>פרעושים</b> וחיות עוקצות.</li>
+<li>🦂 <b>שבת קכא ע"ב:</b> מותר להרוג צרעות ועקרבים "<b>לפי תומו</b>". <b>רשב"א:</b> מותר לדרוס בכוונה, אבל באופן שלא ייראה מכוון. כך <b>שו"ע (שטז, י)</b>.</li>
+<li>💡 <b>מרכבת המשנה:</b> למה הריגה חמורה מצידה? כמו האבני נזר – צידה לא יוצרת מציאות אובייקטיבית חדשה, ולכן אפשר להקל בדרבנן לצורך. נטילת נשמה יוצרת – ולכן קשה יותר להקל.</li>
 </ul>
-<div class="note">📋 <b>לסיכום ההלכה:</b><br>
+<div class="note">📋 <b>ההלכה בקצרה:</b><br>
 ☠️ חיה שעלולה לסכן – <b>חובה</b> לצוד ולהרוג (פיקוח נפש).<br>
 🦂 חיה שנשיכתה כואבת – מותר לצוד, ולהרוג "לפי תומו".<br>
 🪰 חיה מציקה בעלמא – מותר להבריח, או לתפוס כדי להשליך מיד.</div>
@@ -611,552 +653,584 @@ th{background:var(--paper);font-weight:700}
 <h2>🚪 ו. פסיק רישא בצידה</h2>
 <ul>
 <li><b>תוספתא (יב, ז):</b> חסם דרכה של חיה בלי משים – אין חובה לשחררה.</li>
-<li><b>ירושלמי (יג, ו):</b> נעל ביתו לשמרו ונעל גם צבי; הציל תינוק מהנהר וצד עמו דגים; הציל ממפולת ואסף מטמון.</li>
-<li><b>רשב"א:</b> מותר אפילו לנעול את הבית <b>בכוונה</b> לצוד את הצבי! <b>מרכבת המשנה:</b> תפיסה קיצונית – כיוון שצידה אינה מצב אובייקטיבי, פעולה עם שתי תוצאות אינה צידה.</li>
-<li><b>ר"ן:</b> דוחה – רק אין חובה לשחרר; אם יודע שהצבי בבית, אסור לנעול.</li>
-<li>⚖️ פוסקי אשכנז – כר"ן. <b>הרב עובדיה</b> (יביע אומר ד, כה) מצרף את הרשב"א להקל במצבים אחרים.</li>
+<li><b>ירושלמי (יג, ו)</b> – רצף קולות: נעל ביתו לשמרו וננעל גם צבי; הציל תינוק מהנהר ועלו דגים ברשת; פינה מפולת להציל אנשים ואסף מטמון.</li>
+<li>📙 <b>רשב"א:</b> מהשוואת המקרים – מותר אפילו לנעול את הבית <b>בכוונה</b> לצוד את הצבי (כשהוא נועל גם לשמירה)! <b>מרכבת המשנה:</b> זו התפיסה הקיצונית של יסוד השיעור – כיוון שצידה אינה מצב אובייקטיבי, פעולה שיש לה שתי תוצאות אינה "צידה".</li>
+<li>📕 <b>ר"ן:</b> דוחה – הירושלמי רק כתוספתא: אין חובה לשחרר. אבל אם יודע שהצבי בבית – אסור לנעול.</li>
+<li>⚖️ <b>פוסקי אשכנז</b> – כר"ן. <b>הרב עובדיה</b> (יביע אומר ד, כה) מצרף את הרשב"א להקל במצבים אחרים.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
-<li>🦌 צידה = הבאה לשליטה, כשהחיה אינה "מחוסרת צידה".</li>
+<li>🦌 צידה = הבאה לשליטה, כשהחיה כבר אינה "מחוסרת צידה".</li>
 <li>📐 ביבר: שחייה אחת / צל הכתלים / אין מסתור.</li>
-<li>🐜 רק מין שבמינו ניצוד – כי בצידה התוצר תלוי בצורך האדם (אבני נזר).</li>
-<li>🐍 מסוכן – חובה; כואב – מותר לצוד ולהרוג לפי תומו; מציק – להבריח/להשליך.</li>
+<li>🐜 רק מין שבמינו ניצוד – כי תוצר הצידה תלוי בצורך האדם (אבני נזר).</li>
+<li>🐄 בהמה שאינה מתחמקת – אין צידה; שמרדה – דאורייתא.</li>
+<li>🐍 מסוכן – חובה; כואב – לצוד ולהרוג לפי תומו; מציק – להבריח.</li>
 </ol>
 <p class="next">🔜 בשיעור הבא: קושר ומתיר.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s58" data-n="58" hidden>
-<header class="ah"><p class="kick">קושר ומתיר · יחידה 58</p><h1>מלאכות קושר ומתיר</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/58-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🪢 א. המשניות: שלוש רמות של קשרים</h2>
+    <header class="ah"><p class="kick">קושר ומתיר · יחידה 58</p><h1>מלאכות קושר ומתיר</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/58-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> לא כל קשר הוא מלאכה. המשניות מראות <b>שלוש רמות</b> – קשר שחייבים עליו, קשר שאסור מדרבנן, וקשר מותר לכתחילה. השאלה היא מה מבחין ביניהם: לרש"י והרמ"א – <b>כמה זמן</b> הקשר אמור להחזיק; לרי"ף, רמב"ם והשו"ע – גם <b>מעשה אומן</b>. אחר כך מגדירים את שני המושגים ("קיימא" ו"אומן") ואת טווחי הזמן המדויקים.</div>
+
+<h2>🪢 א. המשניות: שלוש רמות</h2>
 <ul>
-<li>⛺ <b>ירושלמי:</b> במשכן – קשירת יתדות האוהל ותיקון היריעות.</li>
-<li><b>משנה שבת טו, א:</b> חייבים על <b>קשר הגמלין וקשר הספנין</b>, וכשם שחייבים על קשירתם כך על התרתם. <b>ר' יהודה:</b> כל קשר <b>של קיימא</b>.</li>
-<li><b>משנה טו, ב:</b> יש קשרים שאין חייבים עליהם, ויש שמותר לכתחילה – מפתחי חלוק, חוטי סבכה, רצועות מנעל וסנדל, נודות וקדרה.</li>
-<li>⇐ <b>שלוש רמות:</b> ❌ דאורייתא / ⚠️ דרבנן / ✅ מותר לכתחילה.</li>
+<li>⛺ <b>ירושלמי:</b> מקור המלאכה במשכן – קשירת יתדות האוהל ותיקון היריעות.</li>
+<li><b>משנה שבת טו, א:</b> חייבים על <b>קשר הגמלין וקשר הספנין</b>, וכשם שחייבים על קשירתם – כך על התרתם. <b>ר' יהודה:</b> כל קשר <b>של קיימא</b>.</li>
+<li><b>משנה טו, ב:</b> יש קשרים שאין חייבים עליהם (אבל אסור), ויש מותרים לכתחילה – מפתחי חלוק, חוטי סבכה, רצועות מנעל וסנדל, נודות, קדרה.</li>
+<li>⇐ <b>שלוש רמות:</b> ❌ דאורייתא · ⚠️ דרבנן · ✅ מותר.</li>
 </ul>
 
-<h2>👞 ב. רצועות מנעל וסנדל (שבת קיא ע"ב-קיב ע"א)</h2>
+<h2>👞 ב. דוגמה אחת – שלושה דינים (שבת קיא ע"ב-קיב ע"א)</h2>
+<p>הגמרא מביאה שלוש ברייתות על רצועות מנעל וסנדל, ומיישבת לפי אופי הקשר:</p>
 <table>
-<tr><th>דין</th><th>מקרה</th></tr>
-<tr><td>❌ חייב</td><td>קשר שהאומן עושה ביצירת המנעל</td></tr>
-<tr><td>⚠️ פטור אבל אסור</td><td>קשר של תלמידי חכמים / שאינו נפתח כל יום</td></tr>
-<tr><td>✅ מותר</td><td>קשר של בני מחוזא / סנדל של שניים שכל אחד מתאים כל יום</td></tr>
+<tr><th>דין</th><th>מקרה</th><th>למה</th></tr>
+<tr><td>❌ חייב</td><td>קשר שהאומן עושה ביצירת המנעל</td><td>קבוע ומקצועי</td></tr>
+<tr><td>⚠️ פטור אבל אסור</td><td>קשר של תלמידי חכמים (הדוק, לא נפתח כל יום)</td><td>נשאר זמן מה</td></tr>
+<tr><td>✅ מותר</td><td>קשר של בני מחוזא / סנדל של שניים</td><td>מתירים ומתאימים כל יום</td></tr>
 </table>
-<p>⇐ אותו חפץ – שלושה דינים לפי <b>אופן הקשירה והשימוש</b>.</p>
+<p>⇐ אותו חפץ, שלושה דינים – לפי <b>אופן הקשירה והשימוש</b>.</p>
 
 <h2>⚖️ ג. שתי שיטות יסוד</h2>
 <table>
 <tr><th></th><th>📕 רש"י, רא"ש, טור ⇐ <b>רמ"א</b></th><th>📗 רי"ף ורמב"ם (י, א) ⇐ <b>שו"ע</b></th></tr>
-<tr><td>צירים</td><td>ציר אחד: <b>זמן</b></td><td>שני צירים: <b>קיימא</b> + <b>מעשה אומן</b> (גמלים וספנים = אנשי מקצוע)</td></tr>
+<tr><td>הציר</td><td>ציר אחד: <b>זמן</b></td><td>שני צירים: <b>קיימא</b> + <b>מעשה אומן</b>. הדוגמאות במשנה – גמלים וספנים, אנשי מקצוע ⇐ רמז לאומנות</td></tr>
 <tr><td>❌ דאורייתא</td><td>קשר "לעולם"</td><td>של קיימא <b>וגם</b> מעשה אומן</td></tr>
-<tr><td>⚠️ דרבנן</td><td>לזמן ארוך (שבוע, חודש)</td><td>אחד מהשניים בלבד</td></tr>
-<tr><td>✅ מותר</td><td>שמתירים בכל יום</td><td>לא קיימא ולא מעשה אומן</td></tr>
+<tr><td>⚠️ דרבנן</td><td>לזמן ארוך (שבוע, חודש)</td><td>רק אחד מהשניים</td></tr>
+<tr><td>✅ מותר</td><td>שמתירים בכל יום</td><td>לא קיימא ולא אומן</td></tr>
 </table>
 
-<h2>🔍 ד. הגדרת "קיימא" ו"מעשה אומן"</h2>
+<h2>🔍 ד. מה פירוש "קיימא" ו"מעשה אומן"?</h2>
 <ul>
 <li><b>גר"א וערוך השולחן:</b> "אומן" = קשר שדורש מקצועיות; "קיימא" = קשר יציב וחזק.</li>
-<li><b>רוב הפוסקים</b> הופכים: קשר של אומן הוא בהכרח יציב. ⇐
+<li><b>רוב הפוסקים</b> הופכים: הרי קשר של אומן בהכרח יציב (קשר רופף אינו "מקצועי"). לכן:
  <ul>
- <li>💪 <b>"מעשה אומן" = איכות הקשר ועמידותו.</b> הט"ז: "קשר חזק". <b>ביאור הלכה:</b> החוזק = עמידות במצב טבעי בלי התערבות, לא קושי ההתרה.</li>
+ <li>💪 <b>"מעשה אומן" = איכות הקשר</b> ועמידותו. <b>ט"ז:</b> "קשר חזק". <b>ביאור הלכה:</b> החוזק = עמידות במצב טבעי בלי התערבות, לא כמה קשה להתיר אותו.</li>
  <li>⏳ <b>"קיימא" = חשיבות הקשר.</b></li>
  </ul></li>
 <li>📘 <b>ט"ז:</b> קיימא = הקושר <b>מתכוון</b> שיישאר זמן רב. "<b>תרתי לריעותא</b>" (חזק וקבוע) – חייב; אחד – דרבנן; "<b>תרתי לטיבותא</b>" – מותר.</li>
-<li>🧶 <b>קושיית הפרי מגדים:</b> אם כך, מותר לקשור <b>ציצית</b> בשבת ולהתירה במוצ"ש – הרי אינו של קיימא! <b>מנחת חינוך:</b> הציצית מקבלת חשיבות מכך שהקשר <b>יוצר</b> אותה ⇐ חשיבות יכולה להחליף זמן.</li>
-<li>📗 <b>ביאור הלכה:</b> דוחה את הט"ז. "קיימא" תלוי ב<b>הקשר שבו נקשר קשר כזה בדרך כלל</b>, לא בכוונת הקושר. לכן הגמרא הגדירה לפי <b>סוגי</b> קשרים.</li>
+<li>🧶 <b>קושיית הפרי מגדים:</b> לפי הט"ז, מותר לקשור <b>ציצית</b> בשבת על דעת להתיר במוצ"ש – אינו קיימא! (והרי אסור.) <b>מנחת חינוך:</b> קשר הציצית חשוב כי הוא <b>יוצר</b> את הציצית ⇐ חשיבות יכולה להחליף זמן. ⇐ ההבנה: זמן הוא רק סימן ל<b>חשיבות</b>.</li>
+<li>📗 <b>ביאור הלכה:</b> דוחה את הט"ז. "קיימא" תלוי ב<b>הקשר שבו קשר כזה נקשר בדרך כלל</b>, לא בכוונת הקושר הזה. לכן הגמרא הגדירה לפי <b>סוגי</b> קשרים. קשר כזה בדרך כלל נשאר – ולכן חשוב מספיק להיות מלאכה.</li>
 </ul>
 
 <h2>📅 ה. טווחי הזמן</h2>
 <ul>
 <li><b>רש"י:</b> ✅ מתירים בו ביום · ⚠️ שבוע/שבועיים/חודש · ❌ קשר עולם.</li>
 <li><b>טור:</b> רק "לעולם" – דאורייתא; שבעה ימים – פטור אבל אסור; מתירים בכל יום – מותר.</li>
-<li>⚖️ <b>מותר:</b> בית יוסף – מתירים תוך שבוע. <b>ט"ז:</b> מעבר ליומו – אסור מדרבנן.</li>
-<li>⚖️ <b>"עולם":</b> בית יוסף – מעבר לחודש. <b>ט"ז:</b> כוונה שלעולם לא יתיר (צריך ליצור מציאות חדשה).</li>
+<li>⚖️ <b>מה מותר?</b> בית יוסף – מתירים תוך שבוע. <b>ט"ז:</b> כל שנשאר מעבר ליומו – אסור מדרבנן.</li>
+<li>⚖️ <b>מה "עולם"?</b> בית יוסף – מעבר לחודש. <b>ט"ז:</b> כוונה שלא יתיר אף פעם (רק כך נוצרת מציאות חדשה).</li>
 <li>📙 <b>רבנו ירוחם:</b> מעל חצי שנה – חטאת; מעל שלושה ימים – דרבנן; פחות – מותר.</li>
-<li>📙 <b>אורחות חיים בשם רבנו פרץ (גרסת הרמ"א):</b> מעל <b>שמונה ימים</b> = קשר עולם. <b>הרמ"א</b> חושש לכך. <b>ביאור הלכה:</b> במקום צורך אפשר לסמוך על המקילים.</li>
+<li>📙 <b>אורחות חיים בשם רבנו פרץ (בגרסת הרמ"א):</b> מעל <b>שמונה ימים</b> = קשר עולם. <b>הרמ"א</b> חושש לכך. <b>ביאור הלכה:</b> במקום צורך אפשר לסמוך על המקילים.</li>
 </ul>
 
 <h2>🔓 ו. מלאכת מתיר</h2>
 <ul>
-<li>כשם שחייבים על קשירה – חייבים על התרה של אותם קשרים.</li>
-<li>יש שיטות שחיוב מתיר הוא דווקא כשמתיר <b>על מנת לקשור</b> שוב – כשההתרה היא חלק מתיקון.</li>
+<li>כשם שחייבים על הקשירה – חייבים על התרת אותם קשרים.</li>
+<li>יש שיטות שחיוב מתיר הוא דווקא כשמתיר <b>על מנת לקשור</b> שוב – כשההתרה היא שלב בתיקון, לא פירוק סתמי.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🪢 שלוש רמות: דאורייתא / דרבנן / מותר.</li>
-<li>⚖️ שו"ע (רי"ף ורמב"ם): קיימא + אומן. רמ"א (רש"י ורא"ש): זמן.</li>
-<li>⏳ רמ"א חושש לשמונה ימים כ"עולם"; ביאור הלכה – במקום צורך להקל.</li>
+<li>⚖️ שו"ע (רי"ף ורמב"ם): קיימא + אומן · רמ"א (רש"י ורא"ש): זמן.</li>
+<li>⏳ "קיימא" = חשיבות; הביאור הלכה – לפי סוג הקשר, לא כוונת הקושר.</li>
+<li>📅 רמ"א חושש לשמונה ימים כ"עולם"; במקום צורך להקל.</li>
 <li>✅ קשר רגיל שנפתח באותו יום ואינו מקצועי – מותר.</li>
 </ol>
 <p class="next">🔜 בשיעור הבא: מלאכת בורר.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s59" data-n="59" hidden>
-<header class="ah"><p class="kick">בורר · יחידה 59</p><h1>בורר – הגדרת תערובת</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/59-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🌾 א. רקע: מקור מלאכת בורר</h2>
+    <header class="ah"><p class="kick">בורר · יחידה 59</p><h1>בורר – הגדרת תערובת</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/59-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> פותחים את מלאכת בורר. מהסוגיה עולה שהאיסור הוא <b>"ברירה לאוצר"</b>, ושברירה מותרת כשהיא <b>דרך אכילה</b> – אוכל מתוך פסולת, ביד, לאלתר. אחר כך: מה מהות המלאכה – <b>עיסוק בפסולת</b> (בעל המאור) או <b>תיקון האוכל</b> (רמב"ן)? מהמחלוקת הזו נגזר דין <b>שני מיני אוכל</b>, ובעיקר – <b>מהי תערובת</b>: האם סכו"ם, בגדים וספרים שמונחים יחד הם תערובת בכלל?</div>
+
+<h2>🌾 א. רקע: זורה, בורר, מרקד</h2>
 <ul>
 <li><b>משנה שבת ז, ב:</b> זורה ← בורר ← טוחן ← מרקד.
  <ul>
  <li>💨 <b>זורה:</b> משליכים את התבואה לאוויר ברחת; הרוח מעיפה את המוץ.</li>
  <li>✋ <b>בורר:</b> מוציאים ביד את הפסולת שנותרה בין הגרעינים.</li>
- <li>🧺 <b>מרקד:</b> מנפים את הקמח בנפה.</li>
+ <li>🧺 <b>מרקד:</b> אחרי הטחינה מנפים את הקמח בנפה.</li>
  </ul></li>
-<li>🎯 המהות זהה: הפרדת הפסולת מהחומר הרצוי ("אוכל" – גם כשאינו מאכל).</li>
-<li><b>שבת עג ע"ב:</b> נמנות בנפרד כי היו נפרדות במשכן. <b>רמב"ם (ח, יא):</b> מחבץ ובורר שמרים – תולדות בורר. שיעור: כגרוגרת.</li>
+<li>🎯 לשלושתן אותה מהות: <b>הפרדת הפסולת מהרצוי</b>. (החלק הרצוי נקרא "אוכל" – גם כשאינו מאכל.)</li>
+<li>❓ אז למה שלוש מלאכות? <b>שבת עג ע"ב (אביי ורבא):</b> כל מלאכה שהייתה נפרדת במשכן – נמנית בנפרד. <b>רמב"ם (ח, יא):</b> "דומין ענייניהם זה לזה". מחבץ ובורר שמרים – תולדות בורר. שיעור: כגרוגרת.</li>
 </ul>
 
 <h2>⚖️ ב. ברירה אסורה ומותרת (שבת עד ע"א)</h2>
+<p>ברייתא: "היו לפניו מיני אוכלין – בורר ואוכל, בורר ומניח, ולא יברור, ואם בירר – חייב חטאת". נשמע סותר: גם "בורר" וגם "לא יברור". כל אמורא מיישב אחרת:</p>
 <table>
-<tr><th>אמורא</th><th>✅ מותר</th><th>❌ אסור</th><th>🔄 נדחה</th></tr>
+<tr><th>אמורא</th><th>✅ מותר</th><th>❌ אסור</th><th>🔄 למה נדחה</th></tr>
 <tr><td><b>עולא</b></td><td>לבו ביום</td><td>למחר</td><td>וכי מותר לאפות לבו ביום?!</td></tr>
 <tr><td><b>רב חסדא</b></td><td>פחות מכשיעור</td><td>כשיעור</td><td>חצי שיעור אסור מן התורה</td></tr>
-<tr><td><b>רב יוסף</b></td><td>ביד</td><td>קנון/תמחוי: פטור אבל אסור; נפה/כברה: חייב</td><td>מידי קנון ותמחוי קתני?!</td></tr>
-<tr><td><b>רב המנונא</b></td><td>אוכל מתוך פסולת</td><td>פסולת מתוך אוכל</td><td>מידי אוכל מתוך פסולת קתני?!</td></tr>
-<tr><td><b>אביי</b> 🏆</td><td><b>לאלתר</b></td><td>לבו ביום = <b>בורר לאוצר</b></td><td>רבא: "שפיר אמר נחמני" 👏</td></tr>
+<tr><td><b>רב יוסף</b></td><td>ביד</td><td>קנון/תמחוי: פטור אבל אסור; נפה/כברה: חייב</td><td>הברייתא לא מזכירה כלים</td></tr>
+<tr><td><b>רב המנונא</b></td><td>אוכל מתוך פסולת</td><td>פסולת מתוך אוכל</td><td>הברייתא לא מזכירה זאת</td></tr>
+<tr><td><b>אביי</b> 🏆</td><td><b>לאלתר</b></td><td>אפילו לבו ביום = <b>בורר לאוצר</b></td><td>רבא: "שפיר אמר נחמני" 👏</td></tr>
 </table>
-<p>💡 גם מהשיטות שנדחו לומדים: עיקר המלאכה – <b>ברירה לאוצר</b> (עולא, אביי); אסיפת כמות (רב חסדא); ברירה מסחרית בכלי (רב יוסף); הוצאת פסולת מהתבואה במשכן (רב המנונא).</p>
-<div class="note">✅ <b>רמב"ם (ח, יב-יג) – שלושה תנאים ל"דרך אכילה":</b> 🍎 אוכל מתוך פסולת · ✋ ביד · ⏱️ לאלתר.<br>חריגה מאחד ⇐ בורר לאוצר, <b>מדאורייתא</b>.</div>
+<p>💡 <b>גם השיטות שנדחו מלמדות</b> על מהות המלאכה: עולא ואביי – עיקרה <b>ברירה לאוצר</b> (לשימוש עתידי); רב חסדא – אסיפת <b>כמות</b> שימושית; רב יוסף – בכלי אפשר לברור <b>מסחרית</b>; רב המנונא – במשכן הוציאו <b>פסולת</b> מהתבואה.</p>
+<div class="note">✅ <b>רמב"ם (ח, יב-יג) – שלושה תנאים ל"דרך אכילה":</b> 🍎 אוכל מתוך פסולת · ✋ ביד · ⏱️ לאלתר.<br>חריגה מאחד מהם ⇐ בורר לאוצר, <b>מדאורייתא</b>. (פסולת מתוך אוכל – חייב אפילו ביד; להניח לאחר זמן, אפילו לבו ביום – חייב.)</div>
 
-<h2>🔍 ג. מהי מלאכת בורר?</h2>
+<h2>🔍 ג. מהי בעצם מלאכת בורר?</h2>
+<p>מהתנאי השלישי עולה שבורר מתמקד דווקא בהוצאת <b>פסולת</b> – וזה מפתיע, כי בשאר המלאכות מתעניינים במה שהאדם מפיק.</p>
 <ul>
-<li>🕯️ <b>בעל המאור (לז ע"ב):</b> זורה ובורר עיקרן בדחיית הלא-רצוי ⇐ אב מלאכה חריג, <b>מלאכה שאינה צריכה לגופה</b> במהותו.</li>
-<li>📖 <b>רמב"ן (קו ע"א):</b> הסרת הפסולת היא האמצעי – <b>המלאכה היא תיקון האוכל</b> (כמו מילה ונטילת צפרניים).</li>
-<li>🧠 <b>ישועות יעקב (שיט, א):</b> הברירה "<b>משוי אוכל גמור</b>" – מלאכה הצריכה לגופה.</li>
-<li>🔀 <b>נפקא מינות:</b> (א) 📏 שיעור כגרוגרת – לפי האוכל הנקי (רמב"ן) או התערובת (בעל המאור). (ב) 🧹 ברירה חלקית בלי אוכל נקי. (ג) 🍇 שני מיני אוכל.</li>
+<li>🕯️ <b>בעל המאור (לז ע"ב):</b> זורה ובורר עיקרן בדחיית הדבר הלא-רצוי – המוץ והצרורות. ⇐ בורר הוא אב מלאכה חריג: <b>במהותו מלאכה שאינה צריכה לגופה</b>.</li>
+<li>📖 <b>רמב"ן (קו ע"א):</b> חולק. הסרת הפסולת היא רק האמצעי; <b>המלאכה היא תיקון האוכל</b>. כמו מילה או נטילת צפרניים – לא צריך את החלק שנחתך, ובכל זאת זו מלאכה הצריכה לגופה.</li>
+<li>🧠 <b>ישועות יעקב (שיט, א):</b> מפתח את הרמב"ן – אוכל עם פסולת אינו ראוי, הברירה "<b>משוי אוכל גמור</b>".</li>
+</ul>
+<p>🔀 <b>נפקא מינות:</b></p>
+<ul>
+<li><b>א. 📏 השיעור (כגרוגרת):</b> לרמב"ן – לפי האוכל הנקי שהתקבל; לבעל המאור – לפי התערובת שעליה פעל.</li>
+<li><b>ב. 🧹 ברירה חלקית</b> (הוציא קצת פסולת, האוכל עדיין לא נקי): לבעל המאור – בורר; לרמב"ן – יש להסתפק. (האגלי טל בהרחבות: לא בהכרח.)</li>
+<li><b>ג. 🍇 שני מיני אוכל</b> – בפרק הבא.</li>
 </ul>
 
 <h2>🍇 ד. שני מיני אוכל</h2>
 <ul>
-<li><b>ירושלמי:</b> חזקיה – חייב; ר' יוחנן – פטור.</li>
-<li>🎭 <b>תוספות ור"ח:</b> "פסולת" סובייקטיבית – מה שאינו רוצה עכשיו. צריך לברור את הרצוי.</li>
-<li><b>רמב"ם (ח, יג):</b> "בורר אחד מאחד" ביד ומיד – לא צריך את התנאי השלישי.</li>
-<li><b>שו"ע (שיט, ג)</b> כרמב"ם; ✍️ <b>הרמ"א</b> מוסיף "<b>ומניח השני</b>" – כתוספות. <b>ביאור הלכה:</b> "אין לזוז" מהרמ"א.</li>
-<li>🤔 <b>ישועות יעקב:</b> בשני מיני אוכל אין תיקון ⇐ אין איסור. 💬 <b>ביאור הלכה:</b> כל מין נעשה <b>שימושי יותר</b> – יש תיקון.</li>
-<li>🗂️ <b>פרי מגדים:</b> כשאינו רוצה אף אחד – "הי אוכל והי פסולת?" <b>ביאור הלכה:</b> קל וחומר לאיסור.</li>
+<li><b>ירושלמי:</b> בורר אוכל מאוכל – <b>חזקיה: חייב; ר' יוחנן: פטור</b>.</li>
+<li>🎭 <b>תוספות ור"ח</b> (גורסים "שני מיני אוכלין"): "פסולת" היא <b>סובייקטיבית</b> – מה שאיני רוצה עכשיו הוא פסולת ביחס למה שאני רוצה. ⇐ צריך לברור את הרצוי.</li>
+<li>📕 <b>רמב"ם (ח, יג):</b> "בורר אחד מאחד" ביד ולאלתר – לא דורש את התנאי השלישי, כי אין כאן פסולת אובייקטיבית.</li>
+<li>⚖️ <b>שו"ע (שיט, ג)</b> מעתיק את הרמב"ם; ✍️ <b>הרמ"א</b> מוסיף מילה – "<b>ומניח השני</b>" – ובכך מטה לתוספות. <b>ביאור הלכה:</b> מבין את הרמב"ם כמונו, אבל "אין לזוז" מהרמ"א – איסור תורה.</li>
+<li>🤔 <b>ישועות יעקב:</b> לשיטתו – בשני מאכלים אין שום תיקון (שניהם ראויים, אחד לא מזיק לשני) ⇐ מלאכה שאינה צל"ג ⇐ <b>אין איסור</b>.</li>
+<li>💬 <b>ביאור הלכה:</b> לא הכרחי – אחרי ההפרדה כל מין <b>שימושי יותר</b> ⇐ יש תיקון.</li>
+<li>🗂️ <b>מיון כשלא רוצה אף אחד עכשיו:</b> <b>פרי מגדים</b> מתלבט – "הי אוכל והי פסולת?" <b>ביאור הלכה:</b> <b>קל וחומר</b> לאיסור – נעשתה כל מלאכת הברירה: כל מין שופר והונח בצד.</li>
 </ul>
 
-<h2>🧩 ה. הגדרת תערובת</h2>
+<h2>🧩 ה. מהי תערובת?</h2>
 <ul>
-<li>🐟 <b>תרומת הדשן (נז):</b> חתיכות מאותו מין – אין ברירה. שני מינים ניכרים – מסברא אין תערובת, אבל למעשה מחמיר (המרדכי, חיוב חטאת). <b>רמ"א (שיט, ג)</b> פוסק כך.</li>
-<li>🔗 לרמב"ן ולישועות יעקב – אם כל פריט עומד בפני עצמו, אין תיקון ⇐ אין מלאכה.</li>
-<li>🥣 <b>ביאור הלכה:</b> הסרת העליון כדי להגיע לתחתון – כלל אינו בורר.</li>
-<li>📜 <b>ירושלמי (ז, ב):</b> "אפילו בני נש מן גוא בני נש?!" 👥</li>
-<li>☀️ <b>אור שמח (ח, יא):</b> בורר רק ב"<b>דבר הבלול יחד ומשתמש כשהוא בלול</b>" ⇐ אין בורר בכלים ובגדים.</li>
-<li>📚 <b>ערוך השולחן (שיט, ח-ט):</b> "איך מצאנו ידינו ורגלינו?!" (סכו"ם, בגדים, ספרים). (1) דבר הניכר לעין – "נטילה בעלמא". (2) לשימוש מיידי – דרך אכילה. ⇐ קודם בודקים אם יש תערובת.</li>
-<li>🚫 <b>שו"ע הרב (שיט, ח)</b> חולק – בורר גם בכלים ניכרים. <b>משנ"ב (טו):</b> בגדים על הקיר וקערה שכבות – אינו בורר.</li>
+<li>🐟 <b>תרומת הדשן (נז)</b> – חתיכות דגים על מגש: (א) חתיכות <b>מאותו מין</b> – אין ברירה. (ב) <b>שני מינים ניכרים</b> – מסברא אין זו תערובת, אבל לשון המרדכי משמעה אחרת, ומדובר בחטאת ⇐ <b>מחמיר</b>: יקח רק מה שאוכל עכשיו, או משני המינים יחד. <b>רמ"א (שיט, ג)</b> פוסק כך.</li>
+<li>🔗 <b>הקשר לפרק ג:</b> לבעל המאור – עצם ההפרדה היא המלאכה, גם בדברים ניכרים. לרמב"ן ולישועות יעקב – אם כל פריט כבר עומד בפני עצמו, ההפרדה <b>לא מתקנת</b> כלום ⇐ אין מלאכה.</li>
+<li>🥣 <b>ביאור הלכה:</b> מינים <b>מונחים</b> זה על זה – מסיר את העליון כדי להגיע לתחתון: <b>אינו בורר כלל</b> (התחתון לא מתייפה). וקורא "דוחק" לומר שקבוצות ניכרות הן תערובת.</li>
+<li>📜 <b>ירושלמי (ז, ב):</b> האם חזקיה אוסר גם רימונים מרימונים? – "<b>אפילו בני נש מן גוא בני נש?!</b>" 👥 וכי נאסור לבחור אדם מתוך אנשים?</li>
+<li>☀️ <b>אור שמח (ח, יא):</b> מסביר את הירושלמי – בורר שייך רק ב"<b>דבר הבלול יחד ומשתמש כשהוא בלול</b>". אנשים, רימונים, <b>כלים ובגדים</b> – כל אחד עומד לעצמו ⇐ אין בהם בורר. (ערימת צלחות = כמה צלחות; ערימת תבואה = "התבואה".)</li>
+</ul>
+<div class="note">📌 <b>שני כיוונים לאותה מסקנה:</b> הישועות יעקב – מצד <b>מהות המלאכה</b> (אין תיקון ⇐ אין מלאכה); האור שמח – מצד <b>הגדרת התערובת</b> (אין ערבוב ⇐ אין תערובת). הם נשענים זה על זה.</div>
+<ul>
+<li>📚 <b>ערוך השולחן (שיט, ח-ט):</b> "איך מצאנו ידינו ורגלינו?!" – סכו"ם מעורב, בגדים על הקיר, ספרים בערימה – הכול בורר? <b>תירוץ 1:</b> דבר הניכר לעין – אין "ברירה", זו "נטילה בעלמא" (בשונה מפירות קטנים ורבים). <b>תירוץ 2:</b> לשימוש מיידי – דרך אכילה. ⇐ למה להקשות אם הכיר את תירוץ 2? כדי ללמד סדר: <b>קודם בודקים אם יש תערובת</b>, ורק אז את דרכי ההיתר.</li>
+<li>🚫 <b>שו"ע הרב (שיט, ח):</b> חולק במפורש – בורר שייך גם בכלים, אפילו ניכרים. <b>משנ"ב (טו):</b> מביא זאת, אבל בגדים על הקיר וקערה בשכבות – אינו בורר.</li>
 </ul>
 
 <h2>🏛️ ו. פוסקי זמננו</h2>
 <ul>
-<li>📕 <b>ציץ אליעזר (יב, לה):</b> מותר להוציא ספר נביא מהארון גם כשצריך להזיז ולחפש. המשנ"ב אינו מחמיר משורת הדין – הלכה כערוה"ש ואור שמח, וכשאפשר עדיף להחמיר.</li>
-<li>📗 <b>יביע אומר (ה, לא):</b> דגים צריכים "שימת עין"; סכו"ם ספרים ובגדים שונים בבירור. ותרומת הדשן החמיר רק מספק ⇐ <b>מותר</b> למיין סכו"ם ולהחזיר סידורים.</li>
-<li>📘 <b>שש"כ (ג, סח-עח):</b> בגדים וספרים – סמוך לשימוש. סכו"ם – לא ממיינים; לוקח כלי, מנגב ומניח מיד במקומו.</li>
+<li>📕 <b>ציץ אליעזר (יב, לה) – ספר הנביא להפטרה:</b> מותר להוציא, גם כשמזיזים ספרים אחרים ומחפשים. מדייק שהמשנ"ב <b>לא באמת מחמיר</b> (הבגדים על הקיר, ההפניה לביאור הלכה). ⇐ משורת הדין הלכה כערוה"ש ואור שמח; כשאפשר – להחמיר.</li>
+<li>📗 <b>יביע אומר (ה, לא) – מיון סכו"ם וסידורים:</b> שביתת השבת דחה את ערוה"ש מכוח תרומת הדשן. <b>הרב עובדיה מחלק:</b> דגים צריכים "שימת עין"; סכו"ם, ספרים ובגדים שונים בבירור. ועוד – תרומת הדשן החמיר רק מספק, ואין להוסיף על ספק ⇐ <b>מותר</b>.</li>
+<li>📘 <b>שש"כ (ג, סח-עח):</b> חושש. בגדים וספרים – להוציא סמוך לשימוש (ספר שהוציא מוקדם – לעיין בו מעט). סכו"ם – לא ממיינים לתאים; לוקחים כלי שבא ליד, מנגבים ומניחים מיד במקומו.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🏛️ בורר לאוצר אסור; דרך אכילה – אוכל מתוך פסולת, ביד, לאלתר.</li>
 <li>⚔️ בעל המאור: עיסוק בפסולת · רמב"ן וישועות יעקב: תיקון האוכל.</li>
-<li>🍇 תוספות ורמ"א: פסולת סובייקטיבית · רמב"ם: ביד ומיד.</li>
-<li>🧩 אין תערובת – אין בורר (אור שמח, ערוה"ש); שו"ע הרב חולק.</li>
+<li>🍇 תוספות ורמ"א: פסולת סובייקטיבית · רמב"ם: ביד ומיד מספיק.</li>
+<li>🧩 אין תערובת – אין בורר (אור שמח, ערוה"ש); שו"ע הרב חולק; תרומת הדשן ורמ"א מחמירים מספק.</li>
 <li>🍴 סכו"ם וספרים: ציץ אליעזר ויביע אומר מקלים; שש"כ – פריט אחר פריט.</li>
 </ol>
-<p class="next">🔜 בשיעור הבא: מצבורים שאינם תערובת כלל.</p>
+<p class="next">🔜 בשיעור הבא: הפרדות שאינן ברירה כלל.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s60" data-n="60" hidden>
-<header class="ah"><p class="kick">בורר · יחידה 60</p><h1>דברים שאין בהפרדתם מלאכת ברירה</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/60-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🍺 א. בית רב פפא – שפיכה בנחת</h2>
+    <header class="ah"><p class="kick">בורר · יחידה 60</p><h1>דברים שאין בהפרדתם מלאכת ברירה</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/60-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> אחרי שהגדרנו שבורר שייך רק בתערובת – לומדים מצבים שיש בהם הפרדה, ובכל זאת <b>אין</b> בורר: משקה צלול שמעל משקעים, מין שמונח על מין, הוצאת <b>כל התערובת</b> (זבוב עם סביבתו), מים שעוברים דרך פילטר, משקה שאנשים לא רואים בו תערובת, ו<b>פסולת מפסולת</b>. בכל מקרה השאלה זהה: האם יש כאן תערובת שמתתקנת?</div>
+
+<h2>🍺 א. בית רב פפא – שפיכה בנחת</h2>
 <ul>
-<li><b>שבת קלט ע"ב:</b> בבית רב פפא שפכו <b>שכר</b> מכלי לכלי בעדינות; השמרים נשארו בחבית. הטיפות האחרונות ("<b>ניצוצות</b>") לא היו חשובות – זרקו אותן עם הפסולת.</li>
-<li>⚖️ <b>שו"ע (שיט, יד):</b> מותר לערות בנחת, ו<b>מפסיק</b> כשמתחילות לרדת הטיפות המעורבות בשמרים.</li>
+<li><b>שבת קלט ע"ב:</b> בבית רב פפא שפכו <b>שכר</b> מחבית בעדינות, והשמרים נשארו בתחתית. את הטיפות האחרונות ("<b>ניצוצות</b>") – שמעורבות בשמרים – זרקו, כי לא היו חשובות להם.</li>
+<li>⚖️ <b>שו"ע (שיט, יד):</b> מותר לערות בנחת, ו<b>מפסיקים</b> כשמגיעים לטיפות המעורבות.</li>
 </ul>
+<p>❓ למה זה מותר? שתי הבנות – עם השלכות שונות:</p>
 <table>
 <tr><th>📕 ר"ן ופרי מגדים</th><th>📘 חזון איש (נג) ורוב הפוסקים</th></tr>
-<tr><td>מילת המפתח: "<b>ניכר</b>". בשעת השפיכה הפסולת לא ניכרת. אם ניכר שזו ברירה – אסור.</td><td>השכר העליון <b>אינו מעורב</b> בשמרים – רק מונח מעליהם. אין כאן תערובת עד שמגיעים לניצוצות.</td></tr>
+<tr><td>מילת המפתח: "<b>ניכר</b>". בזמן השפיכה הפסולת לא נראית, ולכן זה לא <b>נראה</b> כברירה. אם ניכר שבורר – אסור.</td><td>השכר העליון <b>אינו מעורב</b> בשמרים – הוא רק מונח מעליהם. אין כאן תערובת, עד שמגיעים לניצוצות.</td></tr>
 </table>
-<div class="note">🍵 <b>חזון איש – תה עם עלים:</b> אם העלים שקעו והמים העליונים צלולים – מותר למזוג, <b>אפילו דרך מסננת</b> שבפי הקנקן. אם העלים מעורבבים בכל המים – לחכות שישקעו.</div>
+<div class="note">🍵 <b>יישום – חזון איש, תה עם עלים:</b> אם העלים <b>שקעו</b> והמים העליונים צלולים – מותר למזוג, <b>אפילו דרך מסננת</b> שבפי הקנקן (המים שנמזגים לא מעורבים בעלים). אם העלים מעורבבים בכל המים – לחכות שישקעו.</div>
 
-<h2>🥣 ב. הסרת מין המונח על מין אחר</h2>
+<h2>🥣 ב. מין שמונח על מין</h2>
 <ul>
-<li><b>ביאור הלכה (שיט, ג):</b> כשמין אחד <b>מונח</b> על מין אחר ואינו מעורב בו – מותר להסיר את העליון כדי להגיע לתחתון. התחתון אינו מתייפה – רק מפנה את מה שחוסם. (מבוסס על הרמב"ן: בורר = תיקון האוכל.)</li>
+<li><b>ביאור הלכה (שיט, ג):</b> מין אחד <b>מונח</b> על אחר ואינו מעורב בו – מותר להסיר את העליון כדי להגיע לתחתון. הבסיס: הרמב"ן (שיעור 59) – בורר = תיקון האוכל; כאן התחתון לא מתייפה, רק מפנים את מה שחוסם.</li>
 </ul>
 
 <h2>🪰 ג. הסרת התערובת כולה – זבוב במשקה</h2>
 <ul>
-<li>📗 <b>ט"ז (שיט, יג):</b> מותר להוציא זבוב <b>עם מעט מהמשקה</b>. כך <b>משנ"ב (סא)</b>.</li>
-<li>📕 <b>פרי מגדים:</b> חולק – ניכר שבורר את הזבוב ⇐ אסור.</li>
-<li>📘 <b>חזון איש והגרש"ז:</b> עקרונית הפמ"ג צודק – המשקה מתוקן. אבל כוונת הט"ז: הזבוב מעורב רק במשקה <b>שסביבו</b>. כשמוציא את הזבוב עם סביבתו – <b>מפריד את התערובת כולה</b>, לא פסולת מאוכל.</li>
-<li>⚠️ <b>נפקא מינה:</b> <b>זבובים רבים</b> – כל המשקה הוא תערובת ⇐ אסור להוציא אף זבוב.</li>
+<li>📗 <b>ט"ז (שיט, יג):</b> מותר להוציא זבוב מהכוס <b>יחד עם מעט משקה</b>. כך <b>משנ"ב (סא)</b>.</li>
+<li>📕 <b>פרי מגדים:</b> חולק לפי שיטתו – ניכר לכל שהוא בורר את הזבוב ⇐ אסור.</li>
+<li>📘 <b>חזון איש והגרש"ז:</b> עקרונית הפמ"ג צודק – המשקה בכוס <b>כן</b> מתוקן. אז מה כוונת הט"ז? הזבוב מעורב רק במשקה <b>שסביבו</b>, לא בכל הכוס. כשמוציאים את הזבוב עם סביבתו – מוציאים <b>את התערובת כולה</b>, ולא פסולת מתוך אוכל. וזה מותר.</li>
+<li>⚠️ <b>נפקא מינה:</b> <b>זבובים רבים</b> – כל המשקה הוא תערובת אחת ⇐ אסור להוציא אפילו אחד כך.</li>
 </ul>
 
-<h2>🧄 ד. קילוף פירות וירקות</h2>
+<h2>🧄 ד. הערה: קילוף</h2>
 <ul>
-<li><b>ירושלמי (ז, ב):</b> מועך קליפת שום ומוציא את השן – יש בזה בורר. <b>רמ"א (שכא, יט):</b> מותר לשימוש לאלתר. <b>ביאור הלכה:</b> כי אין דרך אחרת להגיע לאוכל – דרך אכילה.</li>
-<li>🍎 <b>מג"א:</b> אסור לקלף תפוחים אלא לאלתר. <b>פרי מגדים:</b> הרי קליפת תפוח ראויה למאכל! <b>אגרות משה (ד, עד):</b> המקלף מתייחס לקליפה כפסולת – וזה קובע.</li>
+<li><b>ירושלמי (ז, ב):</b> מועך שום כדי שהקליפה תיפרד, ומוציא את השן – יש בזה בורר. <b>רמ"א (שכא, יט):</b> מותר לשימוש לאלתר. <b>ביאור הלכה:</b> ההיתר כי אין דרך אחרת להגיע לאוכל – זו דרך אכילה.</li>
+<li>🍎 <b>מג"א:</b> לכן אסור לקלף תפוחים אלא לאלתר. <b>פרי מגדים:</b> הרי קליפת תפוח ראויה למאכל – איפה הפסולת? <b>אגרות משה (ד, עד):</b> המקלף <b>מתייחס</b> לקליפה כפסולת – וזה קובע.</li>
 </ul>
 
-<h2>☕ ה. משמרת, פילטר קפה ושקיק תה</h2>
+<h2>☕ ה. מים שנכנסים ויוצאים – משמרת, פילטר, שקיק תה</h2>
 <ul>
-<li><b>משנה שבת כ, ב (ברטנורא):</b> מותר לשפוך מים על שמרים שבמשמרת כדי לקלוט טעם יין, אף שמיד מסתננים. <b>הגרש"ז (שלחן שלמה):</b> המים נכנסים ויוצאים – אין שלב שבו יש תערובת שנבררה.</li>
-<li>☕ <b>במראה הבזק:</b> מותר להכין <b>קפה בפילטר</b> (אותה פעולה).</li>
-<li>🍵 <b>מנחת יצחק (ד, צט):</b> מותר להכניס <b>שקיק תה</b> למים (בלי להיכנס לשאלת בישול) – המים מתחלפים כל רגע. ❓ <b>הוצאת השקיק</b> והטפטוף ממנו – הגרש"ז מתלבט אם יש בזה ברירה.</li>
+<li><b>משנה שבת כ, ב (ברטנורא):</b> מותר לשפוך מים על שמרים שבמשמרת כדי שיקלטו טעם יין, אף שהם מסתננים מיד. <b>הגרש"ז (שלחן שלמה):</b> המים נכנסים ויוצאים, קולטים טעם בדרך – <b>אין שלב</b> שבו יש תערובת שנבררה.</li>
+<li>☕ <b>במראה הבזק:</b> לכן מותר להכין <b>קפה בפילטר</b> – אותה פעולה בדיוק.</li>
+<li>🍵 <b>מנחת יצחק (ד, צט):</b> מותר להכניס <b>שקיק תה</b> למים (בלי לדון בבישול) – המים בשקיק מתחלפים כל רגע.</li>
+<li>❓ <b>הוצאת השקיק:</b> כאן אולי יש תערובת מזוהה – והאדם מחזיק את ה"פסולת" ונותן לטיפות לנזול. <b>הגרש"ז</b> מתלבט אם יש בזה ברירה.</li>
 </ul>
 
-<h2>🍷 ו. תערובת שאנשים לא מתייחסים אליה כתערובת</h2>
-<ul>
-<li><b>משנה שבת כ, ב:</b> מותר לסנן יין ב<b>כפיפה מצרית</b>. מהגמרא והראשונים:</li>
-</ul>
+<h2>🍷 ו. תערובת שאנשים לא רואים כתערובת</h2>
+<ul><li><b>משנה שבת כ, ב:</b> מותר לסנן יין ב<b>כפיפה מצרית</b>. מהגמרא (קלט ע"ב) והראשונים עולה מדרג:</li></ul>
 <table>
 <tr><th>מצב היין</th><th>דין</th></tr>
-<tr><td>שמרים בכמות שאנשים לא היו שותים</td><td>❌ אסור לסנן</td></tr>
-<tr><td>אנשים שותים כך, אבל יש מקפידים</td><td>⚠️ מותר, רק בכלי <b>שאינו ייעודי</b></td></tr>
-<tr><td>צלול – רוב מוחלט של בני אדם שותים</td><td>✅ מותר אפילו במסננת ייעודית, ואפילו לא לאלתר</td></tr>
+<tr><td>שמרים בכמות שאנשים <b>לא היו שותים</b></td><td>❌ אסור לסנן</td></tr>
+<tr><td>אנשים שותים כך, אבל <b>יש מקפידים</b></td><td>⚠️ מותר, אבל רק בכלי <b>שאינו ייעודי</b></td></tr>
+<tr><td><b>צלול</b> – רוב מוחלט שותים כמו שהוא</td><td>✅ מותר אפילו במסננת ייעודית, ואפילו לא לאלתר</td></tr>
 </table>
 <ul>
-<li>💡 <b>הגרש"ז:</b> גם אם יש פסולת "אובייקטיבית", אנשים רואים בה חלק מהיין ⇐ אין כאן ברירה.</li>
-<li>🧐 <b>פרי מגדים:</b> מתלבט לגבי <b>אסטניס</b>. <b>ביאור הלכה:</b> להחמיר.</li>
-<li>🚰 <b>מסננת בברז:</b> המים כבר מסוננים – הפוסקים מסכימים שאין צורך להסירה לפני שבת (אור לציון, יחוה דעת ב, נא, ציץ אליעזר יד, מו).</li>
-<li>🍵 <b>קנקן תה עם מסננת:</b> הרב עובדיה, ציץ אליעזר ושש"כ – מותר, כי רוב האנשים לא מקפידים על עלים.</li>
+<li>💡 <b>הגרש"ז:</b> גם אם יש שם פסולת "אובייקטיבית", אנשים רואים בה <b>חלק מהיין</b> ⇐ סינונה אינו ברירה בכלל.</li>
+<li>🧐 <b>אסטניס</b> שמבחינתו המשקה לא ראוי: <b>פרי מגדים</b> מתלבט, <b>ביאור הלכה</b> מחמיר.</li>
+<li>📅 ההגדרה משתנה לפי זמן ומקום – הגמרא עצמה מבחינה בין תקופות.</li>
+<li>🚰 <b>מסננת בברז:</b> מי הברז כבר מסוננים היטב ⇐ הפוסקים מסכימים: <b>אין צורך להסיר</b> לפני שבת (אור לציון, יחוה דעת ב, נא, ציץ אליעזר יד, מו).</li>
+<li>🍵 <b>קנקן תה עם מסננת:</b> הרב עובדיה, ציץ אליעזר ושש"כ – מותר למזוג, כי רוב האנשים לא מקפידים על עלי תה במים.</li>
 </ul>
 
-<h2>🥚 ז. אוכל מאוכל ופסולת מפסולת</h2>
+<h2>🥚 ז. אוכל מאוכל, ופסולת מפסולת</h2>
 <ul>
-<li><b>משנה:</b> מותר לתת <b>ביצה במסננת של חרדל</b>. <b>גמרא:</b> החלבון אינו פחות אוכל מהחלמון, ואף אחד מהם לא נאכל כעת; החלמון רק לצבע.</li>
-<li>📕 <b>פרי מגדים:</b> ראיה – מותר למיין שני מיני אוכל כשאינו משתמש באף אחד לאלתר.</li>
-<li>📗 <b>ביאור הלכה:</b> דוחה – כאן גם החלמון לא "נאכל". אבל משחקים או סכו"ם מעורבים – <b>אסור</b> למיין גם כשאינם לשימוש מיידי.</li>
-<li>🚿 <b>פסולת מפסולת:</b> <b>ציץ אליעזר (ז, יב) ושש"כ</b> – מותר להשתמש ב<b>מסננת הכיור</b>, כי שני הדברים לא לשימוש.</li>
+<li><b>משנה:</b> מותר לתת <b>ביצה במסננת של חרדל</b>. <b>גמרא:</b> החלבון אינו פחות "אוכל" מהחלמון, ואף אחד מהם לא נאכל עכשיו – החלמון רק נותן צבע.</li>
+<li>📕 <b>פרי מגדים:</b> מכאן – מותר למיין שני מיני אוכל כשאינו משתמש באף אחד לאלתר.</li>
+<li>📗 <b>ביאור הלכה:</b> דוחה – כאן גם החלמון לא באמת "נאכל". אבל משחקים או סכו"ם מעורבים (שהם תערובת – שיעור 59) – <b>אסור</b> למיין גם כשאינם לשימוש מיידי.</li>
+<li>🚿 <b>ההשלכה ההפוכה – פסולת מפסולת:</b> <b>ציץ אליעזר (ז, יב) ושש"כ</b> – מותר להשתמש ב<b>מסננת הכיור</b>: הנוזלים יורדים והשאריות נזרקות – שניהם לא לשימוש.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
-<li>🍺 משקה צלול שמעל משקעים – מותר לשפוך עד שמגיעים לחלק המעורב.</li>
+<li>🍺 משקה צלול מעל משקעים – מותר לשפוך עד שמגיעים לחלק המעורב.</li>
 <li>🥣 מין שמונח על מין – מותר להסיר את העליון.</li>
-<li>🪰 זבוב עם סביבתו – מותר (הסרת תערובת שלמה); זבובים רבים – אסור.</li>
+<li>🪰 זבוב עם סביבתו – מותר (מוציא תערובת שלמה); זבובים רבים – אסור.</li>
 <li>☕ פילטר קפה ושקיק תה – מותר (מים נכנסים ויוצאים).</li>
-<li>🍷 משקה שרוב האנשים שותים כמו שהוא – מותר לסנן.</li>
+<li>🍷 משקה שרוב האנשים שותים כמו שהוא – מותר לסנן; מסננת בברז – לא צריך להסיר.</li>
 <li>🚿 פסולת מפסולת (מסננת כיור) – מותר.</li>
 </ol>
 <p class="next">🔜 בשיעור הבא: ברירה מותרת בדרך אכילה – ביד ומיד.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s61" data-n="61" hidden>
-<header class="ah"><p class="kick">בורר · יחידה 61</p><h1>בורר – ביד ומיד</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/61-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🍽️ א. שלושת התנאים – תזכורת</h2>
+    <header class="ah"><p class="kick">בורר · יחידה 61</p><h1>בורר – ביד ומיד</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/61-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> השיעור המסכם של בורר – <b>למה</b> ברירה ביד ומיד מותרת? האם זה "שינוי" מדרך הבוררים (רש"י), או שזו בכלל "דרך אכילה" ולא מלאכה (ר"ח, רשב"א)? ההבנה משפיעה על הגדרת <b>"לאלתר"</b> (כמה זמן לפני הסעודה?), <b>"ביד"</b> (מה דין סכין ומזלג?), ועל ברירה <b>תוך כדי אכילה</b> – למשל הוצאת עצמות מדג.</div>
+
+<h2>🍽️ א. שלושת התנאים – ושיטה אחרת</h2>
 <ul>
-<li><b>רמב"ם (ח, יב):</b> בורר אוכל מתוך פסולת ✋ בידו ⏱️ לאכול לאלתר – <b>מותר</b>. נפה/כברה – חייב; קנון/תמחוי – פטור אבל אסור; להניח לאחר זמן – בורר לאוצר.</li>
-<li>⚖️ <b>רוב הראשונים, והלכה:</b> שלושת התנאים מצטברים. חסר אחד – איסור דאורייתא.</li>
-<li>📙 <b>הרי"ד והרשב"א</b> (וי"מ גם בטור ובתוספות): ברירה ביד לשימוש מיידי מותרת <b>לגמרי</b> – אפילו פסולת מתוך אוכל. כלי ייעודי – דאורייתא תמיד. כלי לא ייעודי לאלתר – דרבנן; לאחר זמן – דאורייתא.</li>
+<li><b>רמב"ם (ח, יב):</b> בורר אוכל מתוך פסולת, ✋ בידו, ⏱️ לאכול לאלתר – <b>מותר</b>. נפה/כברה – חייב; קנון/תמחוי – פטור אבל אסור; להניח לאחר זמן – בורר לאוצר.</li>
+<li>⚖️ <b>רוב הראשונים, וכך הלכה:</b> שלושת התנאים מצטברים – חסר אחד ⇐ דאורייתא.</li>
+<li>📙 <b>רי"ד (המכריע כג) ורשב"א</b> (ויש שפירשו כך גם בטור ובתוספות): ברירה ביד לשימוש מיידי מותרת <b>לגמרי</b> – אפילו <b>פסולת מתוך אוכל</b>. כלי ייעודי – תמיד דאורייתא. כלי לא ייעודי – לאלתר דרבנן, לאחר זמן דאורייתא.</li>
 </ul>
 
 <h2>🤔 ב. למה ההיתר? שתי הבנות</h2>
 <table>
 <tr><th>📕 רש"י – "שינוי"</th><th>📗 ר"ח והרשב"א – "דרך אכילה"</th></tr>
-<tr><td>המוקד <b>שלילי</b>: הברירה הזו שונה מדרך הבוררים, ואינה דומה לברירה לאוצר ⇐ אינה המלאכה.</td><td>המוקד <b>חיובי</b>: יש שני סוגי ברירה – לאוצר (אסורה) ו<b>כחלק מהאכילה</b> (מותרת). אין כאן מלאכת מחשבת.</td></tr>
+<tr><td>המוקד <b>שלילי</b>: הברירה הזו <b>שונה</b> מדרך הבוררים ואינה דומה לברירה לאוצר ⇐ לכן אינה המלאכה.</td><td>המוקד <b>חיובי</b>: יש שני סוגי ברירה – <b>לאוצר</b> (מלאכה) ו<b>כחלק מהאכילה</b> (לא מלאכה). כשהאדם מתכוון לאכול ולא לברור – אין מלאכת מחשבת.</td></tr>
 </table>
 <ul>
-<li>🔪 <b>הרשב"א (שו"ת ד, עה)</b> מעתיק את ההיתר לטוחן: "לא אסרו על אדם לאכול מאכלו חתיכות גדולות או קטנות" ⇐ חיתוך דק לאכילה מיידית. (לא ברור שזה מקובל להלכה.)</li>
-<li>🐟 <b>נפקא מינה:</b> לפי "שינוי" – אולי עדיף לעשות בדרך השונה ביותר. לפי "דרך אכילה" – דווקא בדרך הרגילה של אוכלים. ⇐ שאלות כמו הוצאת עצמות מדג וקילוף פרי.</li>
+<li>🔪 <b>רשב"א (שו"ת ד, עה)</b> מעתיק את ההיתר גם ל<b>טוחן</b>: "לא אסרו על אדם לאכול מאכלו חתיכות גדולות או קטנות" ⇐ חיתוך דק לאכילה מיידית מותר. (לא ברור שזה מקובל להלכה – שיעור 63.) ⇐ סימן שההיתר הוא עיקרון כללי של "דרך אכילה", לא דין מיוחד בבורר.</li>
+<li>🐟 <b>נפקא מינה:</b> לפי "שינוי" – אולי עדיף לעשות בדרך <b>השונה ביותר</b>, גם אם לא טבעית. לפי "דרך אכילה" – דווקא בדרך <b>הרגילה</b> של אנשים שאוכלים.</li>
 </ul>
 
-<h2>⏱️ ג. הגדרת "לאלתר"</h2>
+<h2>⏱️ ג. מהו "לאלתר"?</h2>
 <ul>
-<li>📕 <b>ריטב"א, מאירי, ר"ן המיוחס:</b> רק <b>בתוך הסעודה</b>, לא כהכנה. (לר"ן: ברירה שאינה נראית כאוצר – מותרת גם לא מיד; כזו שיכולה להיות לאוצר – רק בסעודה שבה כבר מסב.)</li>
-<li>📗 <b>ר"ח (מביצה יג ע"ב), רשב"א, רבנו ירוחם, ראב"ן:</b> מה שאוכלים ב<b>סעודה הסמוכה</b>.</li>
-<li>📘 <b>הגר"א:</b> הגמרא מבחינה בין "בו ביום" (כמה שעות) ל"לאלתר" – הגבול: אחרי מה שאפשר לכנות "מיידי", כלומר הסעודה הסמוכה.</li>
-<li>⚖️ <b>להלכה:</b> רמ"א, ערוה"ש – כך. <b>מג"א:</b> אחרי היציאה מבית הכנסת. <b>אגרות משה (א, קכד):</b> תלוי כמה זמן לוקח להכין את הסעודה.</li>
+<li>📕 <b>ריטב"א, מאירי, ר"ן המיוחס:</b> רק <b>בתוך הסעודה</b>, לא כהכנה לפניה. (הר"ן מוסיף: ברירה שאינה נראית כ"אוצר" – מותרת גם לא מיד; ברירה שיכולה להיות לאוצר – רק בסעודה שבה כבר מסב.)</li>
+<li>📗 <b>ר"ח (מביצה יג ע"ב), רשב"א, רבנו ירוחם, ראב"ן:</b> מה שאוכלים ב<b>סעודה הסמוכה</b> – כולל הכנה.</li>
+<li>📘 <b>הגר"א:</b> הגמרא מבחינה בין "בו ביום" (כמה שעות – אסור) ל"לאלתר". הגבול: מה שעדיין "מיידי" – כלומר עד אחרי הסעודה הסמוכה.</li>
+<li>⚖️ <b>להלכה:</b> רמ"א, ערוה"ש – הסעודה הסמוכה. <b>מג"א:</b> אחרי היציאה מבית הכנסת. <b>אגרות משה (א, קכד):</b> לפי הזמן שלוקח להכין את הסעודה.</li>
 </ul>
 
-<h2>✋ ד. הגדרת "ביד"</h2>
+<h2>✋ ד. מהו "ביד"?</h2>
 <ul>
-<li>🧺 כלי <b>ייעודי</b> (נפה, כברה) – ברירה גמורה. קנון ותמחוי (מסייעים) – דרבנן.</li>
-<li>🍴 <b>סכין או מזלג</b> כחלק מהאכילה – יכולים להיחשב כיד, כשהם כלי אכילה ולא כלי ברירה.</li>
-<li>🍵 <b>הגרש"ז:</b> מתיר לברור בכלי שכל ייעודו לשימוש מיידי.</li>
+<li>🧺 כלי <b>ייעודי</b> לברירה (נפה, כברה) – ברירה גמורה. כלי ש<b>מסייע</b> (קנון, תמחוי) – דרבנן.</li>
+<li>🍴 <b>סכין או מזלג</b> כחלק מהאכילה – יכולים להיחשב כיד, כשהם כלי אכילה ולא כלי ברירה. ⇐ השאלה היא <b>תפקיד</b> הכלי בפעולה.</li>
+<li>🍵 <b>הגרש"ז:</b> מתיר כלי שכל ייעודו הוא לשימוש מיידי.</li>
 </ul>
 
 <h2>🐟 ה. ברירה תוך כדי אכילה</h2>
 <ul>
-<li>📖 <b>רמב"ן:</b> ההיתר הוא הרחבה של דרך האכילה; תוך כדי אכילה ממש – מותר אפילו <b>פסולת מתוך אוכל</b>.</li>
+<li>📖 <b>רמב"ן:</b> ההיתר הוא הרחבה של דרך האכילה; <b>תוך כדי</b> אכילה ממש – מותר לברור אפילו <b>פסולת מתוך אוכל</b>.</li>
 <li>🧣 <b>רא"ש (כב, ט):</b> מותר לשתות דרך מפה כדי לעצור תולעים – ברירה בכלי, אבל תוך כדי השתייה.</li>
-<li>⚔️ <b>מהריט"ץ מול מהר"י אבולעפיה:</b> האם "לאלתר" שבברייתא הוא היתר חריג לברירה שאינה תוך אכילה (ואז תוך כדי אכילה מותר גם בלי התנאים האחרים)?</li>
-<li>⚖️ <b>ילקוט יוסף (ג, שיט, לז):</b> מקל (ומצרף שיטה נוספת). <b>חזון איש (נד, א):</b> חולק. <b>ברכי יוסף וביאור הלכה (שיט, ד):</b> מביאים את המחלוקת – אפשר לצרף את הרמב"ן להקל (למשל עצמות דג). <b>שש"כ (ג, יא-יז):</b> חושש, אבל למקלים יש על מי לסמוך.</li>
+<li>⚔️ <b>מהריט"ץ מול מהר"י אבולעפיה:</b> מה פירוש "לאלתר" בברייתא? אם הוא כולל את הסעודה הסמוכה – אולי בא לתת <b>היתר חריג</b> להכנה שאינה תוך אכילה, ואז <b>תוך</b> האכילה מותר גם בלי שאר התנאים.</li>
+<li>⚖️ <b>ילקוט יוסף (ג, שיט, לז):</b> מקל (ומצרף שיטה נוספת). <b>חזון איש (נד, א):</b> חולק – גם הרמב"ן לא התכוון לזה. <b>ברכי יוסף וביאור הלכה (שיט, ד):</b> מביאים את המחלוקת – אפשר לצרף את הרמב"ן להקל, למשל ב<b>עצמות דג</b>. <b>שש"כ (ג, יא-יז):</b> חושש, אבל "למקלים יש על מי לסמוך".</li>
 </ul>
 
-<h2>🫗 ו. שפיכה מכלי – האם היא ברירה בכלי?</h2>
+<h2>🫗 ו. שפיכה מכלי – ברירה בכלי?</h2>
 <ul>
-<li><b>שו"ע (שיט, יד):</b> מותר לערות את הצלול עד שמגיעים לתערובת (שיעור 60).</li>
-<li>❓ <b>(א)</b> האם שפיכה מכלי = ברירה בכלי? <b>חיי אדם (טז, ט):</b> כן. <b>מג"א (טו) ושו"ע הרב:</b> לא.</li>
-<li>❓ <b>(ב)</b> כששופך פסולת ומחזיק את האוכל – פסולת מאוכל (הפסולת נשפכת) או אוכל מפסולת (מחזיק את האוכל)? <b>חיי אדם ומג"א:</b> פסולת מאוכל. <b>שו"ע הרב:</b> אוכל מפסולת.</li>
+<li><b>שו"ע (שיט, יד):</b> מותר לערות את החלק הצלול עד שמגיעים לתערובת (שיעור 60). אבל בעירוי עולות שתי שאלות:</li>
+<li>❓ <b>(א)</b> האם שפיכה מכלי היא "ברירה בכלי"? <b>חיי אדם (טז, ט):</b> כן. <b>מג"א (טו) ושו"ע הרב:</b> לא.</li>
+<li>❓ <b>(ב)</b> כששופך פסולת ומשאיר בכלי את האוכל – זו פסולת מאוכל (הפסולת יוצאת) או אוכל מפסולת (הוא מחזיק את האוכל)? <b>חיי אדם ומג"א:</b> פסולת מאוכל. <b>שו"ע הרב:</b> אוכל מפסולת.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>✅ אוכל מתוך פסולת · ביד (או כלי אכילה) · לסעודה הסמוכה.</li>
-<li>🤔 רש"י: "שינוי" · ר"ח ורשב"א: "דרך אכילה".</li>
-<li>⏱️ לאלתר = הסעודה הסמוכה (רוב הפוסקים).</li>
+<li>🤔 רש"י: "שינוי" · ר"ח ורשב"א: "דרך אכילה" – וזה קובע איך לברור.</li>
+<li>⏱️ "לאלתר" = הסעודה הסמוכה (רוב הפוסקים); יש מצמצמים לתוך הסעודה.</li>
 <li>🐟 תוך כדי אכילה: יש מקילים גם בפסולת מתוך אוכל (רמב"ן, ילקוט יוסף); שש"כ – יש על מי לסמוך.</li>
 </ol>
-<p class="next">🏁 סיום מלאכת בורר. 🔜 בשיעור הבא: מלאכת דש.</p>
+<p class="next">🏁 סיום מלאכת בורר. 🔜 בשיעור הבא: מלאכת דש – סחיטת פירות.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s62" data-n="62" hidden>
-<header class="ah"><p class="kick">דש · יחידה 62</p><h1>מלאכת דש – סחיטת פירות</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/62-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🌾 א. מלאכת דש ותולדתה – סחיטה</h2>
+    <header class="ah"><p class="kick">דש · יחידה 62</p><h1>מלאכת דש – סחיטת פירות</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/62-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> מלאכת דש – והתולדה המעשית שלה: <b>סחיטת פירות</b> ("מפרק"). מתברר שלא כל הוצאת נוזל היא מלאכה: <b>זיתים וענבים</b> – דאורייתא; פירות ש<b>רגילים</b> לסחוט – דרבנן; השאר – מותר. השיעור שואל מה מייחד זיתים וענבים, מה נחשב "רגילות" (מקום? משפחה? כוונת הסוחט?), למה מותר לסחוט <b>לתוך אוכל</b>, ומה דין <b>לימון</b> היום.</div>
+
+<h2>🌾 א. מדש לסחיטה</h2>
 <ul>
-<li>🐂 <b>דש:</b> הוצאת גרעיני הדגן מהשיבולת והמוץ (בגורן, במורג ובבהמות).</li>
-<li>🍇 <b>תולדה – מפרק:</b> סחיטת פירות. הוצאת המשקה מתוך הפרי דומה להוצאת הגרעין ממעטפתו. <b>רש"י:</b> "דהוה ליה מפרק, תולדה דדישה".</li>
+<li>🐂 <b>דש:</b> הוצאת הגרעינים מהשיבולת ומהמוץ – בגורן, במורג ובבהמות.</li>
+<li>🍇 <b>התולדה – מפרק:</b> סחיטה מוציאה את המשקה מתוך הפרי, כמו שדישה מוציאה את הגרעין ממעטפתו. <b>רש"י:</b> "דהוה ליה מפרק, תולדה דדישה".</li>
 </ul>
 
 <h2>📜 ב. המשנה (שבת כב, א) והגמרא</h2>
 <ul>
-<li>אין סוחטים פירות להוציא משקים; ואם <b>יצאו מעצמם</b> – אסורים (גזירה שמא יסחוט – רש"י).</li>
-<li><b>ר' יהודה:</b> פירות שהוכנסו <b>לאוכלין</b> – המשקים מותרים; <b>למשקין</b> – אסורים.</li>
-<li><b>שבת קמג ע"ב:</b> המחלוקת מצומצמת:</li>
+<li>אין סוחטים פירות להוציא מהם משקים. ואם <b>יצאו מעצמם</b> – אסורים, גזירה שמא יבוא לסחוט (רש"י).</li>
+<li><b>ר' יהודה:</b> פירות שהוכנסו <b>לאכילה</b> – מה שיצא מותר (לא אכפת לו מהמשקה ⇐ אין חשש שיסחט); הוכנסו <b>למשקה</b> – אסור.</li>
+<li><b>שבת קמג ע"ב:</b> הגמרא מצמצמת את המחלוקת – ומתקבלות שלוש מדרגות:</li>
 </ul>
 <table>
 <tr><th>סוג הפרי</th><th>סחיטה</th><th>משקה שזב מעצמו</th></tr>
 <tr><td>🫒🍇 <b>זיתים וענבים</b></td><td>❌ <b>דאורייתא</b></td><td>❌ אסור לכולי עלמא</td></tr>
-<tr><td>🍓 <b>תותים ורימונים</b> (רגילים לסחוט)</td><td>⚠️ דרבנן</td><td>⚖️ המחלוקת</td></tr>
-<tr><td>🍐 <b>פגעין, פרישין, עוזרדין</b> (אין דרכם בסחיטה)</td><td>✅ מותר לכתחילה</td><td>✅ מותר</td></tr>
+<tr><td>🍓 <b>תותים ורימונים</b> (יש שסוחטים, יש שאוכלים)</td><td>⚠️ דרבנן</td><td>⚖️ כאן המחלוקת</td></tr>
+<tr><td>🍐 <b>פגעין, פרישין, עוזרדין</b> (אין דרכם בסחיטה)</td><td>✅ מותר לכתחילה</td><td>✅ מותר – אין ממה לגזור</td></tr>
 </table>
 
-<h2>🫒 ג. במה ייחודיים זיתים וענבים?</h2>
+<h2>🫒 ג. מה מייחד זיתים וענבים?</h2>
 <ul>
 <li><b>שבת קמה ע"א:</b> "דבר תורה אינו חייב אלא על דריכת זיתים וענבים בלבד".</li>
-<li>📗 <b>רשב"א:</b> רוב הפירות לאכילה; <b>רוב מכריע</b> של זיתים וענבים נקטפים למשקה (יין ושמן). ⇐ לכאורה: זן אחר שנקטף בעיקר לנוזל – גם דאורייתא.</li>
-<li>📕 <b>רמב"ם (ח, י):</b> <b>רק</b> זיתים וענבים מדאורייתא – לכאורה חולק, אין מקום להכליל פירות נוספים. למה?
+<li>📗 <b>רשב"א:</b> רוב הפירות נקטפים לאכילה, ולפעמים סוחטים אותם. אבל <b>רוב מכריע</b> של זיתים וענבים נקטפים לשמן וליין ⇐ הנוזל מהם הוא "משקה". ⇐ לכאורה: זן אחר שנקטף בעיקר לנוזל – גם הוא דאורייתא.</li>
+<li>📕 <b>רמב"ם (ח, י):</b> <b>רק</b> זיתים וענבים – לא מרחיב. לכאורה חולק. למה דווקא הם?
  <ul>
- <li>📘 <b>ערוך השולחן (שכ, י), ר"ן, פרי מגדים:</b> ליין ושמן יש ייחודיות בכל התורה (טומאת משקין, ביכורים, מזבח).</li>
- <li><b>אגלי טל:</b> קשור ליין ושמן ששימשו במשכן.</li>
- <li><b>שביתת השבת:</b> תכלית בריאתם היא הפקת יין ושמן – סחיטתם מביאה למצבם האידיאלי.</li>
- <li>💡 ועוד: יין ושמן <b>שונים מהותית</b> מהפרי; מיץ של פירות אחרים הוא "הפרי עצמו".</li>
+ <li>📘 <b>ערוך השולחן (שכ, י), ר"ן, פרי מגדים:</b> ליין ולשמן יש ייחודיות בכל התורה – טומאת משקין, ביכורים, נסכים על המזבח.</li>
+ <li><b>אגלי טל:</b> יין ושמן שימשו במשכן.</li>
+ <li><b>שביתת השבת:</b> תכלית בריאת הזית והענב היא השמן והיין – סחיטתם מביאה אותם ל<b>מצבם האידיאלי</b>.</li>
+ <li>💡 ועוד חידוד: יין ושמן <b>שונים מהותית</b> מהפרי; מיץ תפוזים הוא בעצם "התפוז" בצורה נוזלית.</li>
  </ul></li>
-<li>🚫 <b>חזון איש (נה, ד):</b> מתנגד עקרונית – הכל תלוי בהנאת אנשים מהמשקה, ואין ללמוד משאר התורה.</li>
-<li>⚖️ <b>שו"ע (שכ, א):</b> כרמב"ם. אבל כל פרי שרגילים להפיק ממנו מיץ (🍊 הדרים וכו') – <b>אסור מדרבנן!</b></li>
+<li>🚫 <b>חזון איש (נה, ד):</b> מתנגד לכל הכיוון – דיני סחיטה תלויים ב<b>הנאת אנשים מהמשקה</b>, ואין ללמוד מדיני משקה בשאר התורה.</li>
+<li>⚖️ <b>שו"ע (שכ, א):</b> כרמב"ם. אבל לזכור: כל פרי שרגילים להפיק ממנו מיץ – 🍊 <b>הדרים</b> וכו' – <b>אסור מדרבנן</b>.</li>
 </ul>
 
 <h2>🌍 ד. מהי "רגילות" הסחיטה?</h2>
 <ul>
-<li><b>שבת קמד ע"ב:</b> <b>בית מנשיא</b> סחטו רימונים – וכי משפחה אחת קובעת? משווים לר' אליעזר (קוצים בערביא = כלאי הכרם) ודוחים: שם מקומי, כאן משפחתי ⇐ <b>דעת האדם</b> נותנת שם משקה.</li>
-<li>🧺 <b>שבת צב ע"א:</b> בהוצל נשאו על הראש – ובכל זאת אינו הוצאה, כי משונה מדי.</li>
-<li>📗 <b>תוספות:</b> אם ההרגל לא התקבל כי הוא <b>משונה</b> – לא משפיע. אם שאר העולם היה נוהג כך בתנאים דומים – רגיל.</li>
-<li>📙 <b>ריטב"א:</b> קטגוריה שלישית – <b>אופנה</b> מקומית: רגילה במקומה, לא במקום אחר.</li>
-<li>📕 <b>רמב"ם (כלאים ה, יח):</b> כחכמים – מנהג מקומי משפיע רק על מקומו.</li>
+<li><b>שבת קמד ע"ב:</b> הברייתא מביאה ראיה מ<b>בית מנשיא</b> שסחטו רימונים. הגמרא תמהה – משפחה אחת קובעת? משווה לר' אליעזר (גידול קוצים בערביא – אוסר בכלאי הכרם) ודוחה: שם זה מנהג <b>מקומי</b>, כאן <b>משפחתי</b>. ⇐ המסקנה: <b>דעת האדם</b> נותנת לנוזל שם משקה.</li>
+<li>🧺 <b>השוואה – שבת צב ע"א:</b> בהוצל נשאו משאות על הראש, ובכל זאת אין זה הוצאה – כי זה משונה מדי. אז מה ההבדל מערביא?</li>
+<li>📗 <b>תוספות:</b> תלוי <b>למה</b> המנהג לא התקבל במקום אחר. אם כי הוא <b>משונה</b> – לא משפיע. אם שאר העולם היה נוהג כך באותם תנאים – זה רגיל.</li>
+<li>📙 <b>ריטב"א:</b> קטגוריה שלישית – <b>אופנה</b> מקומית: רגילה במקומה, לא במקומות אחרים.</li>
+<li>📕 <b>רמב"ם (כלאים ה, יח):</b> כחכמים – מנהג מקומי קובע רק לאותו מקום.</li>
 </ul>
 <table>
-<tr><th>בית יוסף</th><th>רמ"א</th><th>מגן אברהם</th><th>ביאור הלכה</th></tr>
-<tr><td>מקובל במקום אחד ⇐ אסור בכל מקום</td><td>נורמה מקומית משפיעה רק על אותו מקום</td><td>משבח את הרמ"א, אבל: כוונת הסוחט נותנת שם משקה (בית מנשיא). <b>רשב"א:</b> צריך שגם קבוצה כלשהי תנהג כך – אחרת כוונתו בטלה</td><td>דוחה את המג"א – כוונת הסוחט לבד מספיקה</td></tr>
+<tr><th>בית יוסף</th><th>רמ"א</th><th>מגן אברהם (ורשב"א)</th><th>ביאור הלכה</th></tr>
+<tr><td>אם במקום אחד מקובל לסחוט – אסור בכל מקום</td><td>הנורמה המקומית קובעת רק לאותו מקום</td><td>משבח את הרמ"א, אבל: כוונת הסוחט נותנת שם משקה (בית מנשיא). ⇐ <b>רשב"א:</b> צריך שגם <b>קבוצה כלשהי</b> תנהג כך – אחרת "בטלה דעתו" (ולכן פרישין מותרים)</td><td>דוחה את המג"א – <b>כוונת הסוחט</b> לבדה מספיקה לאסור</td></tr>
 </table>
 
 <h2>🍲 ה. סחיטה לתוך התבשיל</h2>
 <ul>
-<li><b>שבת קמד ע"ב – שמואל:</b> מותר לסחוט אפילו ענבים <b>לתוך קדרה</b>, לא לתוך קערה. <b>ר' יוחנן</b> חולק. <b>ר"ח</b> כר' יוחנן; <b>רי"ף, רמב"ם, רשב"א</b> – כשמואל.</li>
-<li>💡 <b>ראשונים:</b> משקה שנסחט לתוך אוכל – לא מזוהה כמשקה עצמאי ⇐ כמו <b>פירוק אוכל מאוכל</b>, מותר. כך גם פגעין ופרישין (רשב"א, ריטב"א).</li>
-<li>⚖️ <b>שש"כ (ה, ב-ז):</b> מותר לסחוט פרי שהמשקה ייספג מיד באוכל, ונוזל שמגיע ישירות לאוכל ונועד לתקנו.</li>
+<li><b>שבת קמד ע"ב – שמואל:</b> מותר לסחוט אפילו ענבים <b>לתוך קדרה</b> (שיש בה אוכל), אבל לא לתוך קערה ריקה. <b>ר' יוחנן</b> חולק. <b>ר"ח</b> כר' יוחנן; <b>רי"ף, רמב"ם, רשב"א</b> – כשמואל.</li>
+<li>💡 <b>ההסבר (רשב"א, ריטב"א):</b> משקה שנסחט ישר לאוכל לא מקבל שם <b>משקה עצמאי</b> – זה כמו <b>פירוק אוכל מאוכל</b>, שמותר. ⇐ גם פגעין ופרישין מותרים מאותה סיבה: הנוזל שלהם לא נחשב משקה.</li>
+<li>⚖️ <b>שש"כ (ה, ב-ז):</b> מותר לסחוט פרי כשהמשקה נספג מיד באוכל, וכן נוזל שמגיע ישירות לאוכל כדי לתקנו (כמו לימון על סלט).</li>
 </ul>
 
 <h2>🍋 ו. סחיטת לימונים</h2>
 <ul>
-<li><b>רא"ש (שו"ת כב, ב):</b> מותר – אין סוחטים לימון לשם המשקה.</li>
-<li><b>בית יוסף:</b> מיץ לימון לעולם לא עומד בפני עצמו – תמיד להשפיע על אוכל/משקה אחר. כך <b>שו"ע (שכ, ו)</b>.</li>
-<li>❓ היום יש תעשייה של מיץ לימון! <b>רדב"ז (א, י)</b> התלבט כבר לפני כ-500 שנה: הציע לסחוט על <b>סוכר</b>; למסקנה – לימון לא נסחט לשתייה בפני עצמו ⇐ מותר.</li>
-<li>⚖️ <b>משנ"ב וילקוט יוסף</b> – מתירים. <b>שש"כ</b> – מעדיף להחמיר: רק על סוכר וכדו'.</li>
+<li><b>רא"ש (שו"ת כב, ב):</b> מותר – אין סוחטים לימון לשם המשקה שבו.</li>
+<li><b>בית יוסף:</b> מיץ לימון לא עומד בפני עצמו – תמיד בא לתבל אוכל או משקה אחר ⇐ אין לו שם משקה. כך <b>שו"ע (שכ, ו)</b>.</li>
+<li>❓ <b>האמנם היום?</b> יש תעשייה שלמה של מיץ לימון. <b>רדב"ז (א, י)</b> התלבט כבר לפני כ-500 שנה: הציע לסחוט על <b>סוכר</b> (כך הוא נסחט לתוך אוכל); אבל למסקנה – לימון לעולם לא נסחט לשתייה בפני עצמו ⇐ מותר.</li>
+<li>⚖️ <b>משנ"ב וילקוט יוסף:</b> מתירים. <b>שש"כ:</b> מעדיף להחמיר – לסחוט רק על סוכר או על אוכל.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
-<li>🫒🍇 זיתים וענבים – דאורייתא; פירות שרגילים לסחוט (הדרים) – דרבנן; פירות שאין דרכם – מותר.</li>
+<li>🫒🍇 זיתים וענבים – דאורייתא; פירות שרגילים לסחוט (🍊 הדרים) – דרבנן; פירות שאין דרכם – מותר.</li>
 <li>🌍 "רגילות": רמ"א – לפי המקום; ביאור הלכה – גם כוונת הסוחט.</li>
-<li>🍲 סחיטה ישירות לתוך אוכל – מותר (שמואל).</li>
-<li>🍋 לימון: שו"ע, משנ"ב, ילקוט יוסף – מותר; שש"כ – על סוכר.</li>
+<li>🍲 סחיטה ישר לתוך אוכל – מותר (שמואל): אין כאן "משקה".</li>
+<li>🍋 לימון: שו"ע, משנ"ב, ילקוט יוסף – מותר; שש"כ – על סוכר/אוכל.</li>
 </ol>
 <p class="next">🔜 בשיעור הבא: מלאכת טוחן.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s63" data-n="63" hidden>
-<header class="ah"><p class="kick">טוחן · יחידה 63</p><h1>מלאכת טוחן</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/63-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>⚙️ א. מלאכת טוחן – מדגן לאוכל?</h2>
+    <header class="ah"><p class="kick">טוחן · יחידה 63</p><h1>מלאכת טוחן</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/63-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> טוחן במקורו הוא טחינת דגן לקמח. השאלה: האם <b>חיתוך ירקות</b> הוא טוחן? רב פפא אוסר לחתוך <b>סילקא</b> – ומזה עולים שלושה חידושים מפתיעים. הראשונים מצמצמים אותם בדרכים שונות, כי צריך להבין <b>מה הטחינה מחדשת</b> (אגלי טל). השו"ע מחמיר בחיתוך "דק דק", ולכן השיעור מסתיים בשאלה המעשית – מה מותר <b>סמוך לסעודה</b>.</div>
+
+<h2>⚙️ א. טוחן – מדגן לאוכל מוכן?</h2>
 <ul>
-<li>🌾 <b>המקור:</b> טחינת דגן לקמח – הפיכת הגרעין לחומר חדש ושימושי.</li>
-<li>❓ השאלה: האם טוחן שייך גם ב<b>אוכל מוכן</b>, בחיתוך ירקות, ובדברים שאינם אוכל?</li>
-<li>👴 <b>תוספתא ביצה (א, יט):</b> אסור לרסק דבילה, גרוגרות וחרובים <b>לפני הזקנים</b> ביום טוב; מותר בשינוי (ביד של סכין, בעץ הפרור).</li>
+<li>🌾 <b>המקור:</b> טחינת דגן לקמח – הגרעין הופך לחומר חדש ושימושי.</li>
+<li>👴 <b>תוספתא ביצה (א, יט):</b> אסור לרסק דבילה, גרוגרות וחרובים <b>לפני הזקנים</b> ביום טוב (מי שקשה לו ללעוס); מותר בשינוי – ביד הסכין, בעץ הפרור. ⇐ טחינה שייכת גם באוכל.</li>
 </ul>
 
 <h2>🥬 ב. "האי מאן דפרים סילקא" (שבת עד ע"ב)</h2>
 <ul>
-<li><b>רב פפא:</b> החותך <b>סילקא</b> – חייב משום טוחן. <b>רב מנשה:</b> החותך <b>עצים</b> דקים – טוחן. <b>רב אשי:</b> אם מקפיד על המידה – <b>מחתך</b>.</li>
-<li>💡 שלושה חידושים:
+<li><b>רב פפא:</b> החותך <b>סילקא</b> (סלק) – חייב משום טוחן. <b>רב מנשה:</b> החותך <b>עצים</b> דק – טוחן. <b>רב אשי:</b> אם מקפיד על המידה – <b>מחתך</b>.</li>
+<li>💡 <b>שלושה חידושים</b> בדברי רב פפא:
  <ol>
- <li>🔪 טוחן כולל <b>חיתוך</b>, לא רק ריסוק.</li>
- <li>🥗 טחינה שייכת גם ב<b>ירקות הראויים לאכילה</b>.</li>
+ <li>🔪 טוחן כולל <b>חיתוך</b>, לא רק ריסוק וכתישה.</li>
+ <li>🥗 טחינה שייכת גם ב<b>ירק שכבר ראוי לאכילה</b>.</li>
  <li>🪵 טחינה שייכת גם ב<b>דברים שאינם אוכל</b>.</li>
  </ol></li>
-<li>🔬 <b>אגלי טל:</b> טחינה לא מחדשת חומר – רק מחלקת. בדגן יש חידוש (א) <b>צורני</b> – קמח לא דומה לחיטה; (ב) <b>מהותי</b> – קמח הוא מוצר אחר. בחיתוך קשה לזהות (א); באוכל ראוי קשה לזהות (ב).</li>
-<li>📕 <b>ר"ח:</b> חולק על שני החידושים – "פרים" = <b>כתישה</b>; הטחינה צריכה לחדש גם צורנית וגם מהותית.</li>
-<li>📗 <b>רא"ש:</b> מדובר באוכל <b>שאינו ראוי</b> לאכילה (מקבל את חידוש ב).</li>
+<li>🔬 <b>אגלי טל – מה הטחינה מחדשת?</b> טחינה עצמה רק מחלקת דבר גדול לחלקים קטנים. בדגן יש בכל זאת שני חידושים: (א) <b>צורני</b> – קמח לא נראה כמו חיטה; (ב) <b>מהותי</b> – קמח הוא מוצר אחר, שאפשר לעשות ממנו פת. ⇐ בחיתוך קשה לזהות את (א); באוכל שכבר ראוי קשה לזהות את (ב). לכן החידושים של רב פפא צריכים הסבר.</li>
+<li>📕 <b>ר"ח:</b> חולק על שניהם – "פרים" = <b>כתישה</b>, לא חיתוך; וטחינה צריכה לחדש גם בצורה וגם במהות.</li>
+<li>📗 <b>רא"ש:</b> מדובר באוכל <b>שאינו ראוי</b> לאכילה בלי זה – כך יש חידוש מהותי.</li>
 </ul>
 
-<h2>🥬 ג. מה מיוחד בסילקא? (תוספות: רק סילקא)</h2>
+<h2>🥬 ג. מה מיוחד בסילקא?</h2>
+<p><b>תוספות:</b> רב פפא אסר <b>רק סילקא</b>, לא כל ירק. למה דווקא היא? שלושה הסברים:</p>
 <table>
 <tr><th>#</th><th>הסבר</th><th>מקור</th></tr>
-<tr><td>1</td><td>החיתוך <b>מכשיר</b> אותו לאכילה – משנה את מהותו</td><td>אגלי טל</td></tr>
-<tr><td>2</td><td>רק חיתוך <b>המכין לבישול</b> – כמו דגן (טחינה ואז אפייה)</td><td>רא"ה (בחידושי הר"ן). ערוה"ש תמה – והתשובה באגלי טל</td></tr>
-<tr><td>3</td><td>חיתוך שהוא <b>חלק מהותי מדרך הכנתו</b> הרגילה</td><td>תוספות הרא"ש</td></tr>
+<tr><td>1</td><td>החיתוך <b>מכשיר</b> אותה לאכילה – משנה את מהותה (חידוש ב')</td><td>אגלי טל</td></tr>
+<tr><td>2</td><td>רק חיתוך <b>שמכין לבישול</b> – בדיוק כמו דגן (טחינה ⇐ אפייה). ערוה"ש תמה למה זה משנה – והתשובה באגלי טל: רק כך החיתוך דומה לתהליך של החיטה</td><td>רא"ה (בחידושי הר"ן)</td></tr>
+<tr><td>3</td><td>החיתוך הוא <b>חלק מהותי מדרך הכנתה</b> הקבועה – לכן הוא משמעותי, אף שבעצמו לא מחדש</td><td>תוספות הרא"ש</td></tr>
 </table>
 <ul>
-<li>📕 <b>רמב"ם (ח, טו):</b> חיתוך ירק – תולדת טוחן. <b>רמ"ך:</b> ומה ההבדל מקניבת ירק ביוה"כ? מחלק בין ירקות שחיתוכם <b>מכין לבישול</b>. <b>רמב"ם (ז, ה):</b> החותך ירק <b>לבשל</b> – חייב. <b>בית יוסף:</b> חייב רק כשחותך כהכנה לבישול, אפילו אם ראוי בלי חיתוך (כרא"ה).</li>
-<li>🥒 <b>תוספות (קיד ע"ב) / מרכבת המשנה:</b> חיתוך <b>דק</b> מול לא דק. מלפפון בכמה חתיכות = כמו מלפפון קטן; קוביות זעירות = יצירה חדשה.</li>
-<li>⚖️ <b>שו"ע (שכא, יב):</b> המחתך ירק <b>דק דק</b> – חייב משום טוחן. <b>לחומרה</b>, נגד רוב הראשונים ⇐ בצירוף סיבה נוספת – אפשר להקל.</li>
+<li>📕 <b>רמב"ם (ח, טו):</b> חיתוך ירק – תולדת טוחן. <b>רמ"ך:</b> אז למה מותר לקנב ירק ביום הכיפורים? מציע: רק ירקות שהחיתוך <b>מכין לבישול</b>. מתחזק מ<b>רמב"ם (ז, ה)</b>: "החותך ירק <b>לבשל</b>" – חייב. <b>בית יוסף</b> מסכים: חייב רק כשחותך כהכנה לבישול – אפילו אם הירק ראוי בלי חיתוך (כרא"ה).</li>
+<li>🥒 <b>תוספות (קיד ע"ב) / מרכבת המשנה – דק מול לא דק:</b> מלפפון שנחתך לכמה חלקים הוא כמו כמה מלפפונים קטנים – אין חידוש. קוביות זעירות – נראות כ<b>יצירה חדשה</b> (חידוש א').</li>
+<li>⚖️ <b>שו"ע (שכא, יב):</b> "המחתך ירק <b>דק דק</b> – חייב משום טוחן". זו פסיקה <b>לחומרה</b> – נגד רוב הראשונים (ואפילו נגד ביאורו שלו ברמב"ם). ⇐ לכן, בצירוף סיבה נוספת, אפשר להקל.</li>
 </ul>
 
 <h2>🍽️ ד. חיתוך סמוך לסעודה</h2>
 <ul>
-<li>📗 <b>רשב"א (שו"ת ד, עה):</b> חיתוך דק <b>לאלתר</b> מותר – אין הגבלה על חיתוך בזמן האכילה; האיסור רק לשימוש עתידי.</li>
-<li>📙 <b>בן איש חי (רב פעלים א, יט):</b> דמיון לטחינה רק כשמכין לטיפול עתידי (כרמב"ם ורא"ה).</li>
-<li>📕 <b>תרומת הדשן (נו):</b> מי שקשה לו ללעוס – מתיר מטעמים <b>אחרים</b> ⇐ חולק על הרשב"א.</li>
-<li>📘 <b>חזון איש (נז):</b> מוכיח מריסוק "לפני הזקנים" (בזמן אכילתם!) – ההיתר "לאלתר" לא שייך בטוחן; לכל היותר בחיתוך.</li>
-<li>⚖️ <b>בית יוסף, חיי אדם (יז, ב):</b> מותר לחתוך חיתוך <b>שאינו דק</b> סמוך לסעודה.</li>
-<li>📚 <b>ערוך השולחן (שכא, ט):</b> ההיתר מצומצם מדי! לרוב הראשונים חיתוך ירק שאינו סילקא מותר; גם אם חוששים – אפשר לסמוך על הרשב"א סמוך לסעודה (<b>ספק ספקא</b>).</li>
-<li>⏰ <b>"לאלתר":</b> <b>חיי אדם</b> – שעה-שעתיים. הקריטריון אינו מספר שעות אלא סמיכות עקרונית – חיתוך במסגרת הכנת הסעודה. כך <b>אגרות משה (ד, עד)</b>.</li>
+<li>📗 <b>רשב"א (שו"ת ד, עה):</b> כמו בבורר – חיתוך דק <b>לאלתר</b> מותר; אין הגבלה על איך אדם אוכל. איסור הסילקא – רק כשחותך לשימוש עתידי.</li>
+<li>📙 <b>בן איש חי (רב פעלים א, יט):</b> חיתוך דומה לטחינה רק כשמכין לטיפול עתידי (קרוב לרמב"ם ולרא"ה).</li>
+<li>📕 <b>תרומת הדשן (נו):</b> נשאל על מי שקשה לו ללעוס – מתיר, אבל מטעמים <b>אחרים</b>. ⇐ משמע שהוא <b>לא</b> מקבל את היתר הרשב"א.</li>
+<li>📘 <b>חזון איש (נז):</b> הוכחה – ריסוק "לפני הזקנים" אסור, והרי זה בזמן אכילתם! ⇐ "לאלתר" לא מתיר טחינה; לכל היותר חיתוך (שממילא אינו טחינה ממש).</li>
+<li>⚖️ <b>בית יוסף, חיי אדם (יז, ב) ועוד:</b> מותר לחתוך חיתוך <b>שאינו דק</b> סמוך לסעודה.</li>
+<li>📚 <b>ערוך השולחן (שכא, ט):</b> ההיתר הזה מצומצם מדי! לרוב הראשונים חיתוך ירק שאינו סילקא מותר לגמרי; וגם אם חוששים – אפשר לצרף את הרשב"א ולחתוך דק סמוך לסעודה. (<b>ספק ספקא:</b> אולי אין איסור בירק הזה; ואם יש – אולי הלכה כרשב"א.)</li>
+<li>⏰ <b>כמה זמן זה "סמוך"?</b> <b>חיי אדם:</b> שעה-שעתיים. אבל מהרשב"א עולה שהקריטריון אינו מספר שעות אלא <b>סמיכות עקרונית</b> – חיתוך במסגרת הכנת הסעודה. כך <b>אגרות משה (ד, עד)</b>.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
-<li>🥬 שו"ע: חיתוך ירק דק דק – טוחן (חומרה נגד רוב הראשונים).</li>
+<li>🥬 שו"ע: חיתוך ירק דק דק – טוחן (חומרה, נגד רוב הראשונים).</li>
 <li>🔬 טחינה צריכה לחדש – צורנית ו/או מהותית (אגלי טל).</li>
-<li>🍽️ סמוך לסעודה: חיתוך לא דק – מותר; ערוה"ש מקל עוד בצירוף הרשב"א.</li>
+<li>🍽️ סמוך לסעודה: חיתוך לא דק – מותר; ערוה"ש מקל גם בדק, בצירוף הרשב"א.</li>
 <li>⚖️ להלכה – להחמיר, אלא אם יש טעם נוסף להקל.</li>
 </ol>
 <p class="next">🔜 בשיעור הבא: גדרים נוספים במלאכת טוחן.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s64" data-n="64" hidden>
-<header class="ah"><p class="kick">טוחן · יחידה 64</p><h1>מלאכת טוחן – גדרים</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/64-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🔨 א. טחינה בשינוי</h2>
+    <header class="ah"><p class="kick">טוחן · יחידה 64</p><h1>מלאכת טוחן – גדרים</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/64-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> ממשיכים בטוחן, והפעם השאלה היא <b>איך</b> ו<b>במה</b> טוחנים. טחינה ב<b>שינוי כפול</b> מוציאה מגדר מלאכה – אבל האם רק סמוך לסעודה? אחר כך: <b>כלים</b> – פומפייה, סכין, מכשיר סלט; האם טוחן שייך רק ב<b>גידולי קרקע</b>; ולבסוף – איסור <b>עובדין דחול</b>, שמגביל גם מה שמותר מצד הטחינה עצמה.</div>
+
+<h2>🔨 א. טחינה בשינוי</h2>
 <ul>
-<li>📜 <b>תוספתא:</b> אין מרסקים דבלה וגרוגרות לפני הזקנים; אין כותשים מלח במדוך – אבל מותר לרסק <b>ביד הסכין</b> ובעץ הפרור.</li>
-<li>🌶️ <b>שבת קמא ע"א – פלפלים:</b> <b>רב יהודה:</b> דך אחד אחד בקת הסכין. <b>רבא:</b> אפילו הרבה – כיוון שעושה בשינוי, אין צורך בשינוי נוסף של כמות.</li>
-<li><b>רש"י:</b> השינוי הוא <b>כפול</b> – בקת הסכין (לא מדוכה) ועל הצלחת (לא ברחיים). כך משמע ב<b>רמב"ם (כא, כ)</b>: כותש ביד הסכין ובקערה; במכתשת – חייב.</li>
-<li>💡 <b>שבלי הלקט (צב):</b> שינוי אחד – אסור מדרבנן; שניים = <b>שינוי גמור</b> שמוציא מגדר מלאכה – מותר לגמרי.</li>
+<li>📜 <b>תוספתא:</b> אין מרסקים דבלה לפני הזקנים, ואין כותשים מלח במדוך – אבל מותר לרסק <b>ביד הסכין</b> ובעץ הפרור.</li>
+<li>🌶️ <b>שבת קמא ע"א – פלפלים:</b> <b>רב יהודה:</b> דך אחד-אחד בקת הסכין (שינוי + כמות קטנה). <b>רבא:</b> אפילו הרבה – השינוי בכלי מספיק, לא צריך גם שינוי בכמות.</li>
+<li><b>רש"י:</b> השינוי הוא <b>כפול</b> – קת סכין (לא מדוכה) ועל הצלחת (לא ברחיים). כך עולה גם מ<b>רמב"ם (כא, כ)</b>: כותש ביד הסכין ובקערה; במכתשת – חייב.</li>
+<li>💡 <b>שבלי הלקט (צב):</b> שינוי אחד – עדיין דרבנן. שני שינויים = <b>שינוי גמור</b> – יוצא מגדר מלאכה לגמרי, אין אפילו איסור דרבנן.</li>
 </ul>
 
-<h2>⏰ ב. האם רק סמוך לסעודה?</h2>
+<h2>⏰ ב. רק לצורך הסעודה?</h2>
 <table>
 <tr><th>📕 עולת שבת</th><th>📗 פרי מגדים ⇐ <b>משנ"ב (שכא, כד)</b> ✅</th></tr>
-<tr><td>הרמב"ם כתב "<b>ליתן לתוך המאכל</b>" ⇐ רק לשימוש סמוך, לא לשמירה.</td><td>השו"ע (שכא, ז) <b>השמיט</b> את המילים ⇐ מותר אפילו אם אין לו שימוש במהלך השבת.</td></tr>
-<tr><td>ההיתר הוא "דרך אכילה"</td><td>השינוי <b>עוקר</b> את הפעולה מגדר מלאכה</td></tr>
+<tr><td>הרמב"ם כתב שכותש "<b>ליתן לתוך המאכל</b>" ⇐ ההיתר רק לשימוש סמוך, לא לשמור.</td><td>השו"ע (שכא, ז) <b>השמיט</b> את המילים ⇐ מותר אפילו אם אין לו שימוש בזה כל השבת.</td></tr>
+<tr><td>השינוי הוא היתר מיוחד לצורך אכילה – קרוב ל"דרך אכילה"</td><td>השינוי <b>עוקר</b> את הפעולה מגדר מלאכה – אין צורך ב"לאלתר"</td></tr>
 </table>
-<p>🔁 מזכיר את המחלוקת בבורר (שיעור 61): "דרך אכילה" או "שינוי".</p>
+<p>🔁 זו בדיוק המחלוקת שראינו בבורר (שיעור 61): היתר מצד "דרך אכילה" או מצד "שינוי".</p>
 
-<h2>🧀 ג. סוגי כלי חיתוך</h2>
+<h2>🧀 ג. כלים: פומפייה, סכין</h2>
 <ul>
-<li>📕 <b>ריב"ש (קפד):</b> אסור לגרד גבינה ב<b>פומפייה</b> – כלי ייעודי לטחינה, כמו נפה וכברה בבורר. כך <b>שו"ע (שכא, י)</b>.</li>
-<li>🍴 שלושה סוגי כלים (כמו בבורר): ייעודי ⇐ מסייע ⇐ יד/כלי אכילה. <b>כף ומזלג</b> – אינם ייעודיים, נועדו להיגיינה.</li>
-<li>🔪 <b>סכין:</b> מיועדת לחיתוך. <b>משנ"ב</b> מבחין בין <b>סכין מטבח</b> לבין <b>סכין קצבים</b> מקצועית – ונשאר בספק. וגם אם אין טוחן – סכין מקצועית עשויה להיות אסורה משום <b>עובדין דחול</b>.</li>
+<li>📕 <b>ריב"ש (קפד):</b> אסור לגרד גבינה ב<b>פומפייה</b> (מורג חרוץ) – כלי ייעודי לטחינה, כמו נפה וכברה בבורר (שאסורות גם לאלתר). <b>שו"ע (שכא, י)</b> מביא את דבריו.</li>
+<li>🍴 <b>שלוש דרגות כלים</b> – כמו בבורר: כלי ייעודי ⇐ כלי שמסייע ⇐ יד/כלי אכילה. <b>כף ומזלג</b> אינם כלי טחינה – משתמשים בהם בעיקר לניקיון.</li>
+<li>🔪 <b>סכין</b> מיועדת לחיתוך – אז איפה היא? <b>משנ"ב</b> מבחין בין <b>סכין מטבח</b> לבין <b>סכין קצבים</b> מקצועית – ונשאר בספק. ומוסיף: גם בלי טוחן, סכין מקצועית עלולה להיות אסורה משום <b>עובדין דחול</b> (פרק ה).</li>
 </ul>
 
-<h2>🌱 ד. טחינה רק בגידולי קרקע?</h2>
+<h2>🌱 ד. טוחן רק בגידולי קרקע?</h2>
 <ul>
-<li>📕 <b>תרומת הדשן (נו):</b> טוחן – רק בגידולי קרקע. <b>שו"ע (שכא, ט)</b> פוסק כך, אבל אוסר כלי טחינה משום <b>עובדין דחול</b> גם בבשר וגבינה.</li>
-<li>⛰️ אבל ממקומות בש"ס מוכח שאסור לטחון <b>עפר</b>. <b>אגלי טל:</b> טוחן אוסר את סוג הדברים שטחנו במשכן – גידולי קרקע <b>ועפר</b>.</li>
-<li>📘 <b>חזון איש (נז):</b> אין היגיון בהגבלה לגידולי קרקע – זה לא משנה את מהות הטחינה. כוונת תרומת הדשן: ה<b>חומרה</b> לאסור טחינת אוכל מוכן – רק בגידולי קרקע.</li>
-<li>🥗 <b>הגרש"ז (שש"כ ו, הערה יב):</b> כלי ביתי פשוט (צירוף סכינים) – אין בו עובדין דחול. כך הורה <b>הגרנ"א רבינוביץ</b>.</li>
+<li>📕 <b>תרומת הדשן (נו):</b> טוחן נאמר רק ב<b>גידולי קרקע</b> (ולכן מותר לחתוך בשר וגבינה דק). <b>שו"ע (שכא, ט)</b> פוסק כך – אבל אוסר כלי טחינה משום <b>עובדין דחול</b> גם לבשר וגבינה.</li>
+<li>⛰️ אבל ממקומות בש"ס עולה שאסור לטחון <b>עפר</b> – שאינו גידולי קרקע! <b>אגלי טל:</b> טוחן כולל את מה שטחנו במשכן – גידולי קרקע <b>ועפר</b> (לצבעים).</li>
+<li>📘 <b>חזון איש (נז):</b> אין שום היגיון שמלאכה תלויה ב"גידול קרקע" – זה לא משנה את מהות הטחינה. ⇐ כוונת תרומת הדשן: <b>החומרה</b> לאסור טחינה/חיתוך של <b>אוכל מוכן</b> – אותה מגבילים לגידולי קרקע.</li>
+<li>🥗 <b>הגרש"ז (שש"כ ו, הערה יב):</b> כלי ביתי פשוט – רק צירוף של סכינים – אין בו עובדין דחול. כך הורה גם <b>הגרנ"א רבינוביץ</b>.</li>
 </ul>
 
 <h2>🧑‍🍳 ה. עובדין דחול בכלי טחינה</h2>
 <ul>
-<li>⚖️ <b>שו"ע:</b> אוסר פומפייה משום עובדין דחול (אף שלא פוסק כריב"ש). כך <b>שו"ע הרב, משנ"ב, שש"כ</b> – תלוי בייעוד המכשיר.</li>
-<li>📘 <b>אגרות משה (ד, עד):</b> הרי כלי יעיל מקל על העבודה! ⇐ האיסור מתייחס לטחינה/חיתוך שמותרים כשימוש <b>עראי</b>; כלי שמפיק תוצר <b>מוצלח מדי</b> (דק מדי) סותר את ההיתר. ⇐ לכאורה אסור לחתוך ירקות <b>דק מדי</b> גם סמוך לסעודה.</li>
-<li>🥗 <b>במראה הבזק (ז, מב):</b> מותר להשתמש ב<b>מכשיר ביתי לחיתוך סלט</b> בשבת.</li>
+<li>⚖️ <b>שו"ע</b> אוסר פומפייה משום עובדין דחול (גם בלי לפסוק כריב"ש). כך מפורש ב<b>שו"ע הרב ומשנ"ב</b>; <b>שש"כ:</b> ההגדרה תלויה ב<b>ייעוד</b> המכשיר.</li>
+<li>📘 <b>אגרות משה (ד, עד) מקשה:</b> הרי כלי יעיל <b>מקל</b> על העבודה – למה זה "חול"? ⇐ מסביר: ההיתר לחתוך הוא לשימוש <b>עראי</b>, כדרך אכילה. כלי שמפיק תוצר <b>מוצלח מדי</b> (דק מדי, טחון מדי) – נראה כטחינה מקצועית וסותר את ההיתר. ⇐ לכאורה: גם סמוך לסעודה, אסור לחתוך <b>דק מדי</b>.</li>
+<li>🥗 <b>במראה הבזק (ז, מב):</b> מותר להשתמש ב<b>מכשיר ביתי לחיתוך סלט</b>.</li>
 </ul>
 
 <h2>🍌 ו. מעיכה וטחינה אחר טחינה</h2>
 <ul>
-<li>🍌 <b>מעיכת בננה</b> (בהרחבות): האם טוחן הוא רק פירור לחלקיקים, או גם הפיכה לגוש רך? למעשה – נוטים להתיר <b>בשינוי</b> (גב הכף), סמוך לאכילה.</li>
-<li>🔄 <b>טוחן אחר טוחן:</b> אם כבר נטחן – יש לדון כמו בישול אחר בישול; אם נוצרו גושים חדשים – אולי יש לאסור.</li>
+<li>🍌 <b>מעיכת בננה</b> (בהרחבות): האם טוחן הוא רק פירור לחלקיקים, או גם הפיכה לעיסה רכה? למעשה – נוטים להתיר <b>בשינוי</b> (גב המזלג/הכף), סמוך לאכילה.</li>
+<li>🔄 <b>טוחן אחר טוחן:</b> כמו בישול אחר בישול – דבר שכבר נטחן אין בו טחינה נוספת; אבל אם נוצרו גושים חדשים – יש מקום לאסור.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
-<li>🔨 שינוי כפול (קת סכין + צלחת) = שינוי גמור – מותר. משנ"ב: אפילו לא לאלתר.</li>
-<li>🧀 פומפייה – אסור (ריב"ש / עובדין דחול).</li>
-<li>🌱 תרומת הדשן: רק גידולי קרקע; החזו"א – החומרה באוכל מוכן רק בגידולי קרקע.</li>
-<li>🥗 מכשיר סלט ביתי – מותר (במראה הבזק, גרש"ז); אבל לא לחתוך "מוצלח מדי" (אגרות משה).</li>
+<li>🔨 שינוי כפול (קת סכין + צלחת) = שינוי גמור – מותר. משנ"ב: אפילו לא לסעודה הסמוכה.</li>
+<li>🧀 פומפייה – אסור (ריב"ש / עובדין דחול), גם לגבינה.</li>
+<li>🌱 תרומת הדשן: טוחן רק בגידולי קרקע; חזו"א: רק החומרה באוכל מוכן מוגבלת כך.</li>
+<li>🥗 מכשיר סלט ביתי – מותר; אבל לא לחתוך "מוצלח מדי" (אגרות משה).</li>
 </ol>
 <p class="next">🔜 בשיעור הבא: מלאכת לש.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 <article id="s65" data-n="65" hidden>
-<header class="ah"><p class="kick">לש · יחידה 65</p><h1>מלאכת לש</h1>
-<p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/65-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
-<div class="body"><h2>🍞 א. מהי לישה?</h2>
+    <header class="ah"><p class="kick">לש · יחידה 65</p><h1>מלאכת לש</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/65-MKR_MOR_SHABAT.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> לש – חיבור קמח ומים לעיסה. אבל מתי בדיוק מתחייבים: ב<b>נתינת המים</b> (רבי) או רק ב<b>גיבול</b> (ר' יוסי בר"י)? ומה עם חומרים שאי אפשר לגבל (אפר, מורסן)? הסוגיות בפרק א ובפרק כד מובילות לשלוש שיטות ראשונים. משם – <b>לישה בשינוי</b>, תערובת <b>עבה</b> מול <b>רכה</b>, וההגדרה של החזון איש שמבהירה מתי בכלל אין לישה (חרדל, מיונז).</div>
+
+<h2>🍞 א. מהי לישה?</h2>
 <ul>
-<li>🥣 השלב האחרון בהכנת הפת לפני האפייה: ערבוב קמח ומים לעיסה.</li>
-<li>🔬 <b>אגלי טל:</b> שני צדדים בלישה: (א) <b>הרכבת</b> האוכל והמשקה זה בזה; (ב) <b>חיבור</b> חלקי הקמח לגוף אחד.</li>
-<li>⇐ השאלה: האם המלאכה מתחילה ב<b>נתינת המים</b>, או רק ב<b>גיבול</b>?</li>
+<li>🥣 השלב האחרון לפני אפייה: ערבוב קמח ומים לעיסה אחת.</li>
+<li>🔬 <b>אגלי טל:</b> שני צדדים בלישה – (א) <b>הרכבת</b> האוכל והמשקה זה בזה; (ב) <b>חיבור</b> חלקי הקמח לגוף אחד.</li>
+<li>⇐ לפי (א) – המלאכה מתחילה כבר כשהמים פוגשים את הקמח. לפי (ב) – רק כשמגבלים. זו בדיוק המחלוקת שלפנינו.</li>
 </ul>
 
 <h2>📜 ב. מחלוקת התנאים והאמוראים</h2>
 <ul>
-<li><b>משנה שבת א, ה:</b> בית שמאי ובית הלל – שריית דיו וסממנים בערב שבת.</li>
-<li><b>שבת יח ע"א – רב יוסף:</b> המשנה כ<b>רבי</b> – אחד נותן קמח ואחד מים, האחרון חייב (נתינת המים = לישה). <b>ר' יוסי בר"י:</b> אינו חייב <b>עד שיגבל</b>.</li>
-<li><b>אביי:</b> אולי ר' יוסי בר"י מודה בחומר <b>שאינו בר גיבול</b> (כמו אפר) שהנתינה היא גמר מלאכתו. (ברייתא באפר – אביי גורס "עפר".)</li>
-<li><b>משנה כד, ג:</b> נותנים מים ל<b>מורסן</b> אבל לא גובלים – כר' יוסי בר"י. <b>שבת קנה ע"ב:</b> ברייתא שבה ר' ור' יוסי בר"י חולקים במפורש במורסן ⇐ <b>דברי אביי נדחים</b>.</li>
+<li><b>משנה שבת א, ה:</b> ב"ש וב"ה חולקים אם מותר לשרות דיו וסממנים בערב שבת כשהשרייה תימשך לתוך שבת.</li>
+<li><b>שבת יח ע"א – רב יוסף:</b> המשנה כ<b>רבי</b> – "אחד נותן את הקמח ואחד נותן את המים – האחרון חייב": נתינת המים היא לישה. <b>ר' יוסי בר"י:</b> אינו חייב <b>עד שיגבל</b>.</li>
+<li><b>אביי:</b> אולי ר' יוסי בר"י מודה בחומר <b>שאינו בר גיבול</b> (שם אין מה לגבל – הנתינה היא גמר מלאכתו). הגמרא מקשה מברייתא באפר; אביי גורס "עפר" ונשאר בשלו.</li>
+<li><b>משנה כד, ג:</b> "נותנים מים ל<b>מורסן</b>, אבל לא גובלים" – כר' יוסי בר"י. ובגמרא שם (קנה ע"ב) – ברייתא שבה רבי ור' יוסי בר"י חולקים <b>במפורש</b> במורסן ⇐ <b>דברי אביי נדחים</b>.</li>
+<li>❓ למה בפרק א אביי לא נדחה? כאן נחלקו הראשונים:</li>
 </ul>
 <table>
-<tr><th>שיטה</th><th>הבנה</th><th>להלכה</th></tr>
-<tr><td>📕 <b>רמב"ם</b> (ח, טז; כא, לד)</td><td>פרק כד משלים את פרק א – הלכה כר' יוסי בר"י וכרב יוסף ⇐ אינו חייב עד שיגבל, בכל חומר</td><td>🍞 <b>בר גיבול:</b> גיבול – דאורייתא; נתינת מים – דרבנן.<br>🌫️ <b>אינו בר גיבול:</b> אין דאורייתא; גיבול – דרבנן; נתינת מים – מותר.</td></tr>
-<tr><td>📗 <b>תוספות וראב"ד</b></td><td>פרק א עוסק בחומרים שאינם בני גיבול <b>כלל</b> – שם אביי נשאר</td><td>(א) בר גיבול – עד שיגבל. (ב) בר גיבול קצת (מורסן) – עד שיגבל. (ג) אינו בר גיבול כלל – <b>חייב בנתינת המים</b>.</td></tr>
-<tr><td>📙 <b>ריטב"א ותרומה</b></td><td>כניתוח התוספות, אבל <b>הלכה כרבי</b> מחברו</td><td>תמיד חייב על עצם נתינת המים</td></tr>
+<tr><th>שיטה</th><th>ההבנה</th><th>התוצאה</th></tr>
+<tr><td>📕 <b>רמב"ם</b> (ח, טז; כא, לד)</td><td>פרק כד <b>משלים</b> את פרק א. הלכה כר' יוסי בר"י וכרב יוסף ⇐ לא חייב עד שיגבל, בכל חומר. וחומר שאי אפשר לגבל – ממילא אין בו דאורייתא</td><td>🍞 <b>בר גיבול:</b> גיבול – דאורייתא; נתינת מים – דרבנן.<br>🌫️ <b>אינו בר גיבול:</b> אין דאורייתא; גיבול – דרבנן; נתינת מים – מותר.</td></tr>
+<tr><td>📗 <b>תוספות וראב"ד</b></td><td>שתי סוגיות על חומרים שונים: פרק א – חומר שאינו בר גיבול <b>כלל</b> (שם אביי נשאר); פרק כד – מורסן, בר גיבול <b>קצת</b></td><td>(א) בר גיבול – חייב רק בגיבול. (ב) בר גיבול קצת – רק בגיבול. (ג) אינו בר גיבול כלל – <b>חייב בנתינת המים</b>.</td></tr>
+<tr><td>📙 <b>ריטב"א ותרומה</b></td><td>כניתוח התוספות – אבל <b>הלכה כרבי</b> מחברו</td><td>תמיד חייב כבר בנתינת המים</td></tr>
 </table>
 
 <h2>🔄 ג. לישה בשינוי – קלי</h2>
 <ul>
-<li><b>שבת קנה ע"ב:</b> מחלוקת אם מותר לגבל <b>קלי</b>. <b>רב חסדא:</b> לר' יוסי בר"י מותר בשינוי – <b>כמות קטנה</b>. ⇐ לכאורה מוכיח כרמב"ם (לתוספות יש כאן דאורייתא!).</li>
-<li>📘 <b>נשמת אדם (על סמך פמ"ג):</b> לתוספות קלי הוא בר גיבול <b>קצת</b>; ההיתר בערבוב בשינוי – רק דרבנן.</li>
-<li>📗 <b>ביאור הלכה (שכא, יד):</b> נתינת נוזל על חומר שאינו ראוי (כחלק מהכנתו) שונה מ<b>נתינת רוטב</b> על אוכל מוכן. קלי מוכן לאכילה ⇐ כמו רוטב, אין דאורייתא. בכמות קטנה – מותר, כנראה בזמן האכילה.</li>
-<li>⚠️ אין היתר "לישה סמוך לסעודה" – אבל פעולה <b>הדומה</b> ללישה (רוטב) מותרת כשניכר שהיא לאכילה מיידית.</li>
+<li><b>שבת קנה ע"ב:</b> מחלוקת אם מותר לגבל <b>קלי</b> (קמח קלוי). <b>רב חסדא:</b> לר' יוסי בר"י – מותר בשינוי, בכמות קטנה. ⇐ לכאורה ראיה לרמב"ם, כי לתוספות (אם קלי אינו בר גיבול) יש כאן דאורייתא – ואיך יועיל שינוי?</li>
+<li>📘 <b>נשמת אדם (על סמך פמ"ג):</b> לתוספות קלי הוא בר גיבול <b>קצת</b> (לכן נתינת המים לא אסורה), וההיתר הוא ב<b>ערבוב בשינוי</b> – שמוריד לדרבנן.</li>
+<li>📗 <b>ביאור הלכה (שכא, יד):</b> יש הבדל בין נתינת נוזל על חומר <b>שאינו ראוי</b> כחלק מהכנתו, לבין נתינת <b>רוטב</b> על אוכל שכבר מוכן. קלי מוכן לאכילה ⇐ המים הם כמו רוטב ⇐ אין דאורייתא. בכמות קטנה – כהכנת אוכל, וכנראה בזמן האכילה.</li>
+<li>⚠️ <b>שימו לב:</b> אין היתר "לישה סמוך לסעודה". אבל פעולה <b>הדומה</b> ללישה (כמו רוטב) מותרת כשניכר שהיא לאכילה מיידית – סמוך לסעודה ובכמות קטנה.</li>
 </ul>
 
 <h2>🥛 ד. תערובת עבה ורכה</h2>
 <ul>
-<li>💡 <b>ליסוד הלישה לכולי עלמא:</b> הנוזל <b>מחבר</b> את המוצקים.</li>
-<li>🥣 <b>שבת קנו ע"א:</b> מותר לבחוש <b>שתית</b> – כשהיא <b>רכה</b> ו<b>בהיפוך סדר</b> נתינת החומרים. שינוי בסדר מועיל גם לר' יוסי בר"י, ושינוי בערבוב מועיל גם לרבי. <b>ריטב"א:</b> צריך לשנות גם ברכה וגם בעבה. <b>ב"ח (שכא, ז):</b> שינוי בדרך הערבוב מועיל, לא רק בסדר.</li>
+<li>💡 <b>מה משותף לכולם:</b> בלישה <b>הנוזל מחבר את המוצקים</b> – לר' יוסי בר"י בסוף התהליך (גוש אחד), לרבי כבר בתחילתו.</li>
+<li>🥣 <b>שבת קנו ע"א:</b> מותר לבחוש <b>שתית</b> בשבת – כשהיא <b>רכה</b> ו<b>בהיפוך סדר</b> נתינת החומרים. הפוסקים: היפוך הסדר מועיל גם לר' יוסי בר"י, ושינוי בערבוב מועיל גם לרבי. <b>ריטב"א:</b> צריך לשנות גם ברכה וגם בעבה. <b>ב"ח (שכא, ז):</b> שינוי ב<b>דרך הערבוב</b> (באצבע, שתי וערב) מועיל, לא רק בסדר.</li>
 </ul>
 <div class="note">📘 <b>חזון איש (נח, ט) – שלוש רמות:</b><br>
 🧱 <b>עבה:</b> הנוזל מחבר את המוצקים ⇐ עיסה מוצקה.<br>
 🥛 <b>רכה:</b> הנוזל מחבר את המוצקים ⇐ עיסה נוזלית.<br>
-💧 <b>המוצק מעבה את הנוזל</b> ⇐ <b>אינה לישה כלל</b> (גם לרבי).</div>
+💧 <b>המוצק רק מעבה את הנוזל</b> (משקה בגוון אחר) ⇐ <b>אינה לישה כלל</b> – גם לרבי.</div>
 
 <h2>🌭 ה. חרדל, מיונז וטחינה</h2>
 <ul>
 <li><b>שבת קמ ע"א:</b> מותר להוסיף נוזלים ולערבב <b>חרדל</b> שנילוש מערב שבת (בעדינות).</li>
-<li>📗 <b>ביאור הלכה:</b> החרדל כבר מעורב – הנוזל הנוסף אינו מחבר מוצקים נפרדים.</li>
-<li>📘 <b>חזון איש:</b> אדרבה – הנוזל החדש <b>מרחיק</b> בין החלקים. (שש"כ ח: לכאורה אם אינו מרחיק – יש איסור.)</li>
-<li>✅ <b>ילקוט יוסף (ג):</b> מותר להכין <b>מיונז</b>; ולכאורה גם <b>טחינה</b>.</li>
-<li>⚖️ <b>שו"ע (שכא, יד-טז), ט"ז, משנ"ב (שכד, יא), שש"כ (ח, י-יד)</b> – פרטי ההלכה.</li>
+<li>📗 <b>ביאור הלכה:</b> החרדל כבר מעורב – הנוזל החדש לא מחבר מוצקים נפרדים.</li>
+<li>📘 <b>חזון איש:</b> אדרבה – הנוזל החדש <b>מרחיק</b> את החלקים זה מזה (ההפך מלישה). (שש"כ ח: לכאורה אם הנוזל לא מרחיק – יש איסור.)</li>
+<li>✅ <b>ילקוט יוסף (ג):</b> לפי זה מותר להכין <b>מיונז</b>; ולכאורה גם <b>טחינה</b>.</li>
+<li>⚖️ פרטי ההלכה: <b>שו"ע (שכא, יד-טז), ט"ז, משנ"ב (שכד, יא), שש"כ (ח, י-יד)</b>.</li>
 </ul>
 
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🍞 לש = נוזל שמחבר מוצקים לגוש אחד.</li>
-<li>⚖️ רמב"ם: חייב רק בגיבול; תוספות: באינו בר גיבול כלל – בנתינת המים; ריטב"א: תמיד בנתינה.</li>
-<li>🔄 תערובת רכה + שינוי סדר + שינוי ערבוב – יש מקום להקל; עבה – להיזהר.</li>
-<li>💧 מוצק שמעבה נוזל – אינו לישה (חזו"א). מיונז/טחינה – ילקוט יוסף מתיר.</li>
+<li>⚖️ רמב"ם: חייב רק בגיבול · תוספות: באינו בר גיבול כלל – בנתינת המים · ריטב"א: תמיד בנתינה.</li>
+<li>🔄 תערובת רכה + היפוך סדר + שינוי בערבוב – יש מקום להקל; עבה – להיזהר.</li>
+<li>💧 מוצק שרק מעבה נוזל – אינו לישה (חזו"א). מיונז וטחינה – ילקוט יוסף מתיר.</li>
 </ol>
 <p class="next">🏁 סיום סדרת אבות המלאכה. 🔜 בשיעור הבא: פיקוח נפש והשלמת אבות מלאכה.</p>
 </div>
-<nav class="pn"></nav></article>
+    <nav class="pn"></nav></article>
 </main>
 </div>
 <script>
