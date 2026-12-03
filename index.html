@@ -148,6 +148,12 @@ article{margin-inline:auto}
 }
 @media(max-width:600px){body{font-size:16px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){article:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+/* home: page opens with the index alone until a unit is chosen */
+.wrap.home{grid-template-columns:minmax(0,1fr)!important;max-width:820px;margin:0 auto;padding-inline:max(4vw,16px)!important}
+.wrap.home main,.wrap.home .hxside,.wrap.home .tog,.wrap.home .rail,.wrap.home .scrim{display:none!important}
+.wrap.home .idx{position:static!important;max-height:none!important;height:auto!important;width:auto!important;overflow:visible!important;box-shadow:none!important;padding:0!important;border:0!important;background:none!important}
+.wrap.home .idx-in{display:block!important}
+.pn{flex-wrap:wrap}.pn .home-l{font-size:14px}@media(max-width:700px){.pn{gap:6px}.pn a{padding:8px 9px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -5766,14 +5772,14 @@ const arts=[...document.querySelectorAll('article')];
 const ids=arts.map(a=>a.id);
 for(const t of document.querySelectorAll('.body table')){const w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)}
 arts.forEach((a,i)=>{const p=a.querySelector('.pn');const prev=arts[i-1],next=arts[i+1];
-p.innerHTML=(prev?`<a href="#${prev.id}" aria-label="יחידה קודמת">→ יחידה ${prev.dataset.n}</a>`:'<span></span>')+(next?`<a href="#${next.id}" aria-label="יחידה הבאה">יחידה ${next.dataset.n} ←</a>`:'<span></span>')});
-function markOn(h){h=h||location.hash.slice(1)||ids[0];document.querySelectorAll('.idx a[href^="#s"]').forEach(x=>{const on=x.getAttribute('href')==='#'+h;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
-function show(){let h=location.hash.slice(1);if(!ids.includes(h))h=ids[0];
+p.innerHTML=(prev?`<a href="#${prev.id}" aria-label="יחידה קודמת">→ יחידה ${prev.dataset.n}</a>`:'<span></span>')+'<a href="#" class="home-l">☰ לאינדקס</a>'+(next?`<a href="#${next.id}" aria-label="יחידה הבאה">יחידה ${next.dataset.n} ←</a>`:'<span></span>')});
+function markOn(h){h=h??location.hash.slice(1);document.querySelectorAll('.idx a[href^="#s"]').forEach(x=>{const on=x.getAttribute('href')==='#'+h;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
+function show(){const h=location.hash.slice(1),home=!ids.includes(h);document.querySelector('.wrap').classList.toggle('home',home);
 arts.forEach(a=>a.hidden=a.id!==h);
+if(home){markOn('');return}
 markOn(h);
 try{localStorage.setItem('morenu-last',h)}catch(e){}}
-window.addEventListener('hashchange',()=>{show();document.getElementById('main').scrollIntoView({block:'start'})});
-if(!location.hash){try{const l=localStorage.getItem('morenu-last');if(l&&ids.includes(l))history.replaceState(null,'','#'+l)}catch(e){}}
+window.addEventListener('hashchange',()=>{show();if(ids.includes(location.hash.slice(1)))document.getElementById('main').scrollIntoView({block:'start'});else window.scrollTo(0,0)});
 show();
 const q=document.getElementById('q'),idx=document.getElementById('idx'),empty=document.getElementById('empty');
 document.getElementById('rail').innerHTML=[...document.querySelectorAll('.idx-in h3')].map(h=>`<div class="rg"><span class="rgl">${h.textContent}</span><div class="rgn">${[...h.nextElementSibling.querySelectorAll('a')].map(x=>`<a href="${x.getAttribute('href')}" title="${x.dataset.n} · ${x.lastChild.textContent.replace(/"/g,'&quot;')}">${x.dataset.n}</a>`).join('')}</div></div>`).join('');
@@ -5810,7 +5816,7 @@ for(const sec of document.querySelectorAll('.hx')){const btn=sec.querySelector('
 const sync=()=>{const all=ds.every(d=>d.open);btn.textContent=all?'סגור הכל':'פתח הכל';btn.setAttribute('aria-pressed',String(all))};
 btn.addEventListener('click',()=>{const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);sync()});
 ds.forEach(d=>d.addEventListener('toggle',sync))}
-document.addEventListener('keydown',e=>{if(e.target===q)return;const i=ids.indexOf(location.hash.slice(1)||ids[0]);
+document.addEventListener('keydown',e=>{if(e.target===q)return;const i=ids.indexOf(location.hash.slice(1));
 if(e.key==='ArrowLeft'&&ids[i+1])location.hash=ids[i+1];if(e.key==='ArrowRight'&&ids[i-1])location.hash=ids[i-1]});
 }
 </script>
