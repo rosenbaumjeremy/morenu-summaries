@@ -132,6 +132,20 @@ th{background:var(--paper);font-weight:700}
 .hx details[open]>summary{background:var(--paper)}
 .hxn{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--bg);font:700 14px Heebo,sans-serif}
 .hxb{padding:6px 18px 12px;border-top:1px solid var(--line)}
+.hxside{display:none}
+.hx-none{color:var(--mute);margin:8px 0}
+@media(min-width:1200px){
+.wrap{max-width:none;margin:0;grid-template-columns:minmax(0,280px) minmax(0,1fr) minmax(0,400px);gap:32px;padding-inline:20px 20px}
+.wrap.collapsed{grid-template-columns:56px minmax(0,1fr) minmax(0,400px)}
+article{margin-inline:auto}
+.hxside{display:block;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding:4px 4px 12px;scrollbar-width:thin}
+.hxside .hx{margin-top:0;border-top:0;padding-top:0}
+.hxside .hx h2{margin-top:4px;font-size:21px}
+.hxside .hx summary{font-size:15.5px;min-height:44px;padding:8px 12px;gap:10px}
+.hxside .hxn{width:24px;height:24px;font-size:13px}
+.hxside .hxb{padding:4px 14px 10px;font-size:15px;line-height:1.65}
+.hxside .hx-all{min-height:40px;padding:6px 14px;font-size:14px}
+}
 @media(max-width:600px){body{font-size:16px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){article:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
@@ -1154,7 +1168,7 @@ th{background:var(--paper);font-weight:700}
 <p class="next">🏁 סיום סדרת "מעשה שבת". 🔜 הסדרה הבאה: הלכות בישול, שהייה והטמנה.</p>
 
 <section class="hx" aria-labelledby="hx12"><div class="hx-head"><h2 id="hx12">📚 הרחבות <small>(5 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 12, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">האם הרמ"א הקל יותר מהשו"ע בשביתה בספינה?</span></summary><div class="hxb"><ul><li><b>שו"ע (רמח, ג):</b> נכנס מע"ש וקנה שביתה – מותר אף שמפליגה בשבת, <b>ובלבד שלא יצא</b> מהספינה.</li><li><b>ר"ן:</b> נוהגים לעלות לספינה בע"ש, לערוך שולחן ולהדליק נרות כדי לקנות שביתה, ואחר כך חוזרים ונכנסים בשבת – כ"מערב ברגליו", והספינה כולה כד' אמות.</li><li>⚖️ <b>רמ"א:</b> י"א שאפילו יצא – מותר להיכנס שוב ולהפליג; עושים קידוש בספינה, ישנים בבית וחוזרים – "אין למחות".</li><li>⚠️ הפוסקים: רק כשהספינה עוגנת במקומה (כביתו); עגנה בשבת בנמל אחר – אסור לצאת, כי זה מחוץ לתחום של "ביתו".</li></ul></div></details>
-<details><summary><span class="hxn">2</span><span class="hxt">במראה הבזק (ח, כז) – עירובין באוניית שייט (crusie)</span></summary><div class="hxb"><ul><li>🛳️ אונייה עם מחיצות = רה"י (רפסודה בלי מחיצות – רק ד' אמות).</li><li>🍽️ כל היהודים אוכלים יחד – "מקום פיתא" (רב) ⇐ <b>אין צריך עירוב</b>. ועוד – אורחים פחות מ-30 יום אינם אוסרים.</li><li>🛏️ אוכלים בנפרד ואין דייר קבוע – חייבים <b>עירוב חצרות</b> (וגם לשכור רשות מהבעלים; ספק – לערב בלי ברכה). אי אפשר לשכור – בדיעבד מותר לטלטל.</li><li>📖 חפצים ששבתו בשטחים הציבוריים – מותר לטלטל ביניהם, לא לחדרים.</li><li>⚓ האונייה גבוהה מי' טפחים מהקרקעית ⇐ בעגינה בשבת מותר לרדת וללכת בכל העיר (מחוץ לעיר – אלפיים אמה).</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">במראה הבזק (ח, כז) – עירובין באוניית שייט (cruise)</span></summary><div class="hxb"><ul><li>🛳️ אונייה עם מחיצות = רה"י (רפסודה בלי מחיצות – רק ד' אמות).</li><li>🍽️ כל היהודים אוכלים יחד – "מקום פיתא" (רב) ⇐ <b>אין צריך עירוב</b>. ועוד – אורחים פחות מ-30 יום אינם אוסרים.</li><li>🛏️ אוכלים בנפרד ואין דייר קבוע – חייבים <b>עירוב חצרות</b> (וגם לשכור רשות מהבעלים; ספק – לערב בלי ברכה). אי אפשר לשכור – בדיעבד מותר לטלטל.</li><li>📖 חפצים ששבתו בשטחים הציבוריים – מותר לטלטל ביניהם, לא לחדרים.</li><li>⚓ האונייה גבוהה מי' טפחים מהקרקעית ⇐ בעגינה בשבת מותר לרדת וללכת בכל העיר (מחוץ לעיר – אלפיים אמה).</li></ul></div></details>
 <details><summary><span class="hxn">3</span><span class="hxt">איסור תחומין ברכבת</span></summary><div class="hxb"><ul><li><b>חת"ס (ו, צז):</b> ברכבת קיטור – תחומין: ספק ספיקא להחמיר (יש תחומין למעלה מי', ולרי"ף ולרמב"ם י"ב מיל דאורייתא; הנימוקים שבספינה לא שייכים ביבשה). אסור לשבת ברכבת בחול אם יודע שתיסע בשבת.</li><li><b>שואל ומשיב:</b> עוד – הקיטור והאש לפי מספר האנשים ⇐ כל נוסע מוסיף הבערה (לא שייך ברכבת חשמלית).</li></ul></div></details>
 <details><summary><span class="hxn">4</span><span class="hxt">גדרי "צורך מצווה"</span></summary><div class="hxb"><ul><li><b>ר"ת (מרדכי):</b> <b>סחורה/פרנסה</b> היא מצווה ("וחי עם אשה... זו אומנות"), וכן <b>לראות פני חבירו</b>; רק טיול – רשות.</li><li><b>רי"ף:</b> האיסור משום עונג שבת – ורק "העוסק במצווה פטור"; פרנסה וחברים לא פוטרים ממצוות. ⇐ כנראה כל אחד לשיטתו (לר"ת – גזירת שייט, שאולי לא גזרו בהפסד).</li><li>⚖️ <b>ב"י:</b> כרי"ף. <b>רמ"א (רמח, ד):</b> יש אומרים כר"ת, ובקצת מקומות נהגו להקל – "אין למחות". <b>משנ"ב (לו):</b> במקום שלא נהגו – לא להקל.</li></ul></div></details>
 <details><summary><span class="hxn">5</span><span class="hxt">במראה הבזק (ה, כט) – טוקיו-ניו יורק, ההערות המלאות</span></summary><div class="hxb"><ul><li>סיכום שיטות (משנ"ב): בעל המאור (סכנה), רמב"ן (גוי עושה), ר"ח (תחומין), רי"ף (עונג – הגוף מתרגל בג' ימים), תוספות (שייט; ג' ימים = היכר).</li><li>✈️ <b>מטוס עדיף:</b> אין טלטלה מהותית ואין סכנה מיוחדת.</li><li>🗺️ <b>תחומין – שלושה סניפים:</b> (א) רמב"ם – הספק "תחומין למעלה מעשרה" רק ביבשה, והטיסה מעל ים; (ב) רשב"ם – "ספינא ממילא אזלא", המטוס כד' אמות; (ג) "<b>מינד ניידי</b>" (עירובין מו) – לפי ציץ אליעזר, מטוס לכו"ע אינו קונה שביתה במקומו.</li></ul></div></details></section>
@@ -2353,6 +2367,7 @@ th{background:var(--paper);font-weight:700}
 </div>
     <nav class="pn"></nav></article>
 </main>
+<aside class="hxside" id="hxside" aria-label="הרחבות"></aside>
 </div>
 <script>
 {
@@ -2378,6 +2393,12 @@ h.innerHTML=`<button type="button" class="gt" aria-expanded="false" aria-control
 h.firstChild.addEventListener('click',e=>{const open=e.currentTarget.getAttribute('aria-expanded')!=='true';e.currentTarget.setAttribute('aria-expanded',String(open));ol.classList.toggle('shut',!open)})});
 function openCur(){const a=document.querySelector('.idx-in a.on');if(!a)return;const ol=a.closest('ol');ol.classList.remove('shut');ol.previousElementSibling.firstChild.setAttribute('aria-expanded','true')}
 openCur();window.addEventListener('hashchange',openCur);
+const hxside=document.getElementById('hxside'),wide=matchMedia('(min-width:1200px)');
+document.querySelectorAll('.hx').forEach(x=>x.dataset.home=x.closest('article').id);
+function placeHx(){hxside.querySelectorAll('.hx').forEach(x=>document.querySelector('#'+x.dataset.home+' .body').appendChild(x));hxside.replaceChildren();
+ if(!wide.matches)return;const cur=arts.find(a=>!a.hidden),x=cur&&cur.querySelector('.hx');
+ if(x)hxside.appendChild(x);else hxside.innerHTML='<h2 class="hx-none">📚 הרחבות</h2><p class="hx-none">ליחידה זו אין דף הרחבות.</p>';hxside.scrollTop=0}
+placeHx();window.addEventListener('hashchange',placeHx);wide.addEventListener('change',placeHx);
 const texts=Object.fromEntries(arts.map(a=>[a.id,a.textContent]));
 q.addEventListener('input',()=>{const v=q.value.trim();idx.classList.toggle('searching',!!v);let any=false;
 document.querySelectorAll('.idx li').forEach(li=>{const id=li.querySelector('a').getAttribute('href').slice(1);const ok=!v||texts[id].includes(v);li.hidden=!ok;if(ok)any=true});
