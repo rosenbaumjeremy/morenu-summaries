@@ -16,7 +16,7 @@
    IDEA: a tallit-blue ruled notebook with a tab index down the side
    PICTURE: the series map in the hero — melachot as a path of numbered tabs
    COLOUR/TYPE: white paper, tallit blue #1d3f8f, pomegranate accent #c2334d; Frank Ruhl Libre titles, Heebo body
-   LAYOUT: hero band, then sticky index on the right that collapses to a slim rail (a drawer on phones) + one shiur at a time; הרחבות as collapsible questions at the end of each shiur */
+   LAYOUT: hero band, then sticky index on the right with every unit number always visible; it collapses to a slim number rail (on phones the rail stays and titles open as a drawer) + one shiur at a time; הרחבות as collapsible questions at the end of each shiur */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1424);--ink:light-dark(#1a1f2e,#e7ebf5);--mute:light-dark(#5b6479,#a3adc4);
 --blue:light-dark(#1d3f8f,#8fb0ff);--band:light-dark(#1d3f8f,#14244f);--paper:light-dark(#f3f6fd,#151d33);
@@ -74,19 +74,36 @@ th{background:var(--paper);font-weight:700}
 .tog .ti{font-size:18px;line-height:1}
 .tog:hover{border-color:var(--blue)}
 .tog:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.wrap.collapsed{grid-template-columns:52px minmax(0,1fr)}
+.rail{display:grid;gap:6px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.rg{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:8px}
+.rgl{font:700 13px/1.2 Heebo,sans-serif;color:var(--acc)}
+.rgn{display:flex;flex-wrap:wrap;gap:4px}
+.rail a{display:grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "Frank Ruhl Libre",serif;text-decoration:none}
+.rail a:hover{border-color:var(--blue);color:var(--blue)}
+.rail a.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.rail a:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.idx.searching .rail{display:none}
+.wrap.collapsed{grid-template-columns:56px minmax(0,1fr)}
 .wrap.collapsed .idx-in{display:none}
-.wrap.collapsed .idx{overflow:visible}
-.wrap.collapsed .tog{flex-direction:column;justify-content:flex-start;width:52px;min-height:180px;padding:14px 0;gap:10px;writing-mode:vertical-rl;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.wrap.collapsed .tog .ti{writing-mode:horizontal-tb}
+.wrap.collapsed .idx{padding:0;scrollbar-width:thin}
+.wrap.collapsed .tog{justify-content:center;width:48px;padding:0;gap:0}
+.wrap.collapsed .tog .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap.collapsed .rail{gap:0;border:0;margin:0;padding:0;justify-items:start}
+.wrap.collapsed .rg{display:block;padding:6px 0;border-top:1px solid var(--line)}
+.wrap.collapsed .rgl{display:none}
+.wrap.collapsed .rgn{flex-direction:column;align-items:flex-start;gap:4px}
+.wrap.collapsed .rail a{width:44px;height:32px}
 .wrap.collapsed article{margin-inline:auto}
 .scrim{display:none}
-@media(max-width:900px){
-.wrap{grid-template-columns:minmax(0,1fr);padding-top:72px}
-.wrap.collapsed{grid-template-columns:minmax(0,1fr)}
-.idx{position:fixed;top:0;bottom:0;right:0;z-index:30;height:100vh;height:100dvh;width:min(88vw,340px);max-height:none;background:var(--bg);border-inline-end:1px solid var(--line);padding:12px 14px 24px;box-shadow:-8px 0 30px rgba(0,0,0,.25);overscroll-behavior:contain}
-.wrap.collapsed .idx{bottom:auto;height:auto;width:auto;background:none;border:0;box-shadow:none;padding:10px;overflow:visible}
-.wrap.collapsed .tog{writing-mode:horizontal-tb;flex-direction:row;width:auto;min-height:44px;padding:8px 14px;background:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+@media(max-width:1060px){.wrap{grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px}}
+@media(max-width:700px){
+.wrap,.wrap.collapsed{grid-template-columns:48px minmax(0,1fr);gap:12px;padding-inline:0 14px;padding-top:16px}
+.wrap.collapsed .idx{position:sticky;top:0;height:100vh;height:100dvh;max-height:none;padding:6px 0 0 0;border-inline-end:1px solid var(--line);background:var(--bg)}
+.wrap.collapsed .tog{width:44px;margin:0 auto 8px}
+.wrap.collapsed .rail{justify-items:center}
+.wrap.collapsed .rgn{align-items:center}
+.wrap.collapsed .rail a{width:40px;height:34px;font-size:13.5px}
+.wrap:not(.collapsed) .idx{position:fixed;top:0;bottom:0;right:0;z-index:30;height:100vh;height:100dvh;width:min(90vw,360px);max-height:none;background:var(--bg);padding:12px 14px 24px;box-shadow:-8px 0 30px rgba(0,0,0,.25);overscroll-behavior:contain}
 .scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(10,15,30,.45)}
 .scrim[hidden]{display:none}
 }
@@ -125,6 +142,7 @@ th{background:var(--paper);font-weight:700}
 <div class="wrap">
 <aside class="idx" id="idx" aria-label="אינדקס היחידות">
 <button class="tog" id="tog" type="button" aria-controls="idxin" aria-expanded="true"><span class="ti" aria-hidden="true">☰</span><span class="tl">כווץ לצד</span></button>
+<nav class="rail" id="rail" aria-label="כל היחידות"></nav>
 <div class="idx-in" id="idxin">
 <input class="search" id="q" type="search" placeholder="חיפוש בכל הסיכומים (למשל: לימון, ציץ אליעזר)" aria-label="חיפוש">
 <p class="empty" id="empty" hidden>לא נמצאו תוצאות.</p>
@@ -2341,9 +2359,10 @@ map.innerHTML=groups.map(([g,n])=>`<li><a href="#s${n}" data-g="${n}"><b>${n}</b
 for(const t of document.querySelectorAll('.body table')){const w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)}
 arts.forEach((a,i)=>{const p=a.querySelector('.pn');const prev=arts[i-1],next=arts[i+1];
 p.innerHTML=(prev?`<a href="#${prev.id}" aria-label="יחידה קודמת">→ יחידה ${prev.dataset.n}</a>`:'<span></span>')+(next?`<a href="#${next.id}" aria-label="יחידה הבאה">יחידה ${next.dataset.n} ←</a>`:'<span></span>')});
+function markOn(h){h=h||location.hash.slice(1)||ids[0];document.querySelectorAll('.idx a[href^="#s"]').forEach(x=>{const on=x.getAttribute('href')==='#'+h;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
 function show(){let h=location.hash.slice(1);if(!ids.includes(h))h=ids[0];
 arts.forEach(a=>a.hidden=a.id!==h);
-document.querySelectorAll('.idx li a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+h));
+markOn(h);
 const n=+h.slice(1);let g=null;for(const [,s] of groups) if(n>=s) g=s;
 document.querySelectorAll('.map a').forEach(x=>x.classList.toggle('on',+x.dataset.g===g));
 try{localStorage.setItem('morenu-last',h)}catch(e){}}
@@ -2351,13 +2370,15 @@ window.addEventListener('hashchange',()=>{show();document.getElementById('main')
 if(!location.hash){try{const l=localStorage.getItem('morenu-last');if(l&&ids.includes(l))history.replaceState(null,'','#'+l)}catch(e){}}
 show();
 const q=document.getElementById('q'),idx=document.getElementById('idx'),empty=document.getElementById('empty');
+document.getElementById('rail').innerHTML=[...document.querySelectorAll('.idx-in h3')].map(h=>`<div class="rg"><span class="rgl">${h.textContent}</span><div class="rgn">${[...h.nextElementSibling.querySelectorAll('a')].map(x=>`<a href="${x.getAttribute('href')}" title="${x.dataset.n} · ${x.lastChild.textContent.replace(/"/g,'&quot;')}">${x.dataset.n}</a>`).join('')}</div></div>`).join('');
+markOn();
 const texts=Object.fromEntries(arts.map(a=>[a.id,a.textContent]));
 q.addEventListener('input',()=>{const v=q.value.trim();idx.classList.toggle('searching',!!v);let any=false;
 document.querySelectorAll('.idx li').forEach(li=>{const id=li.querySelector('a').getAttribute('href').slice(1);const ok=!v||texts[id].includes(v);li.hidden=!ok;if(ok)any=true});
 document.querySelectorAll('.idx ol').forEach(o=>{const h=o.previousElementSibling;const vis=[...o.children].some(li=>!li.hidden);o.hidden=!vis;if(h)h.hidden=!vis});
 empty.hidden=any});
 const wrap=document.querySelector('.wrap'),tog=document.getElementById('tog'),scrim=document.getElementById('scrim'),tl=tog.querySelector('.tl');
-const narrow=matchMedia('(max-width:900px)');
+const narrow=matchMedia('(max-width:700px)');
 function setIdx(open,save){wrap.classList.toggle('collapsed',!open);tog.setAttribute('aria-expanded',String(open));
 tl.textContent=open?(narrow.matches?'סגור אינדקס':'כווץ לצד'):'אינדקס';tog.title=open?'כווץ את האינדקס לצד':'פתח את האינדקס';
 scrim.hidden=!(open&&narrow.matches);if(save&&!narrow.matches){try{localStorage.setItem('morenu-idx',open?'open':'closed')}catch(e){}}}
@@ -2365,7 +2386,7 @@ function initIdx(){let st=null;try{st=localStorage.getItem('morenu-idx')}catch(e
 initIdx();narrow.addEventListener('change',initIdx);
 tog.addEventListener('click',()=>{const open=wrap.classList.contains('collapsed');setIdx(open,true);if(open&&!narrow.matches)setTimeout(()=>q.focus({preventScroll:true}),50)});
 scrim.addEventListener('click',()=>setIdx(false));
-idx.addEventListener('click',e=>{if(e.target.closest('li a')&&narrow.matches)setIdx(false)});
+idx.addEventListener('click',e=>{if(e.target.closest('a[href^="#s"]')&&narrow.matches)setIdx(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&narrow.matches&&!wrap.classList.contains('collapsed')){setIdx(false);tog.focus()}});
 for(const sec of document.querySelectorAll('.hx')){const btn=sec.querySelector('.hx-all'),ds=[...sec.querySelectorAll('details')];
 const sync=()=>{const all=ds.every(d=>d.open);btn.textContent=all?'סגור הכל':'פתח הכל';btn.setAttribute('aria-pressed',String(all))};
