@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סיכומי מורנו הלכות תפילה</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מורנו">
+<meta name="theme-color" content="#1d3f8f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful student's study notebook — calm, exact, easy to review
+   IDEA: a tallit-blue ruled notebook with a tab index down the side
+   PICTURE: a short hero (logo, title, one line); navigation lives in the right-hand index
+   COLOUR/TYPE: white paper, tallit blue #1d3f8f, pomegranate accent #c2334d; Frank Ruhl Libre titles, Heebo body
+   LAYOUT: hero band, then sticky index on the right with every unit number always visible; it collapses to a slim number rail (on phones the rail stays and titles open as a drawer) + one shiur at a time; הרחבות as collapsible questions at the end of each shiur */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1424);--ink:light-dark(#1a1f2e,#e7ebf5);--mute:light-dark(#5b6479,#a3adc4);
+--blue:light-dark(#1d3f8f,#8fb0ff);--band:light-dark(#1d3f8f,#14244f);--paper:light-dark(#f3f6fd,#151d33);
+--line:light-dark(#d9e0ef,#26314f);--acc:light-dark(#c2334d,#ff7d93);--note:light-dark(#fff6e0,#2a2416);--noteb:light-dark(#e9c77a,#6b5420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.hero{background:var(--band);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(24px,3vw,40px)}
+.hero h1{font:700 clamp(30px,4.4vw,48px)/1.08 "Frank Ruhl Libre",serif;margin:0 0 8px;text-wrap:balance}
+.hero p{margin:0;opacity:.88;max-width:60ch}
+.brand{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px)}
+.logo{flex:none;width:clamp(64px,8vw,96px);height:auto;background:#fff;border-radius:16px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+@media(max-width:600px){.brand{flex-direction:column;align-items:flex-start}}
+.wrap{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(20px,3vw,48px);max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.idx{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-inline-end:4px}
+.search{width:100%;font:16px Heebo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px}
+.search:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.idx h3{font:700 15px Heebo,sans-serif;color:var(--acc);margin:18px 0 4px}
+.idx ol{list-style:none;margin:0;padding:0}
+.idx li a{display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--ink);line-height:1.35}
+.idx li a:hover{background:var(--paper)}
+.idx li a.on{background:var(--paper);color:var(--blue);font-weight:700;box-shadow:inset -3px 0 0 var(--blue)}
+.num{font:700 14px "Frank Ruhl Libre",serif;color:var(--mute);flex:none;width:22px}
+.empty{color:var(--mute);font-size:14px;margin-top:12px}
+article{max-width:780px}
+.ah{border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:8px}
+.kick{margin:0;color:var(--acc);font-weight:700;font-size:15px}
+.ah h1{font:700 clamp(28px,3.6vw,40px)/1.1 "Frank Ruhl Libre",serif;margin:4px 0 8px;color:var(--blue);text-wrap:balance}
+.src{margin:0;font-size:14px}
+.body h2{font:700 22px/1.3 "Frank Ruhl Libre",serif;margin:34px 0 10px;color:var(--ink)}
+.body ul,.body ol{padding-inline-start:1.4em;margin:8px 0}
+.body li{margin:5px 0}
+.body li>ul,.body li>ol{margin:4px 0}
+.body b{color:light-dark(#10275e,#cfdcff)}
+.flow{background:var(--paper);border-inline-start:4px solid var(--blue);border-radius:12px;padding:14px 18px;margin:16px 0 6px;line-height:1.8}
+.ask{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:18px;padding:8px 16px;border-radius:999px;background:#fff;color:#1d3f8f;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.ask:hover,.ask:focus-visible{background:#ffe3e8;outline:none}
+.note{background:var(--note);border:1px solid var(--noteb);border-radius:12px;padding:12px 16px;margin:14px 0;line-height:1.75}
+.next{margin-top:30px;padding:12px 16px;background:var(--paper);border-radius:12px;font-weight:500}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--paper);font-weight:700}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;border-top:2px solid var(--line);padding-top:16px}
+.pn a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:500;background:var(--paper)}
+.pn a:focus-visible{outline:2px solid var(--blue)}
+.tog{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;margin-bottom:12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--blue);font:500 15px Heebo,sans-serif;cursor:pointer;text-align:start}
+.tog .ti{font-size:18px;line-height:1}
+.tog:hover{border-color:var(--blue)}
+.tog:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rail{display:grid;gap:6px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.rg{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:8px}
+.rgl{font:700 13px/1.2 Heebo,sans-serif;color:var(--acc)}
+.rgn{display:flex;flex-wrap:wrap;gap:4px}
+.rail a{display:grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "Frank Ruhl Libre",serif;text-decoration:none}
+.rail a:hover{border-color:var(--blue);color:var(--blue)}
+.rail a.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.rail a:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.idx.searching .rail{display:none}
+.idx-in h3{margin:4px 0 0}
+.gt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--acc);font:700 16px Heebo,sans-serif;cursor:pointer;text-align:start}
+.gt:hover{background:var(--paper)}
+.gt:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.gt small{font:500 13px Heebo,sans-serif;color:var(--mute)}
+.gt::after{content:"";flex:none;width:8px;height:8px;margin-inline-start:auto;margin-block-end:3px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.gt[aria-expanded=true]::after{transform:rotate(-135deg);margin-block:3px 0}
+.idx-in ol{padding-inline-start:10px;margin-bottom:6px}
+.idx-in ol.shut{display:none}
+.idx.searching .idx-in ol.shut{display:block}
+.wrap:not(.collapsed) .rail{display:none}
+.wrap.collapsed{grid-template-columns:56px minmax(0,1fr)}
+.wrap.collapsed .idx-in{display:none}
+.wrap.collapsed .idx{padding:0;scrollbar-width:thin}
+.wrap.collapsed .tog{justify-content:center;width:48px;padding:0;gap:0}
+.wrap.collapsed .tog .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap.collapsed .rail{gap:0;border:0;margin:0;padding:0;justify-items:start}
+.wrap.collapsed .rg{display:block;padding:6px 0;border-top:1px solid var(--line)}
+.wrap.collapsed .rgl{display:none}
+.wrap.collapsed .rgn{flex-direction:column;align-items:flex-start;gap:4px}
+.wrap.collapsed .rail a{width:44px;height:32px}
+.wrap.collapsed article{margin-inline:auto}
+.scrim{display:none}
+@media(max-width:1060px){.wrap{grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px}}
+@media(max-width:700px){
+.wrap,.wrap.collapsed{grid-template-columns:48px minmax(0,1fr);gap:12px;padding-inline:0 14px;padding-top:16px}
+.wrap.collapsed .idx{position:sticky;top:0;height:100vh;height:100dvh;max-height:none;padding:6px 0 0 0;border-inline-end:1px solid var(--line);background:var(--bg)}
+.wrap.collapsed .tog{width:44px;margin:0 auto 8px}
+.wrap.collapsed .rail{justify-items:center}
+.wrap.collapsed .rgn{align-items:center}
+.wrap.collapsed .rail a{width:40px;height:34px;font-size:13.5px}
+.wrap:not(.collapsed) .idx{position:fixed;top:0;bottom:0;right:0;z-index:30;height:100vh;height:100dvh;width:min(90vw,360px);max-height:none;background:var(--bg);padding:12px 14px 24px;box-shadow:-8px 0 30px rgba(0,0,0,.25);overscroll-behavior:contain}
+.scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(10,15,30,.45)}
+.scrim[hidden]{display:none}
+}
+.hx{margin-top:40px;border-top:2px solid var(--line);padding-top:6px}
+.hx-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.hx h2{margin:22px 0 4px}
+.hx h2 small{font:500 15px Heebo,sans-serif;color:var(--mute)}
+.hx-src{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+.hx-all{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);font:500 15px Heebo,sans-serif;cursor:pointer}
+.hx-all:hover{background:var(--paper)}
+.hx-all:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hx details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg);overflow:hidden}
+.hx details[open]{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.hx summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;cursor:pointer;list-style:none;font:700 17.5px/1.4 "Frank Ruhl Libre",serif;color:var(--ink)}
+.hx summary::-webkit-details-marker{display:none}
+.hx summary::after{content:"";flex:none;width:9px;height:9px;margin-inline-start:auto;margin-block-end:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.hx details[open]>summary::after{transform:rotate(-135deg);margin-block:4px 0}
+.hx summary:hover{background:var(--paper)}
+.hx summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.hx details[open]>summary{background:var(--paper)}
+.hxn{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--bg);font:700 14px Heebo,sans-serif}
+.hxb{padding:6px 18px 12px;border-top:1px solid var(--line)}
+.hxside{display:none}
+.hx-none{color:var(--mute);margin:8px 0}
+@media(min-width:1200px){
+.wrap{max-width:none;margin:0;grid-template-columns:minmax(0,280px) minmax(0,1fr) minmax(0,400px);gap:32px;padding-inline:20px 20px}
+.wrap.collapsed{grid-template-columns:56px minmax(0,1fr) minmax(0,400px)}
+article{margin-inline:auto}
+.hxside{display:block;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding:4px 4px 12px;scrollbar-width:thin}
+.hxside .hx{margin-top:0;border-top:0;padding-top:0}
+.hxside .hx h2{margin-top:4px;font-size:21px}
+.hxside .hx summary{font-size:15.5px;min-height:44px;padding:8px 12px;gap:10px}
+.hxside .hxn{width:24px;height:24px;font-size:13px}
+.hxside .hxb{padding:4px 14px 10px;font-size:15px;line-height:1.65}
+.hxside .hx-all{min-height:40px;padding:6px 14px;font-size:14px}
+}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){article:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+.home-top{display:inline-block;margin:0 0 6px;color:inherit;opacity:.85;font:500 14px Heebo,sans-serif;text-decoration:none;border-bottom:1px solid currentColor}
+.home-top:hover{opacity:1}
+/* home: page opens with the index alone until a unit is chosen */
+.wrap.home{grid-template-columns:minmax(0,1fr)!important;max-width:820px;margin:0 auto;padding-inline:max(4vw,16px)!important}
+.wrap.home main,.wrap.home .hxside,.wrap.home .tog,.wrap.home .rail,.wrap.home .scrim{display:none!important}
+.wrap.home .idx{position:static!important;max-height:none!important;height:auto!important;width:auto!important;overflow:visible!important;box-shadow:none!important;padding:0!important;border:0!important;background:none!important}
+.wrap.home .idx-in{display:block!important}
+.pn{flex-wrap:wrap}.pn .home-l{font-size:14px}@media(max-width:700px){.pn{gap:6px}.pn a{padding:8px 9px;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="brand"><img class="logo" src="data:image/png;base64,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" alt="לוגו מורנו" width="82" height="95"><div>
+<a class="home-top" href="index.html">→ כל הנושאים</a>
+<h1>סיכומי מורנו הלכות תפילה</h1>
+<p>סיכומי מקורות בסגנון מחברת לימוד. מבוסס על דפי המקורות של ארץ חמדה.</p>
+<a class="ask" id="ask" href="https://claude.ai/artifact/QMuk4db4TEuEh9mTSwztja">שאלו את Claude על הסיכומים ↗</a>
+</div></div>
+</header>
+<div class="wrap">
+<aside class="idx" id="idx" aria-label="אינדקס היחידות">
+<button class="tog" id="tog" type="button" aria-controls="idxin" aria-expanded="true"><span class="ti" aria-hidden="true">☰</span><span class="tl">כווץ לצד</span></button>
+<nav class="rail" id="rail" aria-label="כל היחידות"></nav>
+<div class="idx-in" id="idxin">
+<input class="search" id="q" type="search" placeholder="חיפוש בכל הסיכומים (למשל: ותיקין, ברכת כהנים)" aria-label="חיפוש">
+<p class="empty" id="empty" hidden>לא נמצאו תוצאות.</p>
+<h3>מצוות התפילה</h3><ol>
+<li><a href="#s1" data-n="1"><span class="num">1</span>מצוות התפילה</a></li>
+</ol>
+<h3>קריאת שמע</h3><ol>
+<li><a href="#s2" data-n="2"><span class="num">2</span>מצוות קריאת שמע והזכרת יציאת מצרים</a></li>
+<li><a href="#s3" data-n="3"><span class="num">3</span>בשכבך ובקומך</a></li>
+</ol>
+<h3>זמני התפילות</h3><ol>
+<li><a href="#s4" data-n="4"><span class="num">4</span>זמני התפילות: זמן תפילת שחרית</a></li>
+<li><a href="#s5" data-n="5"><span class="num">5</span>זמני תפילות מנחה וערבית</a></li>
+</ol>
+<h3>סמיכת גאולה לתפילה</h3><ol>
+<li><a href="#s6" data-n="6"><span class="num">6</span>סמיכת גאולה לתפילה</a></li>
+<li><a href="#s7" data-n="7"><span class="num">7</span>סמיכת גאולה לתפילה בערבית</a></li>
+<li><a href="#s8" data-n="8"><span class="num">8</span>ברכות קריאת שמע</a></li>
+</ol>
+<h3>תפילת תשלומין</h3><ol>
+<li><a href="#s9" data-n="9"><span class="num">9</span>תפילת תשלומין</a></li>
+</ol>
+<h3>תפילה בציבור ומניין</h3><ol>
+<li><a href="#s10" data-n="10"><span class="num">10</span>חובת התפילה בציבור</a></li>
+<li><a href="#s11" data-n="11"><span class="num">11</span>המניין</a></li>
+</ol>
+<h3>חזרת הש"ץ, קדיש וקדושה</h3><ol>
+<li><a href="#s12" data-n="12"><span class="num">12</span>חזרת שליח הציבור</a></li>
+<li><a href="#s13" data-n="13"><span class="num">13</span>קדיש וקדושה</a></li>
+</ol>
+<h3>ברכת כהנים</h3><ol>
+<li><a href="#s14" data-n="14"><span class="num">14</span>ברכת כהנים – במקדש, בארץ ובחוץ לארץ</a></li>
+<li><a href="#s15" data-n="15"><span class="num">15</span>ברכת כהנים – גדריה</a></li>
+</ol>
+<h3>קריאת התורה</h3><ol>
+<li><a href="#s16" data-n="16"><span class="num">16</span>היחיד והציבור בקריאת התורה</a></li>
+<li><a href="#s17" data-n="17"><span class="num">17</span>חובת היחיד והציבור להשלמת פרשיות התורה</a></li>
+<li><a href="#s18" data-n="18"><span class="num">18</span>קריאת התורה – העלייה לתורה</a></li>
+</ol>
+</div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<main id="main">
+<article id="s1" data-n="1" hidden>
+    <header class="ah"><p class="kick">מצוות התפילה · יחידה 1</p><h1>מצוות התפילה</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/1-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/1-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> האם התפילה <b>מן התורה</b>? הספרי דורש "ולעבדו בכל לבבכם" – זו תפילה; הגמרא – תפילות כנגד <b>אבות</b> או כנגד <b>תמידין</b>. <b>רמב"ם:</b> מצוות עשה להתפלל בכל יום, וחז"ל קבעו מניין, זמנים ונוסח. <b>רמב"ן:</b> מדרבנן (או: בעת צרה). מכאן – <b>חובת הנשים</b> (שלוש תפילות או אחת?), <b>תפילה בכל לשון</b> (ומה פגום בארמית), ולבסוף – <b>מהי תפילה</b>: עמידה לפני ה' (הגר"ח).</div>
+
+<h2>📜 א. מקור החיוב</h2>
+<ul>
+<li>📜 <b>ספרי (עקב):</b> "ולעבדו" – זו תפילה; "וכי יש עבודה בלב?" ⇐ עבודה שבלב.</li>
+<li>📜 <b>ברכות (כו ע"ב):</b> ר' יוסי בר"ח – <b>תפילות אבות תקנום</b> (אברהם שחרית, יצחק מנחה, יעקב ערבית); ריב"ל – <b>כנגד תמידין</b>. כך או כך – משמע שאינה מן התורה.</li>
+<li>📜 <b>ברכות (כ ע"ב):</b> נשים חייבות בתפילה – "<b>דרחמי נינהו</b>"; מה הייתי אומר? "ערב ובוקר וצהריים" – כמצוות עשה שהזמן גרמא.</li>
+<li>📕 <b>רש"י:</b> "ומדרבנן היא, ותקנוה אף לנשים" – חז"ל בחרו לחייב, כי היא רחמים.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>מעמד המצווה</th><th>"ולעבדו"</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📘 רמב"ם (סהמ"צ ע' ה, י; תפילה א, א)</td><td data-l="מעמד">מן התורה – <b>בכל יום</b>; חכמים סידרו זמנים ומניין</td><td data-l="ולעבדו">מצווה ממש</td></tr>
+<tr><td data-l="שיטה">📗 תוספות הרא"ש</td><td data-l="מעמד">תקנת חז"ל, <b>זמן גרמא</b> (כהלל, נר חנוכה, מגילה) ⇐ לכן צריך "רחמי"</td><td data-l="ולעבדו">אסמכתא</td></tr>
+<tr><td data-l="שיטה">📕 רמב"ן (השגות)</td><td data-l="מעמד">מדרבנן ("תפילה דרבנן")</td><td data-l="ולעבדו">(א) אסמכתא; (ב) אמונה כללית בה' ועבודתו; (ג) <b>לזעוק בעת צרה</b></td></tr>
+<tr><td data-l="שיטה">📗 סמ"ק, רבנו פרץ</td><td data-l="מעמד">מן התורה – "והכל לפי העת"</td><td data-l="ולעבדו">כאפשרות (ג) – בעת צרה</td></tr>
+</tbody>
+</table>
+<div class="note">💡 <b>ערוך השולחן:</b> גם לרמב"ן – לא ייתכן שאין חיוב כלל; זו מעין "מצוות-על" (כשביתה בשבת, כיישוב א"י) – דרך חיים, לא מצוות עשה רגילה.<br>💡 <b>הגרי"ד סולובייצ'יק:</b> שניהם מסכימים – תפילה היא פנייה מתוך <b>צרה</b>. המחלוקת: לרמב"ם עצם הקיום האנושי (נשימה, מזון) הוא צרה ⇐ כל יום; לרמב"ן – רק מה שנתפס כצרה.</div>
+<ul>
+<li>❓ <b>למה בכל יום? ולמה אינה זמן גרמא?</b> <b>כסף משנה:</b> עבודה צריכה להיות תדירה. <b>קרית ספר:</b> "וברך את לחמך ואת מימיך" – צרכי כל יום. <b>הגרי"ד:</b> החובה תמידית, ותפילה אחת ביום <b>פוטרת</b> – לכן אינה תלויה בזמן.</li>
+</ul>
+
+<h2>👩 ב. נפקא מינה – חובת הנשים</h2>
+<ul>
+<li>📗 <b>רא"ש ורמב"ן:</b> הגמרא מצדיקה חיוב בתפילה <b>כתיקון חז"ל</b> ⇐ נשים חייבות בשלוש תפילות.</li>
+<li>📘 <b>לרמב"ם – שתי קריאות:</b> (א) הדיון על "ערב ובוקר וצהריים" ⇐ שלוש תפילות; (ב) רק על החיוב מן התורה ⇐ שבח, בקשה והודאה <b>פעם ביום</b>. <b>מאירי</b> רומז להבדל.</li>
+<li>📗 <b>שו"ע (קו, ב)</b> מעתיק את הרמב"ם. <b>מג"א:</b> מדאורייתא די פעם ביום, בכל נוסח ("איזו בקשה") – ומלמד זכות על נשים שאינן מקפידות.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>הנחת המג"א</th><th>החולקים</th></tr></thead>
+<tbody>
+<tr><td data-l="הנחה">יוצאים בכל תפילה</td><td data-l="החולקים">📕 <b>הגר"ח</b> – הרמב"ם דורש סדר: שבח–בקשה–הודאה. <b>הרב עובדיה (יחו"ד ג, ז)</b> – פעם ביום, עדיף שחרית, בסדר זה</td></tr>
+<tr><td data-l="הנחה">הלכה כרמב"ם</td><td data-l="החולקים">📕 <b>פמ"ג:</b> הרמ"א כרמב"ן; <b>מ"ב (קו, ד):</b> רוב הפוסקים כרמב"ן ⇐ שחרית ומנחה (ערבית רשות)</td></tr>
+<tr><td data-l="הנחה">הרמב"ם עוסק רק בדאורייתא</td><td data-l="החולקים">📕 <b>במראה הבזק (ט, ג):</b> גם לרמב"ם הגמרא דנה בתיקון חז"ל ⇐ שחרית ומנחה</td></tr>
+</tbody>
+</table>
+
+<h2>🗣️ ג. תפילה בכל לשון</h2>
+<ul>
+<li>📜 <b>סוטה (ז, א):</b> תפילה נאמרת בכל לשון. <b>גמרא (לג ע"א):</b> רב יהודה – אל ישאל צרכיו <b>בארמית</b>, שאין מלאכי השרת נזקקין לו ⇐ ביחיד; בציבור – בכל לשון. <b>רש"י:</b> היחיד צריך סיוע המלאכים, הציבור – לא.</li>
+<li>❓ <b>תלמידי ר' יונה:</b> איך נשים מתפללות בלע"ז ביחיד? <b>רבני צרפת:</b> תפילה <b>בנוסח הציבור</b> – כציבור, גם ביחיד.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>ביחיד</th><th>טעם הארמית</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">רבני צרפת</td><td data-l="ביחיד">רק לשון הקודש</td><td data-l="טעם">המלאכים מבינים רק לה"ק</td></tr>
+<tr><td data-l="שיטה">📗 רא"ש</td><td data-l="ביחיד">כל לשון חוץ מ<b>ארמית</b></td><td data-l="טעם">המלאכים אינם מכירים ארמית</td></tr>
+<tr><td data-l="שיטה">📗 תוספות (ברא"ש)</td><td data-l="ביחיד">כנ"ל</td><td data-l="טעם">מבינים (הרי יודעים מחשבות) – אבל ארמית <b>מגונה</b> בעיניהם</td></tr>
+</tbody>
+</table>
+<ul>
+<li>💡 <b>מעדני יו"ט:</b> דווקא קרבתה לעברית – שפה משובשת – עושה אותה מגונה.</li>
+<li>📘 <b>רמב"ם (א, ד):</b> בגלות נתבלבלו הלשונות ("ואין יכולין לדבר כל צרכן בלשון אחת אלא בשיבוש") ⇐ תיקנו נוסח קבוע. כל השפות, אפילו לה"ק שבפינו, משובשות – לכן רק במטבע שטבעו חכמים.</li>
+<li>📗 <b>שו"ע (קא, ד):</b> בכל לשון – בציבור; ביחיד – לה"ק; וי"א שרק בשאלת צרכים.</li>
+</ul>
+
+<h2>🙏 ד. מהי תפילה?</h2>
+<ul>
+<li>📘 <b>רמב"ם (ד, טו):</b> תפילה בלא כוונה – אינה תפילה. אבל <b>(י, א):</b> כיוון בברכה ראשונה – אינו חוזר.</li>
+<li>📕 <b>הגר"ח:</b> שתי כוונות: (1) <b>פירוש המילים</b> – מעכב רק באבות; (2) <b>שעומד לפני ה'</b> – מעכב בכל התפילה; בלעדיה – "מתעסק", אין כאן תפילה.</li>
+<li>📗 <b>חזו"א:</b> זה "דבר שאי אפשר" – הלב מהרהר; עצם הניגשה לתפילה היא הכוונה.</li>
+</ul>
+<div class="note">💡 התפילה היא <b>העמידה לפני המלך</b>; הנוסח הוא תוכן ראוי שחז"ל נתנו לנו – לא העיקר. מי שאינו מתכוון לעמוד לפניו – אינו עומד לפניו, גם אם קרא את כל הסידור.</div>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>📜 רמב"ם – תפילה מן התורה בכל יום; רמב"ן – מדרבנן (או בעת צרה).</li>
+<li>👩 נשים: מג"א – פעם ביום; מ"ב ובמראה הבזק – שחרית ומנחה; הרב עובדיה – פעם ביום בסדר שבח-בקשה-הודאה.</li>
+<li>🗣️ ביחיד – לה"ק (או כל לשון חוץ מארמית); רמב"ם – רק במטבע חכמים.</li>
+<li>🙏 בלי כוונת עמידה לפני ה' – אין תפילה (גר"ח).</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: מצוות קריאת שמע והזכרת יציאת מצרים.</p>
+
+<section class="hx" aria-labelledby="hx1"><div class="hx-head"><h2 id="hx1">📚 הרחבות <small>(9 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 1, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">מקור השימוש בפסוק "ערב ובוקר וצהריים" כבסיס לחובת שלוש תפילות ביום</span></summary><div class="hxb"><ul><li>לפי גרסת רש"י (ואולי הרי"ף והרמב"ם) אין לגרוס את סוף הגמרא ("ערב ובוקר וצהריים").</li><li>הפסוק מובא כמקור לשלוש תפילות במקום אחר – <b>ברכות (לא ע"א):</b> "יכול יתפלל אדם כל היום כולו? ...ערב ובוקר וצהריים".</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">העמקה בשאלה מדוע, לפירש"י, יש צורך בנימוק "דרחמי נינהו"</span></summary><div class="hxb"><ul><li>לרש"י אין כלל שנשים פטורות ממצוות <b>דרבנן</b> שהזמן גרמן – אז למה "רחמי"?</li><li>הצעה: חז"ל יכלו לפטור מאותו טעם שבתורה, ו"רחמי" הכריע לחייב.</li><li>❓ קושי: אם כך – למה למחוק את סוף הגמרא, שהיה משלים בדיוק את זה?</li><li><b>רמב"ם (פיהמ"ש):</b> זמן גרמא – "כלל זיכרון" בלבד. לרש"י – כלל עקרוני בדאורייתא, ובדרבנן רק שיקול של חז"ל.</li><li><b>אבודרהם:</b> האישה משועבדת לבעלה – טעם עקרוני שחז"ל יכלו להתחשב בו.</li><li><b>ראש יוסף (פמ"ג):</b> ס"ד שנשים "לא מצי מכוונות".</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">האם הרמב"ם גורס את נימוק הגמרא "דרחמי נינהו"?</span></summary><div class="hxb"><ul><li>הרמב"ם: חייבות כי אינה זמן גרמא – לשם מה "רחמי"?</li><li><b>מהר"ח אבולעפיה:</b> הרמב"ם לא גרס. <b>יצחק ירנן:</b> תימה – רש"י ותוספות גורסים; אבל <b>הרי"ף</b> אכן לא הביא ("מצוות עשה שלא הזמן גרמא").</li><li><b>יצחק ירנן – אם גרס:</b> אחרי שחז"ל קבעו זמנים, היה מקום שיהפכו גם את הדאורייתא לזמן גרמא; "רחמי" הכריע שלא.</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">דברי הרב סולוביצ'יק בלשונם המקורית</span></summary><div class="hxb"><ul><li><b>Reflections of the Rav (Besdin, 80–81):</b> ניתן לגשר בין הרמב"ם לרמב"ן – שניהם רואים בתפילה משמעות רק כפנייה מתוך צרה.</li><li>המחלוקת היא בהגדרת <b>צרה</b>: לרמב"ם – עצם הקיום האנושי התלוי; לרמב"ן – משבר מוחשי.</li></ul></div></details>
+<details><summary><span class="hxn">5</span><span class="hxt">ראיות הראשונים והאחרונים אם מצוות התפילה היא מצווה מדאורייתא, ובירור – האם לפי הרמב"ם חז"ל עיצבו את המצווה דאורייתא, או שהוסיפו לה רובד שני?</span></summary><div class="hxb"><ul><li><b>ברכות (כא ע"א):</b> בעל קרי מהרהר בק"ש ובברהמ"ז – "דאורייתא", ותפילה לא – "דרבנן" ⇐ כרמב"ן!</li><li><b>כסף משנה:</b> (1) אינו מתפלל <b>בנוסח זה</b> – אבל תפילה קצרה מדאורייתא כן; (2) חכמים יכולים לעקור בשב ואל תעשה.</li><li><b>שאגת אריה (יד):</b> (1) – היה לגמרא לפרש; (2) – הרי בק"ש ובהמ"ז לא רצו לעקור ⇐ כרמב"ן.</li><li><b>שני מודלים:</b> (א) חז"ל מגדירים <b>את</b> הדרך לקיים את הדאורייתא – אין רובד נפרד; (ב) חז"ל <b>מוסיפים</b> רובד (כתרומה וחלה – כלשהו מדאורייתא).<ul><li>תירוץ 1 – מודל (ב); תירוץ 2 – מודל (א): אחרי התקנה אין דרך אחרת ⇐ מובן הביטול.</li></ul></li><li><b>רמב"ם (א, ד):</b> הנוסח – כדי שתהא תפילה ערוכה, כי דיבורם משובש ⇐ נוטה למודל (א).</li></ul></div></details>
+<details><summary><span class="hxn">6</span><span class="hxt">דיון בדברי הרמב"ם בפירוש המשנה, וראיות אם הרמב"ם סובר שנשים חייבות בשלוש תפילות ביום או בתפילה אחת</span></summary><div class="hxb"><ul><li><b>פיהמ"ש קידושין (א, ז):</b> תפילה – מ"ע <b>שהזמן גרמא</b> שנשים חייבות בה. מול <b>תפילה (א, ב):</b> "שלא הזמן גרמא".</li><li><b>יישוב:</b> מן התורה – אינה תלויה בזמן; אחרי שחז"ל קבעו זמנים, התקנה "השתלטה" על המצווה והפכה אותה לזמן גרמא – ו"רחמי" מחייב בכל זאת.</li><li>⇐ הדיון בגמרא הוא על התפילה <b>כתיקון חז"ל</b> – נשים חייבות שתיים/שלוש (כבמראה הבזק).</li></ul></div></details>
+<details><summary><span class="hxn">7</span><span class="hxt">מניין לנו שהמלאכים יודעים את מחשבות בני האדם?</span></summary><div class="hxb"><ul><li><b>מעדני יו"ט:</b> (א) כרוח הקודש ("ויאמר עשו בלבו"); (ב) המלאכים רוחניים בלבד – עולם הרוח של האדם, שמדרגה מתחתם, גלוי להם.</li><li><b>קושי:</b> "אתה לבדך ידעת את לבב האדם" (מלכים), "אני ה' חוקר לב" (ירמיה).</li></ul></div></details>
+<details><summary><span class="hxn">8</span><span class="hxt">נפקא מינה לנדרים – מקור נוסף בו הרמב"ם מתבסס על ביאור זה</span></summary><div class="hxb"><ul><li><b>נדרים (א, א):</b> כינויי נדרים כנדרים.</li><li><b>רמב"ם (נדרים א, טז):</b> יש מקומות שאנשיהם <b>עלגים</b> ומפסידים את הלשון – הולכים אחר הכינוי.</li></ul></div></details>
+<details><summary><span class="hxn">9</span><span class="hxt">האם הרמב"ם סובר שמותר לציבור להתפלל במטבע לשון אחרת?</span></summary><div class="hxb"><ul><li>הגמרא מתירה לציבור בכל לשון – והרמב"ם אינו מביא זאת.</li><li><b>מעשה רקח:</b> מדינא מותר, אבל כיוון שכל השפות בלולות ועלגות – אין ראוי, גם בציבור.</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s2" data-n="2" hidden>
+    <header class="ah"><p class="kick">קריאת שמע · יחידה 2</p><h1>מצוות קריאת שמע והזכרת יציאת מצרים</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/2-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/2-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> "<b>ודברת בם... בשכבך ובקומך</b>" – מה ציוותה התורה? (א) לקרוא <b>הפרשיות האלה</b> ערב ובוקר (רי"ף, רמב"ם); (ב) לקרוא <b>פרשה כלשהי</b>, וחז"ל בחרו את אלה (תר"י, ריטב"א); (ג) חובה כללית ללמוד תורה, וק"ש – תקנת חז"ל (תוספות). אחר כך: <b>כמה</b> מן התורה (פסוק ראשון / פרשה ראשונה / שלוש פרשיות), ולבסוף – <b>הזכרת יציאת מצרים</b>: מצווה בפני עצמה, או חלק מקבלת עול מלכות שמיים?</div>
+
+<h2>📖 א. "ודברת בם" – מה מן התורה?</h2>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>המצווה מן התורה</th><th>תפקיד חז"ל</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📘 רי"ף, רמב"ם</td><td data-l="מן התורה">לקרוא <b>את הפרשיות האלה</b> בוקר וערב</td><td data-l="חז&quot;ל">—</td></tr>
+<tr><td data-l="שיטה">📗 ריטב"א, תלמידי ר' יונה</td><td data-l="מן התורה">לקרוא <b>פרשה כלשהי</b> בזמנים אלה</td><td data-l="חז&quot;ל">קבעו דווקא שמע</td></tr>
+<tr><td data-l="שיטה">📗 תוספות</td><td data-l="מן התורה">חובה כללית ללמוד תורה תמיד</td><td data-l="חז&quot;ל">יצרו את ק"ש – קבלת עול מלכות שמיים ותורה ערב ובוקר</td></tr>
+</tbody>
+</table>
+<ul>
+<li>📜 <b>ברכות (כא ע"א):</b> ספק קרא ק"ש – <b>שמואל:</b> דרבנן, אינו חוזר ("בדברי תורה כתיב"); <b>ר' אלעזר:</b> חוזר. <b>רי"ף:</b> לר"א – דאורייתא. (אבל אולי ר"א מודה שדרבנן, ותיקנו לחזור.)</li>
+<li>⚖️ <b>בבלי (שבת יא ע"א):</b> גם העוסקים בתורה מפסיקים לק"ש ⇐ מצווה שונה מת"ת. <b>ירושלמי:</b> רשב"י וחבריו אינם מפסיקים – "זה שינון וזה שינון".</li>
+<li>📜 <b>ירושלמי (ברכות א, ה):</b> למה קוראים אותן? "שכתוב בהן שכיבה וקימה" – או "שעשרת הדברות כלולים בהן". <b>קרן אורה:</b> עצם השאלה מוכיחה שקריאת <b>הפרשיות האלה</b> – דרבנן.</li>
+</ul>
+
+<h2>📏 ב. כמה מתוך קריאת שמע – מן התורה?</h2>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>החובה מן התורה</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 חכמי ספרד, בית יוסף (על פי ברכות יג ע"א)</td><td data-l="חובה">הפסוק <b>הראשון</b></td></tr>
+<tr><td data-l="שיטה">📗 רש"י, תר"י, יראים</td><td data-l="חובה">הפרשה <b>הראשונה</b> כולה</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם – פמ"ג, הגר"ח</td><td data-l="חובה">שלוש הפרשיות</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם – פרי חדש</td><td data-l="חובה">שתי הפרשיות הראשונות (ציצית – אין בה ציווי קריאה)</td></tr>
+</tbody>
+</table>
+<div class="note">⚔️ <b>פרי חדש:</b> ריב"ק שואל למה קדמה שמע לוהיה אם שמוע – אילו האחת דאורייתא והשנייה דרבנן, זה היה הטעם הפשוט ⇐ שתיהן דאורייתא.<br><b>שאגת אריה:</b> אילו שתיהן חובה – היו שתי מצוות, לא אחת; ואין כלל שדאורייתא קודם (ראו בהרחבות).</div>
+
+<h2>🌊 ג. הזכרת יציאת מצרים</h2>
+<ul>
+<li>📜 "<b>למען תזכור את יום צאתך מארץ מצרים כל ימי חייך</b>" (דברים טז, ג). <b>רש"י:</b> מצווה מן התורה להזכיר בכל יום.</li>
+<li>📜 <b>ברכות (א, ה):</b> <b>בן זומא</b> – "כל" לרבות הלילות; <b>חכמים</b> – לרבות ימות המשיח. ראב"ע: "הרי אני כבן שבעים שנה ולא זכיתי".</li>
+</ul>
+<table class="stack">
+<thead><tr><th>ראשון</th><th>מה היה לפני בן זומא</th><th>להלכה – בלילה</th></tr></thead>
+<tbody>
+<tr><td data-l="ראשון">📘 רמב"ם</td><td data-l="לפני">תמיד הזכירו בלילה, וידעו שזה מן התורה – החידוש הוא <b>המקור</b></td><td data-l="להלכה">כנראה מוסכם שמדאורייתא</td></tr>
+<tr><td data-l="ראשון">📗 ראב"ד</td><td data-l="לפני">קראו – כמנהג דרבנן</td><td data-l="להלכה">מחלוקת תנאים; לחכמים – דרבנן</td></tr>
+<tr><td data-l="ראשון">📗 רשב"א</td><td data-l="לפני">לא קראו ציצית בלילה כלל</td><td data-l="להלכה">דרשת בן זומא התקבלה – מן התורה</td></tr>
+</tbody>
+</table>
+<ul>
+<li>🌙 <b>מאירי – למה לא בלילה?</b> (א) נזכרת בפרשת ציצית, שאינה נוהגת בלילה; (ב) "יום צאתך".</li>
+</ul>
+
+<h2>❓ ד. למה הרמב"ם לא מנה אותה?</h2>
+<ul>
+<li>📘 <b>רמב"ם:</b> מצווה להזכיר יציאת מצרים ביום ובלילה. <b>מנחת חינוך:</b> מדוע אינה במניין המצוות?</li>
+<li>📗 <b>אור שמח:</b> המצווה היא <b>לזכור</b> (על ידי פסח ומצות), לא להזכיר; ההזכרה – תקנת חכמים שמקיימת את הזכירה.</li>
+<li>📕 <b>הגר"ח:</b> (א) <b>עתידה להתבטל</b> לימות המשיח (כחכמים) – ואין מונים מצוות כאלה. אבל <b>רשב"א:</b> גם אז – לא תתבטל אלא תתעדכן לנסים גדולים יותר; <b>אבן האזל:</b> יסודה – אמונת ההשגחה, ותכלול את כל הגאולות. (ב) היא <b>חלק מקבלת עול מלכות שמיים</b> שבק"ש – התשתית ("הוציא אותנו להיות עבדיו").</li>
+<li>🧵 <b>למה פרשת ציצית בלילה?</b> רש"י, רמב"ם – בגלל יציאת מצרים שבה: (א) זו מטרת הפרשה; (ב) המטרה – ציצית, ובלילה – מטרה משנית. <b>שאגת אריה:</b> (ב) – מריב"ק ("ויאמר – אינה נוהגת אלא ביום").</li>
+</ul>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>📖 ק"ש: רמב"ם – הפרשיות מן התורה; תר"י – פרשה כלשהי; תוספות – ת"ת כללי.</li>
+<li>📏 בית יוסף – פסוק ראשון מן התורה; רש"י – פרשה ראשונה.</li>
+<li>🌊 יציאת מצרים בלילה – בן זומא; הגר"ח: חלק מקבלת עול מלכות שמיים.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: "בשכבך ובקומך" – זמני קריאת שמע.</p>
+
+<section class="hx" aria-labelledby="hx2"><div class="hx-head"><h2 id="hx2">📚 הרחבות <small>(3 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 2, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">מקורות נוספים בהם משמע שלפי הירושלמי מצוות קריאת שמע היא "שינון"</span></summary><div class="hxb"><ul><li><b>בבלי (ברכות כ ע"ב):</b> נשים פטורות מק"ש – פשיטא, זמן גרמא.</li><li><b>ירושלמי (ברכות ב, ג):</b> "ולמדתם אותם את בניכם" – ולא בנותיכם; אותה דרשה הפוטרת מת"ת ומתפילין (<b>ירושלמי עירובין י, א</b>).</li><li>⇐ מהות ק"ש = <b>תלמוד תורה</b>; ולכן לא נזקק לזמן גרמא – ת"ת חל בכל עת.</li><li><b>ירושלמי (ברכות א, ה):</b> "והגית בו יומם ולילה – שתהא הגיות היום והלילה שוין" – פסוק על כל התורה, שייך לק"ש רק אם היא לימוד.</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">האם בהכרח יש לקרוא פרשה שחיובה מן התורה לפני פרשה שחיובה מדרבנן?</span></summary><div class="hxb"><ul><li><b>פרי חדש:</b> מקושיית ריב"ק מוכח ששתי הפרשיות דאורייתא – אחרת ודאי מקדימים דאורייתא.</li><li><b>שאגת אריה (ב):</b> ברכות (נא ע"ב) – ב"ש וב"ה בקידוש: מקדימים יום או יין? איש לא טען "קידוש דאורייתא"; ולב"ה – יין (דרבנן) קודם ⇐ אין כלל כזה.</li><li><b>צל"ח:</b> דאורייתא = "מקודש" מול "תדיר"; אבל בדרך כלל כבר יצא "זכור" בתפילה, ושתיהן דרבנן. אישה שלא יצאה – תקדים "מקדש השבת".</li><li>⇐ הצל"ח מניח כפרי חדש, ודוחה בכך את ראיית השאגת אריה.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">ביאור הרמב"ן כיצד שינוי זה התיישם בשובנו מגלות בבל</span></summary><div class="hxb"><ul><li><b>רמב"ן (שמות יב, ב):</b> "החודש הזה לכם" – למנות חודשים ממניין הגאולה (ראשון, שני...) כדי לזכור את יציאת מצרים.</li><li>אחרי שיבת ציון החלו לקרוא לחודשים בשמותיהם הבבליים-פרסיים – לזכור שה' העלנו משם.</li><li>הרהור: האם יש עניין לשמר שמות וסממנים של גלויות שמהן שבנו בימינו?</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s3" data-n="3" hidden>
+    <header class="ah"><p class="kick">קריאת שמע · יחידה 3</p><h1>בשכבך ובקומך</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/3-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/3-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> למה "<b>בשכבך ובקומך</b>" ולא "ערב ובוקר"? ב"ש – <b>תנוחה</b> (שוכב/עומד); ב"ה – <b>זמן</b>. ואם זמן – האם לפי <b>זמני היום</b> (צאת הכוכבים, עלות השחר) או לפי <b>מעשה השכיבה</b> של בני אדם? מכאן: מאימתי ועד מתי ק"ש של ערבית (חצות כסייג), השעה שבין עלות השחר להנץ – שכיבה או קימה ("תרתי דסתרי"), וסוף זמן ק"ש של שחרית – עד שלוש שעות, או כל היום (רמב"ם)?</div>
+
+<h2>🛏️ א. תנוחה – בית שמאי ובית הלל</h2>
+<ul>
+<li>📜 <b>ברכות (א, ג):</b> ב"ש – בערב מטים וקורין, בבוקר עומדין; ב"ה – כל אדם קורא כדרכו. הלכה כב"ה.</li>
+<li>📜 <b>הנוהג כב"ש (יא ע"א):</b> רב יחזקאל – עשה; <b>רב יוסף</b> – לא עשה ולא כלום; רנב"י – חייב מיתה!</li>
+<li>📗 <b>רבנו שמעיה (בתוספות), שטמ"ק:</b> צריך לחזור ולקרוא – קנס. <b>תוספות בתחילה, גר"א (מעשה רב):</b> אין ערך בחומרה – אבל יצא.</li>
+<li>📗 <b>שו"ע:</b> הנוהג כך – <b>עבריין</b> (ומשמע שיצא). <b>מהר"י עייאש</b> תמה; <b>פמ"ג</b> מתלבט. <b>מ"ב:</b> שינה תנוחה כדי לצאת לב"ש – חוזר; מסיבה אחרת – לא חוזר (אבל עבריין).</li>
+</ul>
+
+<h2>🌇 ב. מאימתי קורין את שמע בערבין?</h2>
+<ul>
+<li>📜 המשנה והגמרא – שש שיטות, כולן לפי <b>פעילות אנושית</b>: כהנים נכנסים לאכול בתרומתן, עני לאכול פתו, בני אדם בערבי שבתות, משקדש היום...</li>
+<li>💡 <b>קהלת יעקב:</b> איזון בין "בשכבך" כמעשה אנושי לבין "בשכבך" כשעות הערב.</li>
+<li>⚖️ <b>ר"י:</b> משעה שקדש היום – מעט לפני השקיעה. <b>רמב"ם, שו"ע:</b> <b>צאת הכוכבים</b>.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>מה קובע את "בשכבך"?</th><th>בין השמשות</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 אבן האזל (מהירושלמי: קרא סמוך – ספק יצא)</td><td data-l="קובע">זמני היום</td><td data-l="בין השמשות">ספק</td></tr>
+<tr><td data-l="שיטה">📗 רא"ש; ראש יוסף</td><td data-l="קובע">זמן שכיבתם של אנשים</td><td data-l="בין השמשות">אין ספק – לא קשור</td></tr>
+<tr><td data-l="שיטה">📗 רשב"א בשם רה"ג</td><td data-l="קובע">מחלוקת תנאים: צאה"כ – זמני היום; השאר – זמן השכיבה</td><td data-l="בין השמשות">—</td></tr>
+<tr><td data-l="שיטה">📗 סדר זמנים</td><td data-l="קובע">המשך ב"ש וב"ה: לב"ש – הערב (ו"בשכבך" = תנוחה); לב"ה – שעת השכיבה</td><td data-l="בין השמשות">—</td></tr>
+</tbody>
+</table>
+
+<h2>🌙 ג. עד מתי – והסייג של חצות</h2>
+<ul>
+<li>📜 <b>משנה:</b> ר"א – סוף האשמורה הראשונה; <b>חכמים</b> – עד חצות; <b>רבן גמליאל</b> – עד עלות השחר.</li>
+<li>💡 <b>ביאור המחלוקת:</b> <b>שאגת אריה (מהירושלמי):</b> לר"ג – זמן שבני אדם <b>ישנים</b>; לר"א וחכמים – זמן שהולכים לישון (רוב או גם מיעוט). <b>רי"ד:</b> כולם – זמן ההליכה לישון; ר"ג מתחשב במי שהולך מאוחר. <b>רש"י:</b> ר"א – ההליכה לישון, ר"ג – השכיבה. ⇐ הגמרא: חכמים מודים לר"ג, אבל עשו <b>סייג</b> עד חצות.</li>
+<li>📜 <b>מעשה:</b> בני ר"ג חזרו מבית המשתה – "חייבין אתם לקרות". <b>שמואל:</b> הלכה כר"ג.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>ר"ג</th><th>אחרי חצות</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 רש"י, רא"ש, רשב"א; שאגת אריה</td><td data-l="ר&quot;ג">אין סייג כלל; ואומר לבניו שגם חכמים מודים בדיעבד</td><td data-l="אחרי חצות">קורא</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם</td><td data-l="ר&quot;ג">עיקר המצווה בתחילת הלילה; עד חצות – סייג</td><td data-l="אחרי חצות">קרא – יצא</td></tr>
+<tr><td data-l="שיטה">📕 תלמידי ר' יונה; שו"ע, גר"א</td><td data-l="ר&quot;ג">מודה לסייג; רק אם עבר – יקרא. חכמים: לא יקרא כלל (ר' יונה) או בלי ברכות</td><td data-l="אחרי חצות">הלכה כר"ג בדיעבד</td></tr>
+<tr><td data-l="שיטה">📗 סמ"ג; ביאור הלכה</td><td data-l="ר&quot;ג">חולק על הגזירה; הלכה כחכמים, וכר"ג רק לדיעבד. בה"ל: אין מחלוקת כלל</td><td data-l="אחרי חצות">יקרא</td></tr>
+</tbody>
+</table>
+
+<h2>🌅 ד. בין עלות השחר להנץ – שכיבה או קימה?</h2>
+<ul>
+<li>📜 <b>רשב"י:</b> קורא פעמיים – לפני ואחרי עלות השחר. <b>רשב"י בשם ר"ע:</b> לפני ואחרי <b>הנץ</b>.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>יחס הברייתות</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 תוספות</td><td data-l="יחס">מחלוקת: קימת חלק מהאנשים מול שכיבת האחרים – מי גובר</td></tr>
+<tr><td data-l="שיטה">📗 רא"ש (ורמב"ם)</td><td data-l="יחס">משנה – לכתחילה; ברייתות – לאנוס (ערבית עד שהאנשים שוכבים) ולמשכים לדרך (שחרית לפני "משיכיר") – אבל לא <b>תרתי דסתרי</b> באותו זמן</td></tr>
+<tr><td data-l="שיטה">📗 רשב"א</td><td data-l="יחס">הזמן משמש בערבוביה – גם "בשכבך" וגם "ובקומך"; ההגבלות – גזירות חז"ל</td></tr>
+</tbody>
+</table>
+<ul>
+<li>⚖️ <b>ק"ש של שחרית מעלות השחר (שו"ע, ב"ח, מ"ב):</b> אנוס – לכתחילה; חד-פעמי – בדיעבד יצא; מתרגל – לא יצא.</li>
+<li>⚖️ <b>תרתי דסתרי:</b> שו"ע כרא"ש – לא שתיהן. <b>אליה רבה, מ"ב:</b> אין סיבה שהמעבר יהיה דווקא בעלות או בהנץ – אפשר לחלק בכל נקודה ביניהם.</li>
+</ul>
+
+<h2>☀️ ה. "ובקומך" – עד מתי?</h2>
+<ul>
+<li>📜 <b>משנה:</b> עד הנץ (ר"א) או עד שלוש שעות; הקורא אחר כך "<b>לא הפסיד</b>" – את הברכות.</li>
+<li>💡 <b>מאירי, אשכול:</b> ב"קומך" אין ספק כבשכיבה – זמן <b>הקימה</b>.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>אחרי שלוש שעות</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 רב האי (ברא"ש)</td><td data-l="אחרי">עם ברכות עד שעה רביעית – כנספח לתפילה</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם, פרי חדש</td><td data-l="אחרי">בברכותיה <b>כל היום</b>. <b>כס"מ:</b> מן התורה "ובקומך" – כל היום; עד ג' – תקנה, כדי שיתפלל עד ד'</td></tr>
+<tr><td data-l="שיטה">📕 מג"א; שו"ע, לבוש</td><td data-l="אחרי">אחרי ד' – בלי ברכות; <b>לבוש:</b> קבלת עול בעלמא, אינו מקיים מצווה</td></tr>
+</tbody>
+</table>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>🛏️ ק"ש – כל אדם כדרכו; המשנה תנוחה כב"ש – עבריין (מ"ב: אם כדי לצאת לב"ש – חוזר).</li>
+<li>🌙 ערבית: מצאת הכוכבים; עד חצות לכתחילה, ובדיעבד עד עלות השחר.</li>
+<li>🌅 בין עלות להנץ – רא"ש: לא "תרתי דסתרי".</li>
+<li>☀️ שחרית – עד ג' שעות; שו"ע: אחרי ד' בלי ברכות.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: זמני התפילות – זמן תפילת שחרית.</p>
+
+<section class="hx" aria-labelledby="hx3"><div class="hx-head"><h2 id="hx3">📚 הרחבות <small>(7 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 3, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">ההשוואה למצוות סוכה</span></summary><div class="hxb"><ul><li><b>ברכות (יא ע"א):</b> רב יוסף – העושה כב"ש "לא עשה ולא כלום", כמו בסוכה: מי שראשו ורובו בסוכה ושולחנו בתוך הבית – ב"ש פוסלים.</li><li>❓ מה ההשוואה? ב"ש בסוכה <b>פוסלים</b>, וב"ה בק"ש רק אומרים שאין צורך.</li><li><b>שיטה מקובצת:</b> בסוכה מדינא יוצא, וב"ש פוסלים <b>שמא יימשך אחר שולחנו</b>. כך ב"ה: מדינא יוצא בשכיבה, אבל המקפיד לשכב יימנע לקרוא כשלא יוכל ⇐ פוסלים.</li><li>דומה לתר"י: מדאורייתא כל הלילה, ומשתיקנו עד חצות – הקורא אחרי אינו יוצא אף מדאורייתא.</li><li><b>אחרונים</b> על תקנות שעוקרות יציאה מדאורייתא: קובץ הערות (סט, ז); דבר אברהם (ב, כו, י).</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">להחמיר כבית שמאי ביונת הזהב</span></summary><div class="hxb"><ul><li><b>ברכות (ח, ז):</b> שכח לברך – ב"ש: יחזור למקומו; ב"ה: יברך במקום שנזכר.</li><li><b>ברכות (נג ע"ב):</b> רבב"ח חזר למקומו ומצא <b>יונת זהב</b>.</li><li><b>גר"א (מעשה רב לח):</b> ב"ה מודים שהמיטב לברך במקום האכילה – רק לא הטריחו את השוכח. אבל בק"ש לב"ה אין שום עניין בשכיבה ⇐ זו לא חומרה אלא הליכה נגד ההלכה.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">ביאור החידוש שבזה</span></summary><div class="hxb"><ul><li><b>ברכות (ב ע"א):</b> למה לא שנה "משעת צאת הכוכבים"? – "מילתא אגב אורחיה קמ"ל": כהנים טמאים שטבלו אוכלים בתרומה מצאת הכוכבים, ואין כפרתם מעכבת.</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">הגדרות הראשונים לזמני "בשכבך" לפי התנאים השונים</span></summary><div class="hxb"><ul><li>השיטות: ר' יהושע – כהנים נכנסים לאכול; ר' חנינא – עני נכנס לאכול פתו; ר"מ – בני אדם בערבי שבתות; חכמים – כהנים זכאים; ר"א – משקדש היום; ר"מ – כהנים טובלים; ר' אחא – רוב בני אדם נכנסים להסב.</li><li><b>רש"י (וכמעט כך המאירי) – מוקדם למאוחר:</b> ר"א (תוספת שבת, לפני השקיעה) ← ר"מ (טובלים, לפני בין השמשות) ← חכמים (צאה"כ ממש) ← ר' יהושע (מיד אחרי) ← עני ← ערבי שבתות ← ר' אחא (רוב בני אדם בחול).</li><li><b>מאירי – יש מפרשים:</b> עני אין לו נר, ואוכל <b>מבעוד יום</b> ⇐ זמנו מוקדם לצאה"כ.</li></ul></div></details>
+<details><summary><span class="hxn">5</span><span class="hxt">ראייתו של השאגת אריה, ודיון קצר בירושלמי</span></summary><div class="hxb"><ul><li><b>ירושלמי:</b> ר"ג חולק ועשה מעשה כשיטתו? והרי ר"מ ושאר תנאים לא עשו מעשה נגד חכמים!</li><li>לכאורה משמע כתר"י – לחכמים אסור לקרוא אחרי חצות.</li><li><b>שאגת אריה (ד):</b> לא ייתכן שחכמים אסרו מצווה דאורייתא גם בדיעבד. לירושלמי חכמים מפרשים "בשכבך" כר"א – עבר הזמן; ר"ג <b>מחמיר</b> על בניו.</li><li><b>תירוצי הירושלמי:</b> (א) אין רע בשינון פסוקים; (ב) כאן אי אפשר כבר לקיים את דברי חכמים – עבר חצות.</li><li><b>מסקנת שאג"א:</b> הירושלמי חזר בו – מן התורה עד עלות השחר, ובדיעבד מודים לר"ג.</li></ul></div></details>
+<details><summary><span class="hxn">6</span><span class="hxt">ראיות ר"ת</span></summary><div class="hxb"><ul><li><b>יומא (ג, י):</b> הילני עשתה נברשת של זהב על פתח ההיכל. <b>גמרא (לז ע"ב):</b> כשהחמה זורחת ניצוצות יוצאין ממנה, והכל יודעין שהגיע זמן ק"ש.</li><li><b>ר"ת:</b> זמן ק"ש – <b>אחר הנץ החמה</b>; הוותיקין מקדימים שלא כדין, כדי לסמוך גאולה לתפילה.</li><li><b>ר"י:</b> הזמן מ"משיכיר" עד ג' שעות; הנברשת – לוותיקין.</li></ul></div></details>
+<details><summary><span class="hxn">7</span><span class="hxt">האם ה"תרתי דסתרי" של הרא"ש הוא מעלות השחר עד 'משיכיר', או עד הנץ החמה?</span></summary><div class="hxb"><ul><li><b>מנחת כהן:</b> "משיכיר" – נקודת מעבר: ערבית לפניו, שחרית מיד אחריו – אין סתירה.</li><li><b>קיצור פסקי הרא"ש (טור):</b> לא יקרא שתיהן מיד אחר עלות השחר.</li><li><b>אליה רבה (נח, ט):</b> מעלות עד הנץ – זמן אחד; "משיכיר" אינו נקודת מעבר בין לילה ליום (מתחבר לר"ת).</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s4" data-n="4" hidden>
+    <header class="ah"><p class="kick">זמני התפילות · יחידה 4</p><h1>זמני התפילות: זמן תפילת שחרית</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/4-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/4-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> זמני שחרית נגזרים מ<b>תמיד של שחר</b>. <b>סוף הזמן:</b> חכמים – חצות, ר' יהודה – ארבע שעות, והלכה כר"י (עדות שהתמיד קרב עד ד' שעות). ומה אחר כך? "<b>שכר תפילה בזמנה – לית ליה; שכר תפילה – אית ליה</b>" – ושלוש שיטות (רי"ף, רמב"ם, מאירי). <b>תחילת הזמן:</b> ותיקין – עם הנץ; ובדיעבד – מעלות השחר (כ"כל מצוות היום" במגילה) או מהאיר פני המזרח (כתמיד)?</div>
+
+<h2>⏳ א. סוף זמן שחרית</h2>
+<ul>
+<li>📜 <b>ברכות (ד, א):</b> תפילת השחר עד <b>חצות</b>; ר' יהודה – עד <b>ארבע שעות</b>. <b>גמרא (כו ע"ב):</b> תלוי בזמן התמיד.</li>
+<li>📜 <b>עדויות (ו, א):</b> התמיד קרב בארבע שעות ⇐ <b>רב כהנא (כז ע"א):</b> הלכה כר' יהודה.</li>
+<li>📜 <b>ברכות (כו ע"א):</b> טעה והתפלל אחר הזמן – שכר תפילה בזמנה אין לו, שכר תפילה יש לו.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>עד ד' שעות</th><th>ד' – חצות</th><th>חצות – מנחה</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 רי"ף; פרי חדש</td><td data-l="עד ד'">בזמנה</td><td data-l="ד'–חצות" colspan="2">טעה – מתפלל שחרית עד מנחה; משהגיעה מנחה – שתיים כתשלומין. <b>הזיד</b> – אינו משלים</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם; שו"ע ורמ"א</td><td data-l="עד ד'">שכר תפילה כתקנת חכמים</td><td data-l="ד'–חצות">שכר תפילה (כתקנת אבות/תורה)</td><td data-l="חצות–מנחה">רק תשלומין</td></tr>
+<tr><td data-l="שיטה">📗 מאירי</td><td data-l="עד ד'">לכתחילה</td><td data-l="ד'–חצות" colspan="2">בדיעבד – עד שעת המנחה</td></tr>
+</tbody>
+</table>
+<div class="note">⚖️ <b>פמ"ג:</b> הזיד ולא התפלל עד ד' – יתפלל ויתנה: אם הלכה כפרי חדש – תהא נדבה.</div>
+
+<h2>🌄 ב. תחילת זמן שחרית</h2>
+<ul>
+<li>☀️ <b>ותיקין</b> – עם הנץ החמה (ברכות ט ע"ב, כו ע"א).</li>
+<li>🚢 <b>ברכות (ל ע"א):</b> המשכים לצאת לדרך – מתפלל לפני זמן ק"ש (לפני "משיכיר") בעמידה, או בדרך בסמיכת גאולה לתפילה – מחלוקת ⇐ אפשר להתפלל לפני "משיכיר".</li>
+<li>📜 <b>מגילה (ב, ד–ו):</b> כל מצוות היום – מהנץ; בדיעבד <b>מעלות השחר</b>.</li>
+<li>📜 <b>תמיד (ג, ב), יומא (ג, א):</b> שוחטים את התמיד כש<b>האיר פני כל המזרח</b>.</li>
+</ul>
+<div class="note">❓ (א) מי שאינו יכול לכוון להנץ – עדיף אחרי ההנץ (כמגילה) או שאין עדיפות (כתמיד)? (ב) בשעת הדחק – מעלות השחר (מגילה) או מהאיר המזרח (תמיד)?</div>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>היסוד</th><th>סדר העדיפויות</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 תוספות (לבוש, מג"א)</td><td data-l="יסוד">זמני היום</td><td data-l="סדר">ותיקין ← הנץ–ד' שעות ← משיכיר–הנץ ← עלות השחר–משיכיר</td></tr>
+<tr><td data-l="שיטה">📗 רבנו ירוחם, ב"ח (גר"א); רא"ש</td><td data-l="יסוד">זמני התמיד</td><td data-l="סדר">ותיקין ← משיכיר–ד' שעות ← מהאיר פני המזרח</td></tr>
+<tr><td data-l="שיטה">📗 פרי חדש</td><td data-l="יסוד">התמיד – ובדיעבד גם כמגילה</td><td data-l="סדר">ותיקין ← משיכיר–ד' ← האיר המזרח–משיכיר ← עלות השחר–האיר המזרח</td></tr>
+</tbody>
+</table>
+<ul>
+<li>⚖️ <b>שו"ע (פט, א):</b> התפלל "משעלה עמוד השחר <b>והאיר פני המזרח</b>" – יצא. <b>מג"א:</b> משעלה עמוד השחר (ההמתנה לאור – רק משום טעות). ראו בהרחבות.</li>
+</ul>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>⏳ שחרית עד ד' שעות; עד חצות – שכר תפילה (רמב"ם, שו"ע).</li>
+<li>📉 אחרי חצות – רק תשלומין (רמב"ם); רי"ף – עד מנחה, ולא למזיד.</li>
+<li>☀️ לכתחילה – ותיקין; בדיעבד – מהאיר פני המזרח (שו"ע) או מעלות השחר (מג"א).</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: זמני תפילות מנחה וערבית.</p>
+
+<section class="hx" aria-labelledby="hx4"><div class="hx-head"><h2 id="hx4">📚 הרחבות <small>(4 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 4, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">ביאורי האחרונים להבדל בסדר המשנה בין קריאת שמע והתפילות</span></summary><div class="hxb"><ul><li>ק"ש – פותחים בערבית ("בשכבך" קודם); תפילות – שחרית, מנחה, ערבית (אבות, תמידים).</li><li><b>פני יהושע:</b> בק"ש – לפי הפסוק; ובתפילות – ערבית <b>רשות</b>, ומתחילים בחובה.</li><li><b>צל"ח:</b> אף שבבריאת העולם ערב קודם לבוקר, התפילות נקבעו כסדר התמידים ואבות.</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">העמקה במאירי – "ולוואי שיתפלל אדם כל היום כולו"</span></summary><div class="hxb"><ul><li><b>רמב"ם (ג, א):</b> "כשם שתפילה מצווה מן התורה, כך מצווה מדבריהם להתפלל אותה בזמנה".</li><li><b>דברי ירמיהו (הרב ירמיהו לעוו):</b> לרמב"ם מובן – תפילה דאורייתא קיימת תמיד; אחר הזמן מקיים את מצוות התורה ולא את תקנת חכמים ⇐ שכר תפילה.</li><li><b>ולרמב"ן (תפילה דרבנן):</b> "הלוואי שיתפלל כל היום" – יש שכר <b>תפילת רשות</b>, פנייה מצוותית לקב"ה.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">איזו היא דרך נכונה להתפלל ותיקין?</span></summary><div class="hxb"><ul><li><b>ברכות (ט ע"ב):</b> משיכיר בין זאב לכלב... אביי: הלכה כאחרים – לתפילין; לק"ש – כוותיקין.</li><li><b>יומא (לז ע"ב):</b> הנברשת – "שאר עמא דבירושלים" קראו עם ההנץ. למה לא קודם, הרי זו מצווה מן המובחר?</li><li><b>ר"י:</b> הזמן משיכיר; הוותיקין קוראים מעט לפני ההנץ ומתפללים עם השמש; מי שאינו יודע לכוון – לא יתפלל לפני ההנץ. <b>רמב"ם (ק"ש א, יא):</b> להתחיל כדי שיגמור ויברך עם ההנץ.</li><li><b>ר"ת:</b> הזמן לכתחילה – אחר ההנץ; הוותיקין הקדימו <b>שלא כדין</b>, לסמוך גאולה לתפילה.</li><li><b>ר"ח:</b> הוותיקין <b>קוראים</b> ("גומרין") עם ההנץ, ומתפללים דקות אחר כך.</li><li><b>שו"ע (נח, א):</b> כר"י – מעט קודם ההנץ, ומתפללים עם ההנץ.</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">האם ניתן לפרש שזמן קרבן התמיד הוא מעלות השחר? או שהמשנה במגילה מתכוונת לזמן הארת המזרח?</span></summary><div class="hxb"><ul><li><b>מגילה (ב, ד):</b> כל היום כשר – מעלות השחר. <b>יומא (ג, א):</b> "צאו וראו... האיר פני כל המזרח"; "למה הוצרכו לכך?" – פעם טעו.</li><li><b>רש"י:</b> השאלה על <b>אופן הבירור</b> (לעלות לגג). <b>מאירי:</b> למה להמתין לאור עד חברון? ⇐ מעיקר הדין אפשר מוקדם, ודחו מחשש טעות.</li><li><b>רא"ש:</b> מ"משעלה ברק השחר והאיר פני המזרח", כתמיד. <b>שו"ע (פט, א)</b> – כך.</li><li><b>מג"א:</b> מדינא מעלות השחר כשר לתמיד, ורק משום טעות המתינו ⇐ מעלות השחר יצא.</li><li><b>מטה יהודה:</b> תמוה – רמב"ם: זמן התמיד מעלות השחר, והוא <b>הוא</b> הארת המזרח – אין שני זמנים.</li><li><b>מנחת כהן (מבוא השמש ב):</b> היום מתחיל כשיש אור ⇐ הארת המזרח = עלות השחר.</li><li><b>אליה רבה:</b> יש שני זמנים, ומדינא צריך האיר פני המזרח – והתפילה כמותו.</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s5" data-n="5" hidden>
+    <header class="ah"><p class="kick">זמני התפילות · יחידה 5</p><h1>זמני תפילות מנחה וערבית</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/5-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/5-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> מנחה כנגד <b>תמיד של בין הערביים</b>. <b>תחילתה</b> – חצות, ובפועל חצי שעה אחריה (למה?). <b>מנחה גדולה או קטנה</b> – "זריזין מקדימין" (רי"ף, רא"ש) או כסדר המקדש (רמב"ם, שו"ע)? <b>סופה</b> – פלג המנחה (ר' יהודה) או "הערב" (חכמים), ו"<b>דעבד כמר עבד</b>": האם אפשר להתפלל מנחה וערבית באותו פרק זמן? ולבסוף – מהו "<b>ערב</b>": שקיעה או צאת הכוכבים?</div>
+
+<h2>🕛 א. תחילת זמן מנחה</h2>
+<ul>
+<li>📜 <b>ברכות (כו ע"ב):</b> כתמיד – מ<b>חצי שעה אחרי חצות</b>. <b>פסחים (נח ע"א):</b> משינטו צללי ערב.</li>
+<li>📜 <b>יומא (כח ע"ב):</b> למה לא בחצות, משהכתלים משחירים? – אי אפשר לכוון.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>למה ממתינים חצי שעה?</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 ר"ת</td><td data-l="למה">הרואים יחשבו ששחטו לפני חצות – צריך שיהיה <b>ניכר</b>; הזמן עצמו – חצות</td></tr>
+<tr><td data-l="שיטה">📗 רשב"ם</td><td data-l="למה">קשה לנו לזהות את הרגע; מדינא – חצות</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם</td><td data-l="למה">הזמן – כשמזהים את נטיית הצל: (א) זו ההגדרה של "בין הערביים"; או (ב) כר"ת</td></tr>
+</tbody>
+</table>
+<ul>
+<li>📗 <b>רי"ף, מג"א:</b> מעיקר הדין מחצות, בפועל ממתינים. <b>פרי חדש:</b> כך אין רגע ביום בלי תפילה (שחרית עד חצות) – ומתלבט אם לסמוך בשעת הדחק.</li>
+<li>📕 <b>שו"ע, ברכי יוסף:</b> לפני חצות וחצי – <b>לא יצא</b>. <b>מ"ב, כף החיים:</b> לא לכתחילה, אבל טעה – יצא.</li>
+</ul>
+
+<h2>☀️ ב. מנחה גדולה או קטנה?</h2>
+<ul>
+<li>📜 <b>פסחים (ה, א):</b> התמיד – בט' שעות ומחצה; בערב פסח – בו' ומחצה. <b>ברכות (כו ע"ב):</b> מנחה גדולה ו' ומחצה, קטנה ט' ומחצה.</li>
+<li>📕 <b>רש"י (פסחים נח):</b> ראוי להקדים (זריזין), אבל דחו – כי אחרי התמיד אין מקריבים קרבנות.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>מה עדיף</th><th>טעם</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 רי"ף, רא"ש; טור</td><td data-l="עדיף"><b>מנחה גדולה</b></td><td data-l="טעם">שיקול הקרבנות לא שייך; טור – מנחה עלולה להתפספס באמצע היום</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם; שו"ע</td><td data-l="עדיף"><b>מנחה קטנה</b></td><td data-l="טעם">כסדר המקדש. (מנהג הישיבות – כדי לא לפגוע בסדר הלימוד)</td></tr>
+<tr><td data-l="שיטה">📗 ר"ח (מהירושלמי)</td><td data-l="עדיף">סמוך לשקיעה</td><td data-l="טעם">הוקשה לקטורת; דמדומי חמה</td></tr>
+</tbody>
+</table>
+
+<h2>🌆 ג. סוף מנחה ותחילת ערבית – "דעבד כמר עבד"</h2>
+<ul>
+<li>📜 <b>ברכות (ד, א):</b> מנחה עד הערב; ר' יהודה – עד <b>פלג המנחה</b>. <b>רב חסדא (כז ע"א):</b> פסקנו כר"י בשחרית – אולי גם כאן? מעשים לכאן ולכאן ⇐ "<b>דעבד כמר עבד, ודעבד כמר עבד</b>".</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>משמעות "דעבד כמר"</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 ר"ת (ברשב"א), שטמ"ק; ברמב"ם – בערבית</td><td data-l="משמעות">אין הקפדה – אפשר מנחה וערבית בין פלג לשקיעה (מג"א: בדיעבד אפילו מנחה אחרי ערבית!)</td></tr>
+<tr><td data-l="שיטה">📗 רא"ש בשם הגאונים, כס"מ; ראבי"ה</td><td data-l="משמעות">לבחור שיטה אחת <b>לתמיד</b> – לא יום כך ויום כך; בשעת הדחק – לסמוך על השנייה</td></tr>
+<tr><td data-l="שיטה">📗 מאירי (ותר"י נוטה)</td><td data-l="משמעות">ערבית מגדירה את <b>היום הבא</b> – אי אפשר שאותו זמן יהיה גם יום וגם לילה; מיום ליום אפשר לשנות (תר"י – עקבי לכל ימיו)</td></tr>
+</tbody>
+</table>
+<div class="note">⚖️ <b>שו"ע ורמ"א:</b> לקבוע כשיטה אחת לכל ימיו (כרא"ש); רמ"א – בדיעבד או בשעת הדחק יוצא בשנייה. <b>מ"ב:</b> כלומר ביום מסוים כשיטה השנייה – לא סתירה בתוך אותו יום; אבל אם תתבטל תפילת הציבור – סומכים על ר"ת והרמב"ם.<br>🕯️ <b>שערי תשובה:</b> האר"י והזוהר – ערבית לפני השקיעה, על סמך ר"ת. <b>ערב שבת:</b> נוהגים כר"י – בה"ג: להוסיף מחול על הקודש; מג"א: בערב שבת שרפו את האברים לפני השקיעה.</div>
+
+<h2>🌌 ד. "עד הערב" – שקיעה או צאת הכוכבים?</h2>
+<ul>
+<li>📕 <b>רש"י:</b> "חשכה". <b>תר"י:</b> צאת הכוכבים... (המחלוקת תלויה: האם מותר לזרוק דם התמיד עד צאה"כ – שאג"א מחזק את רש"י; והאם מנחה כנגד זריקת הדם או ההקרבה – פני יהושע).</li>
+</ul>
+<table class="stack">
+<thead><tr><th>פוסק</th><th>מנחה אחרי השקיעה</th></tr></thead>
+<tbody>
+<tr><td data-l="פוסק">📗 רמ"א, שאגת אריה</td><td data-l="מנחה">עד צאת הכוכבים</td></tr>
+<tr><td data-l="פוסק">📕 ערוה"ש, מ"ב, גרשז"א</td><td data-l="מנחה">לפני השקיעה – גרשז"א: גם במחיר המניין</td></tr>
+<tr><td data-l="פוסק">📗 אור לציון, שבט הלוי, הרב עובדיה</td><td data-l="מנחה">לצורך מניין – לסמוך על הרמ"א</td></tr>
+<tr><td data-l="פוסק">📕 במראה הבזק (ח, א)</td><td data-l="מנחה">לא אחרי השקיעה – ערבית פעמיים (תשלומין)</td></tr>
+</tbody>
+</table>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>🕛 מנחה – מחצות וחצי (שו"ע); מ"ב – טעה מחצות, יצא.</li>
+<li>☀️ שו"ע כרמב"ם – עדיף מנחה קטנה.</li>
+<li>🌆 בין פלג לשקיעה – לבחור שיטה אחת; לצורך ציבור – לסמוך על ר"ת.</li>
+<li>🌌 מנחה אחרי השקיעה – מחלוקת; רוב הפוסקים מחמירים.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: סמיכת גאולה לתפילה.</p>
+
+<section class="hx" aria-labelledby="hx5"><div class="hx-head"><h2 id="hx5">📚 הרחבות <small>(5 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 5, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">שיטת רש"י</span></summary><div class="hxb"><ul><li><b>רש"י (פסחים צג ע"ב):</b> אף שנשחט בו' ומחצה, זמנו מן התורה מתחילת שבע, משהחמה נוטה ומשחירי כותלי – כרשב"ם.</li><li><b>רש"י (פסחים נח ע"א):</b> "מדאורייתא כל שש שעות אחרונות כשרות... מחצי שבע ואילך" – לכאורה סותר: מתחילת שבע או מחציה?</li><li>הדף מודה: "לא זכינו לעמוד על רוחב דעתו" – תשבי יתרץ.</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">ביאור השאגת אריה לשאלתו של רב חסדא</span></summary><div class="hxb"><ul><li>❓ למה להניח שאם הלכה כר"י בשחרית – גם במנחה?</li><li><b>שאגת אריה (יז):</b> בבוקר פסקנו כר"י על סמך העדות שעשו "<b>כל העשיות</b>" (שחיטה והכנה) עד ד' שעות, אף שזריקת הדם מאוחרת יותר.</li><li>⇐ אותו היגיון במנחה: זמנה כנגד העשייה – עד פלג המנחה, אף שהדם נזרק אחר כך.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">האם וכיצד ניתן להתפלל ערבית של מוצאי שבת בשבת?</span></summary><div class="hxb"><ul><li><b>ברכות (כז ע"ב):</b> ר' יאשיה מתפלל של מוצ"ש בשבת, ואף מבדיל על הכוס.</li><li><b>רמב"ם (ג, ז):</b> מתפלל ערבית של ליל שבת בערב שבת, ושל מוצ"ש בשבת – ערבית רשות.</li><li><b>תוספות:</b> (א) רק כשיש <b>צורך מצווה</b> (ללכת למול ולא יהיה לו יין); (ב) גם אחרי הבדלה זו – אסור במלאכה.</li><li><b>שו"ע (רצג, א):</b> מאחרין ערבית כדי להוסיף מחול על הקודש. ❓ מה הקשר? <b>פמ"ג:</b> "דלא ליהוי שבת כמשאוי עליו".</li><li><b>שו"ע (רצג, ג):</b> אנוס לדבר מצווה – מתפלל מפלג ומבדיל, ואסור במלאכה. <b>מהרש"ל:</b> נוהגים שלא – תמוה לרבים לעשות שבת חול, ושמא יקלו במלאכה.</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">חידוד דברי הפני יהושע</span></summary><div class="hxb"><ul><li><b>פני יהושע (כו ע"ב):</b> לחכמים – "תמיד קרב והולך עד הערב" כולל כל מה ששייך לתמיד: הקטרה, מנחתו ונסכו ⇐ זמן המנחה מקביל לכל אלה, לא רק לזריקה.</li></ul></div></details>
+<details><summary><span class="hxn">5</span><span class="hxt">תשובת במראה הבזק – האם מותר להתפלל מנחה אחרי השקיעה? והעמקה בהגדרת זמני היום</span></summary><div class="hxb"><ul><li><b>פסק (ח, א):</b> מחלוקת (יש מתירים בדיעבד עד כ-13.5 דקות אחרי השקיעה); למעשה – <b>לא</b> אחרי השקיעה; יתפלל ערבית פעמיים.</li><li><b>"עד הערב":</b> רמב"ם, גאונים – שקיעה; מנהיג, שבלי הלקט – צאה"כ; רמ"א (רלג, א) – עד צאה"כ.</li><li><b>תלוי בספירת השעות:</b> סוף י"ב שעות = "הערב" לחכמים ⇐ שעות מהזריחה עד השקיעה (רמב"ם) או מעלות השחר עד צאה"כ (תוספות, רמב"ן, תרומת הדשן). כך מנחת כהן, פרי חדש, שעה"צ.</li><li><b>לבוש, גר"א:</b> לפי התוכנים – רק מהנץ לשקיעה היום והלילה שווים בתקופות ⇐ שעות זמניות מהזריחה לשקיעה; תה"ד – "טעות גמורה".</li><li><b>פרי חדש, ר' יחיאל מיכל שלזינגר:</b> גם אם ידעו – לדיני תורה היום מעלות לצאה"כ, ולכן מחלקים כך.</li><li><b>מ"ב (רלג, יד):</b> לכתחילה לגמור לפני השקיעה.</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s6" data-n="6" hidden>
+    <header class="ah"><p class="kick">סמיכת גאולה לתפילה · יחידה 6</p><h1>סמיכת גאולה לתפילה</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/6-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/6-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> "<b>תכף לגאולה תפילה</b>" – מה מעצימה הסמיכה: את <b>ברכת הגאולה</b> (כברכה שנותנת משמעות לנטילה) או את <b>התפילה</b> (כסמיכה שנותנת משמעות לשחיטה)? משל "<b>הדופק על דלתו של מלך</b>" ושלושה כיוונים בראשונים. אחר כך: <b>ערבית</b> – "השכיבנו" כ"<b>גאולה אריכתא</b>", "יראו עינינו", ורב עמרם: ערבית רשות ⇐ סדר בלי צמידות. ונפקא מינות: "אמן" אחרי גאל ישראל, תפילה בציבור מול סמיכה, ו<b>שבת</b>.</div>
+
+<h2>🚪 א. משמעות הסמיכה</h2>
+<ul>
+<li>📜 <b>ירושלמי (ברכות א, א):</b> שלוש תכיפות – תכף לסמיכה שחיטה, תכף לנטילת ידיים ברכה, <b>תכף לגאולה תפילה</b>; מי שתוכף – השטן אינו מקטרג. מקור: "יהיו לרצון אמרי פי" סמוך ל"יענך ה' ביום צרה".</li>
+<li>❓ <b>שני מודלים:</b> <b>קרבן</b> – הסמיכה מקנה לשחיטה משמעות ⇐ הגאולה נותנת משמעות לתפילה. <b>נטילה</b> – הברכה הופכת את הנטילה למצווה ⇐ התפילה משלימה את הזכרת הגאולה.</li>
+<li>🚪 <b>משל ר' אמי:</b> דפק על דלת המלך, והמלך יצא – ואינו שם. (א) הדפיקה יוצרת את המפגש – העיקר; (ב) הדפיקה רק מכינה – העיקר התפילה.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>ראשון</th><th>למה הסומך – בן העולם הבא?</th><th>מה מתעצם</th></tr></thead>
+<tbody>
+<tr><td data-l="ראשון">📗 רבנו יונה (א)</td><td data-l="למה">בגאולה קיבלנו עול מצוות – נהיינו <b>עבדיו</b>, ומיד עובדים אותו (ק"ש ← יציאת מצרים ← תפילה)</td><td data-l="מתעצם">הגאולה</td></tr>
+<tr><td data-l="ראשון">📗 רבנו יונה (ב)</td><td data-l="למה"><b>ביטחון</b> – האמונה בגאולה נבחנת בכך שאנו באמת מבקשים ממנו</td><td data-l="מתעצם">הגאולה</td></tr>
+<tr><td data-l="ראשון">📕 רש"י</td><td data-l="למה">מקרב את הקב"ה בשבחי יציאת מצרים, ובעודו קרוב – מבקש</td><td data-l="מתעצם">התפילה</td></tr>
+<tr><td data-l="ראשון">📗 ר' יהונתן מלוניל</td><td data-l="למה">הסומך – ודאי מתכוון, ומודה שיש לו אלוה יודע מצפונו</td><td data-l="מתעצם">התפילה (הכנת האדם)</td></tr>
+</tbody>
+</table>
+<div class="note">📗 <b>תוספות (ט ע"ב):</b> הסמיכה אינה רק צמידות "גאל ישראל" לעמידה – אלא כל המהלך: ק"ש בזמן שמאפשר לסיים ולעמוד בהנץ (כרבנו יונה א).</div>
+
+<h2>🌙 ב. סמיכה בערבית</h2>
+<ul>
+<li>📜 <b>ברכות (ד ע"ב):</b> <b>ר' יוחנן</b> – בן העוה"ב הסומך גאולה לתפילה <b>של ערבית</b>; <b>ריב"ל</b> – תפילות באמצע (ק"ש פותחת וחותמת את היום). שני טעמים: גאולה בלילה – שלמה? ו"בשכבך ובקומך" – היקש.</li>
+<li>📜 "השכיבנו" – אינה הפסק: "<b>כגאולה אריכתא דמיא</b>". <b>רש"י:</b> וכ"ש בשחרית.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>ביאור</th><th>מהו "גאולה אריכתא"</th><th>תוצאה</th></tr></thead>
+<tbody>
+<tr><td data-l="ביאור">מאירי (א); תוספות (א)</td><td data-l="מהו">חז"ל תיקנו – לכן אינה הפסק</td><td data-l="תוצאה">אין הפסק – אבל גם אין רצף</td></tr>
+<tr><td data-l="ביאור">מאירי (ב)</td><td data-l="מהו">מזכירה גאולה ("והסר מעלינו") – המשך הביטחון</td><td data-l="תוצאה">רצף ממש</td></tr>
+<tr><td data-l="ביאור">תלמידי ר' יונה</td><td data-l="מהו">השלמת גאולת הלילה – בליל המכות התפללו "שלא יתן המשחית"</td><td data-l="תוצאה">חלק מברכת הגאולה</td></tr>
+</tbody>
+</table>
+<ul>
+<li>📗 <b>"יראו עינינו":</b> <b>תוספות</b> – (א) חכמים תיקנו ⇐ גאולה אריכתא; (ב) י"ח אזכרות – תמצית תפילה ⇐ סמיכה לתפילה.</li>
+<li>📕 <b>רב עמרם גאון:</b> מכך שתיקנו – <b>אין צורך</b> לסמוך גאולה לתפילה בערבית, כי ערבית <b>רשות</b> ⇐ הסמיכה היא דין <b>בתפילה</b>.</li>
+<li>💡 <b>צל"ח, הגרי"ד:</b> שתי שאלות נפרדות – (א) סדר: ק"ש ואחר כך תפילה – פסקנו כר' יוחנן; (ב) צמידות – לא בערבית. ⇐ בערבית <b>סדר</b> בלי <b>צמידות</b>.</li>
+<li>📗 <b>רשב"א (א, רצג):</b> הכרזת "יעלה ויבוא" בין השכיבנו לעמידה מותרת – צורך התפילה, וערבית רשות. <b>רמ"א (ד"מ):</b> לכאורה גם בשחרית – אבל חוזר בו; <b>שו"ע (רלו, ב):</b> בערבית לא לספר, ובשחרית אין להכריז "משיב הרוח".</li>
+</ul>
+
+<h2>⚖️ ג. נפקא מינות</h2>
+<table class="stack">
+<thead><tr><th>שאלה</th><th>הדין</th></tr></thead>
+<tbody>
+<tr><td data-l="שאלה">🙏 "אמן" אחרי "גאל ישראל" בשחרית</td><td data-l="הדין"><b>טור:</b> עונים (אישור הברכה). <b>ב"י (זוהר):</b> לא עונים – לא להפסיק. <b>רמ"א:</b> מנהגנו לענות</td></tr>
+<tr><td data-l="שאלה">⏰ איחר – ציבור עומד לעמידה</td><td data-l="הדין"><b>רשב"א, שו"ע:</b> שחרית – סומך גאולה לתפילה (קיא, ג); ערבית – מתפלל עם הציבור (רלו, ג)</td></tr>
+<tr><td data-l="שאלה">🕯️ שבת</td><td data-l="הדין"><b>ר"ת (אור זרוע):</b> לא "יום צרה" – אין צורך. <b>ב"י:</b> הפסוק אסמכתא, ותפילת שבת במקום חול. <b>שאג"א:</b> לר"ת – אין בקשות בשבת; אבל העיקר כב"י. <b>רמ"א:</b> טוב להחמיר, אלא במקום צורך. <b>רע"א:</b> בשבת – יתפלל עם הציבור. <b>בה"ל:</b> מקל באמן יהא שמיה רבה</td></tr>
+</tbody>
+</table>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>🚪 רבנו יונה – הסמיכה מעצימה את הגאולה; רש"י ור"י מלוניל – את התפילה.</li>
+<li>🌙 השכיבנו – גאולה אריכתא; בערבית – סדר בלי צמידות (רב עמרם).</li>
+<li>⏰ איחר: שחרית – סמיכה; ערבית ושבת – עם הציבור.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: סמיכת גאולה לתפילה בתפילת ערבית מוקדמת.</p>
+
+<section class="hx" aria-labelledby="hx6"><div class="hx-head"><h2 id="hx6">📚 הרחבות <small>(3 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 6, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">האם מסמיכים את הגאולה לתפילה, או את התפילה לגאולה?</span></summary><div class="hxb"><ul><li><b>ירושלמי:</b> "תכף לגאולה תפילה" – מגיעים לגאולה ומיד מתפללים. <b>בבלי:</b> "הסומך גאולה לתפילה" – לתפילה זמן קבוע, ומקרבים אליה את הגאולה.</li><li><b>רמב"ם:</b> ק"ש – להתחיל לפני ההנץ כדי שיסיים ויברך <b>עם ההנץ</b> (ק"ש א, יא); ותפילה – עם ההנץ (תפילה ג, א) ⇐ התפילה קבועה, והגאולה נסמכת אליה – כבבלי.</li><li><b>צל"ח</b> בשם ר' אלעזר מבראד – דקדק בלשון זו.</li><li>אולי מחלוקת: בבלי – התפילה היציבה; ירושלמי – הגאולה, ואליה סומכים את התפילה.</li><li><b>שלוש גאולות:</b> הודאה על העבר ("גאל ישראל"); יומיומית ("השכיבנו"; <b>רש"י מגילה יז ע"ב</b> – "גואל ישראל" בעמידה = מן הצרות התמידיות); העתידית (קיבוץ, ירושלים, צמח דוד).</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">ברכת "יראו עינינו"</span></summary><div class="hxb"><ul><li><b>טעמים (תוספות):</b> (א) שהמאחרים יסיימו ולא ילכו לבד – <b>מרדכי:</b> בתי הכנסת היו בשדה, מפני המזיקים; (ב) י"ח אזכרות. <b>שבלי הלקט (רש"י):</b> ערבית רשות – תיקנו כנגד התפילה; <b>אורחות חיים</b> – להקל, שלא יתאחרו.</li><li><b>הפסק?</b> מרדכי – שתיקנו ⇐ גאולה אריכתא. <b>ראב"ן</b> – יש בה מעין גאולה ("והסר מעלינו").</li><li><b>המתנגדים:</b> ר"ת – בירושלים אין אומרים; <b>ר"י אבן גיאת (אבודרהם)</b> – לסמוך גאולה לתפילה; <b>רשב"א, רמב"ן (שטמ"ק)</b> – גדולים נמנעו; <b>רשב"ם (המנהיג)</b> – "שתיים לפניה ושתיים לאחריה", לא להוסיף; <b>תשובת רש"י</b> – ברכה שאינה בתלמוד – לבטלה.</li><li><b>פשרות:</b> רשב"ש (רנה). <b>גר"א (מעשה רב סז):</b> הוא לא אמר כלל, וציבורו – רק מי שצריך לדלג כדי לעמוד עם הציבור.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">דברי הזוהר על סמיכת גאולה לתפילה</span></summary><div class="hxb"><ul><li><b>זוהר (חיי שרה קלב ע"ב):</b> בתפילה אנו מבקשים לעמוד לפני המלך העליון, והוא יורד לקבלנו – איך מגשרים על הפער?</li><li>הזכרת הגאולה – שאנו חשובים בעיניו ושנהיינו עבדיו – יוצרת את החיבור; צריך לתפוס את הרגע ולהמשיך מיד לתפילה.</li><li>מקביל למשל הדפיקה על דלת המלך שבירושלמי.</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s7" data-n="7" hidden>
+    <header class="ah"><p class="kick">סמיכת גאולה לתפילה · יחידה 7</p><h1>סמיכת גאולה לתפילה בערבית</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/7-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> יחידה 5: אפשר להתפלל ערבית מ<b>פלג המנחה</b> (ר' יהודה) – לפני זמן ק"ש. יחידה 6: חובה <b>לסמוך גאולה לתפילה</b>. איך שניהם יחד? <b>ראב"ד</b> על הרמב"ם: "והלא צריך לסמוך גאולה לתפילה!" שלוש שאלות: (א) האם יוצאים ק"ש לפני צאת הכוכבים? (ב) אם לא – האם לברך את ברכותיה עכשיו? (ג) האם קריאת שלוש הפרשיות עכשיו פוטרת מתקנת חז"ל, ובלילה די בפחות? ושש שיטות בראשונים, ושלוש דרכים ברמב"ם.</div>
+
+<h2>⚔️ א. הקושיה</h2>
+<ul>
+<li>📘 <b>רמב"ם (ג, ז):</b> מתפלל ערבית של ליל שבת בערב שבת לפני השקיעה – "ובלבד שיקרא ק"ש בזמנה". אבל <b>(ז, יח):</b> בערבית סומך גאולה לתפילה.</li>
+<li>📕 <b>ראב"ד:</b> "אין ראוי לעשות כן אלא לצורך שעה, והלא צריך לסמוך גאולה לתפלה!"</li>
+<li>📗 <b>כסף משנה, טורי אבן (ר' מנוח):</b> אין כאן מחלוקת – הרמב"ם רק מגדיר מתי <b>יוצא</b>; לכתחילה – בשעת הדחק בלבד.</li>
+<li>📜 <b>ירושלמי:</b> קוראים ק"ש לפני ערבית מוקדמת רק כדי לעמוד לתפילה מתוך דברי תורה.</li>
+</ul>
+
+<h2>📋 ב. שיטות הראשונים – המתפלל לפני צאת הכוכבים</h2>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>מבעוד יום</th><th>אחרי צאת הכוכבים</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה" colspan="3"><b>1. אין יוצאים ק"ש לפני צאת הכוכבים</b></td></tr>
+<tr><td data-l="שיטה">📗 גאונים</td><td data-l="מבעוד יום">עמידה עם הציבור בלבד</td><td data-l="אחרי">ק"ש בברכותיה (אין לברך כשאינו יוצא)</td></tr>
+<tr><td data-l="שיטה">📕 רש"י</td><td data-l="מבעוד יום">ק"ש בברכותיה ותפילה – תקנת חז"ל</td><td data-l="אחרי">ק"ש <b>שעל המיטה</b> – די בפרשה מן התורה</td></tr>
+<tr><td data-l="שיטה">📗 תלמידי ר' יונה</td><td data-l="מבעוד יום">ק"ש בברכותיה ותפילה</td><td data-l="אחרי">ק"ש <b>במלואה</b> לפני שיאכל</td></tr>
+<tr><td data-l="שיטה">📗 הצעת הגאונים (חומרה)</td><td data-l="מבעוד יום">ברכות בלי שם ומלכות; עמידה כנדבה</td><td data-l="אחרי">ערבית כסדרה ביחיד</td></tr>
+<tr><td data-l="שיטה" colspan="3"><b>2. יוצאים ק"ש לפני השקיעה</b> – אין צורך לחזור</td></tr>
+<tr><td data-l="שיטה">📗 ר"ת</td><td data-l="מבעוד יום" colspan="2">לר' יהודה – לעניין תפילה היום הבא מתחיל מפלג המנחה</td></tr>
+<tr><td data-l="שיטה">📗 רא"ש</td><td data-l="מבעוד יום" colspan="2">סומכים על התנאים שזמן ק"ש קודם לצאת הכוכבים</td></tr>
+</tbody>
+</table>
+<div class="note">⚖️ <b>שו"ע (רלה, א):</b> כתר"י – קורא עם הציבור ק"ש וברכותיה ומתפלל, ובזמן – ק"ש בלא ברכות. לא יחזור ויתפלל בלילה, אלא אם רגיל בפרישות וחסידות – שלא ייראה כיוהרא.</div>
+
+<h2>🔍 ג. שלוש דרכים ברמב"ם</h2>
+<table class="stack">
+<thead><tr><th>דרך</th><th>תשובה לראב"ד</th></tr></thead>
+<tbody>
+<tr><td data-l="דרך">📗 כסף משנה, טורי אבן</td><td data-l="תשובה">צודק – יש ויתור; זו אפשרות לשעת הדחק (וכגאונים – הראב"ד כנראה כמותם)</td></tr>
+<tr><td data-l="דרך">📕 כרש"י ותר"י</td><td data-l="תשובה">אין ויתור – מקדימים את "גאל ישראל" וסומכים, וק"ש אחר כך. מסתבר: "ובלבד שיקרא ק"ש <b>בזמנה</b>" – ולא "בברכותיה"</td></tr>
+<tr><td data-l="דרך">📗 קהלת יעקב</td><td data-l="תשובה">חובת הסמיכה – רק כששתיהן מוטלות עליו; לפני זמן הגאולה – אין דין סמיכה (כמשל הדפיקה: לא דופקים לפני הזמן). שאג"א (ג) דן ודוחה</td></tr>
+</tbody>
+</table>
+
+<h2>📖 ד. ברכות ק"ש בלי ק"ש?</h2>
+<ul>
+<li>❓ לשיטת רש"י ותר"י (ושו"ע): (א) איך מברכים ברכות ק"ש לפני זמנה? (ב) האם אין חיסרון בק"ש בלי ברכותיה?</li>
+<li>📗 <b>תר"י:</b> רב עמרם – כשקורא אחר כך יברך "<b>אשר קדשנו... לקרוא קריאת שמע</b>"; רבנו יונה – אינו נכון. לשניהם ברור שמברכים משהו – המחלוקת רק איזו ברכה. ⇐ יחידה 8.</li>
+</ul>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>⚔️ ראב"ד – ערבית מוקדמת פוגעת בסמיכת גאולה לתפילה.</li>
+<li>📋 שו"ע כתר"י: ק"ש וברכותיה ותפילה עם הציבור, וק"ש שוב בזמנה.</li>
+<li>🔍 קהלת יעקב – אין חובת סמיכה לפני זמן הגאולה.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: ברכות קריאת שמע.</p>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s8" data-n="8" hidden>
+    <header class="ah"><p class="kick">סמיכת גאולה לתפילה · יחידה 8</p><h1>ברכות קריאת שמע</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/8-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> יחידה 7 חיברה את ברכות ק"ש ל<b>תפילה</b>; כאן – ל<b>ק"ש עצמה</b>. <b>תוספות</b> על רש"י: "צריך לברך שתיים לפניה ושתיים לאחריה!" ⇐ (א) האם חובה לברך את הברכות סביב ק"ש? (ב) האם אפשר לברכן בלי ק"ש? המפתח: האם "<b>אהבה רבה</b>" היא <b>ברכת המצוות</b> של ק"ש – ארבע שיטות. ומכאן: אהבה רבה כ<b>ברכת התורה</b>, "אמן" על "הבוחר בעמו ישראל", ו"יוצר המאורות" לפני הלילה.</div>
+
+<h2>🙏 א. האם יש ברכת מצוות על ק"ש?</h2>
+<ul>
+<li>📕 <b>רש"י (ב ע"א):</b> ק"ש שבבית הכנסת – לעמוד בתפילה מתוך דברי תורה; יוצאים על המיטה. <b>תוספות:</b> והרי צריך לברך שתיים לפניה ושתיים לאחריה!</li>
+<li>📗 <b>רא"ש:</b> הריב"א, רי"ץ גיאת ורב עמרם – מברכים "אקב"ו על ק"ש" כשקורא על מיטתו.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>אהבה רבה</th><th>ק"ש בלי ברכותיה</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 רמב"ן, רבנו יונה</td><td data-l="אהבה רבה"><b>היא</b> ברכת המצוות של ק"ש</td><td data-l="בלי">—</td></tr>
+<tr><td data-l="שיטה">📗 גאונים (רי"צ גיאת, רב עמרם), ריב"א, מאירי</td><td data-l="אהבה רבה">משמשת ברכת המצוות כשנאמרת סמוך</td><td data-l="בלי">מברך "אשר קדשנו... על ק"ש"</td></tr>
+<tr><td data-l="שיטה">📗 נצי"ב ברב עמרם (בעל המאור, אולי מאירי)</td><td data-l="אהבה רבה">יש ברכת מצוות, אבל <b>מופקעת</b> כשמקיים בתוך מערכת הברכות</td><td data-l="בלי">"אשר קדשנו", ככל מצווה</td></tr>
+<tr><td data-l="שיטה">📕 רש"י, רשב"א</td><td data-l="אהבה רבה">אין ברכת מצוות על ק"ש</td><td data-l="בלי">אין ברכה</td></tr>
+</tbody>
+</table>
+<div class="note">❓ <b>למה אין ברכת מצוות (לרש"י)?</b> <b>מהר"ם שיק:</b> אין ביכולתנו לאמוד שקיימנו כתיקונה. <b>אבודרהם:</b> ברכת המצוות מגדירה מעשה כקבלת עול מלכות שמיים – וק"ש כולה קבלת עול; אין צורך לייחד לה ברכה.</div>
+
+<h2>📚 ב. "אהבה רבה" כברכת התורה</h2>
+<ul>
+<li>💡 מוטיבים: (א) אהבת ה' ובחירתו בנו; (ב) בקשה שנקבל עולו ונקיים מצוותיו; (ג) שבח על התורה ובקשה להצליח בה ⇐ <b>שמואל:</b> אהבה רבה פוטרת מברכת התורה.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>איך יוצאים בה ברכת התורה</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📜 ר' אבא (ירושלמי); אור זרוע, שו"ע</td><td data-l="איך">צריך <b>ללמוד מיד</b> אחרי התפילה. <b>תר"י:</b> הברכה תוקנה על ק"ש; כדי שתחול על כל הלימוד – צריך לימוד נוסף</td></tr>
+<tr><td data-l="שיטה">📗 ר"י</td><td data-l="איך">אין צורך – חלה על הלימוד בהמשך היום</td></tr>
+<tr><td data-l="שיטה">📗 רבנו יונה, רמב"ן (ומשמע ברמב"ם)</td><td data-l="איך">יוצאים ב<b>שינון ק"ש</b> עצמה; ראב"ד – כך גם כוונת ר' אבא</td></tr>
+</tbody>
+</table>
+
+<h2>🔇 ג. "אמן" על "הבוחר בעמו ישראל באהבה"</h2>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>הדין</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 רמב"ן, תר"י (ומשמע ברמב"ם)</td><td data-l="הדין">לא עונים – ברכת המצוות, הפסק לפני ק"ש</td></tr>
+<tr><td data-l="שיטה">📗 רמ"ה (טור); מ"ב</td><td data-l="הדין">עדיף לסיים יחד עם החזן; אם סיים לפניו – עונה</td></tr>
+<tr><td data-l="שיטה">📗 רא"ש; רמ"א</td><td data-l="הדין">ממהר לסיים כדי לענות אמן – וכך נוהגים</td></tr>
+<tr><td data-l="שיטה">📕 בית יוסף; שו"ע</td><td data-l="הדין">לא עונים אחר אהבה רבה (הפסק); "יוצר המאורות" – בגלל התפילה המשותפת</td></tr>
+<tr><td data-l="שיטה">📕 כף החיים</td><td data-l="הדין">לא על אף אחת – שתיהן ברכות המצווה</td></tr>
+</tbody>
+</table>
+
+<h2>🌇 ד. ברכות ק"ש לפני הלילה</h2>
+<ul>
+<li>📗 <b>רשב"א:</b> הברכות – מסגרת לק"ש <b>שבתפילה</b>, לא ברכות על קיום המצווה ⇐ אפשר בערבית מוקדמת. (לרמב"ן – אהבה רבה כן, יוצר המאורות לא.)</li>
+<li>📗 <b>תר"י:</b> "מעריב ערבים" אפשר לפנות ערב – חילוף משמרות שמש וירח. <b>שעה"צ, ערוה"ש:</b> מפלג המנחה.</li>
+</ul>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>🙏 רמב"ן ור' יונה – אהבה רבה היא ברכת המצוות של ק"ש; רש"י ורשב"א – אין ברכת מצוות.</li>
+<li>📚 אהבה רבה פוטרת ברכת התורה – שו"ע: אם לומד מיד.</li>
+<li>🔇 שו"ע – אין עונים אמן אחר אהבה רבה; רמ"א – עונים.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: תפילת תשלומין.</p>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s9" data-n="9" hidden>
+    <header class="ah"><p class="kick">תפילת תשלומין · יחידה 9</p><h1>תפילת תשלומין</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/9-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/9-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> ר' יוחנן: "טעה ולא התפלל ערבית – מתפלל בשחרית שתיים". מהי השלמה זו? (א) לכל תפילה <b>שני טווחי זמן</b>; (ב) שלוש תפילות <b>ביום</b>, שאפשר להתפלל בכל עת בו; (ג) לתפילה זמן, ומי שהחסיר – <b>משלים</b> אחר כך. <b>הגרי"ד:</b> "<b>דין תשלומין</b>" (תפילה אחרת כתשלום) או "<b>חפצא של התפילה שלא בזמנה</b>"? מכאן: עד מתי אפשר להשלים, איזה נוסח (שבת, מוצ"ש, ר"ח), מוסף, "יעלה ויבוא", חזרת הש"ץ – ומהי "טעות" שמזכה בתשלומין.</div>
+
+<h2>⏳ א. מהי תפילת תשלומין?</h2>
+<ul>
+<li>📜 <b>ברכות (כו ע"א):</b> "עד חצות ותו לא? והא אמר ר' יוחנן..." – "<b>כולי יומא מצלי ואזיל</b>", עד חצות – שכר תפילה בזמנה; אחר כך – שכר תפילה.</li>
+<li>📗 <b>שטמ"ק:</b> ר' יוחנן עוסק בטעה – ולמה הגמרא מקשה מזה על זמני המשנה? ⇐ שלוש קריאות (ראו בקו המנחה).</li>
+<li>📜 <b>מנחה כמקרה מבחן:</b> "עבר יומו בטל קרבנו" – או "צלותא רחמי היא, כל אימת דבעי מצלי"? מסקנה: מנחה <b>משלימים בערבית</b>.</li>
+<li>📗 <b>אור שמח:</b> תלוי אם אבות תקנום או כנגד תמידין. <b>מאירי:</b> גם כנגד קרבנות – אברים ופדרים קרבו בלילה, כך שערבית היא מעין השלמה לתמיד.</li>
+<li>📕 <b>הגרי"ד:</b> "חפצא של שחרית שלא בזמנה" – מוגבלת למסגרת היום; "דין תשלומין" – תשלום על ידי תפילה אחרת ⇐ אין סיבה עקרונית שהיום יגביל.</li>
+</ul>
+
+<h2>📅 ב. השלמה אחרי התפילה הסמוכה?</h2>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>הדין</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📘 רמב"ם</td><td data-l="הדין">לא השלים שחרית במנחה – אינו משלים, "שכבר עבר זמנה". <b>תוספות:</b> בדרך כלל אין הצדקה להחסיר יותר מתפילה אחת – לכן תיקנו רק בסמוכה</td></tr>
+<tr><td data-l="שיטה">📗 ראב"ד, רשב"א</td><td data-l="הדין">כך מדויק, אבל אין סברא לאסור – ר' יוחנן מלמד <b>איך</b> (בסמיכה לתפילה), לא <b>מתי</b>; אבל אם לא השלים בסמוכה – לכאורה מזיד</td></tr>
+<tr><td data-l="שיטה">📗 בה"ג; טור</td><td data-l="הדין">שכח ערבית ושחרית – מנחה שלוש. <b>טור:</b> רק כשכולן מאותו יום</td></tr>
+<tr><td data-l="שיטה">📗 רבנו שמחה (הגה"מ)</td><td data-l="הדין">אין הבדל – אפשר אפילו אחרי חודש, אם יש הצדקה לכל התקופה</td></tr>
+<tr><td data-l="שיטה">📕 רבנו יונה; שו"ע</td><td data-l="הדין">אפשר לסמוך על המקלים – ויתנה: אם אינו חייב, תהא <b>נדבה</b></td></tr>
+</tbody>
+</table>
+
+<h2>🕯️ ג. כשהתפילה הבאה שונה מזו שהחסיר</h2>
+<ul>
+<li>💡 <b>הגרי"ד:</b> (א) משלם בתפילה <b>הנוכחית</b> פעמיים; (ב) מתפלל את התפילה <b>שהחסיר</b> בזמן אחר.</li>
+<li>📜 <b>ברייתא (כו ע"ב):</b> שכח מנחה בערב שבת – מתפלל ערבית של שבת שתיים; שכח מנחה בשבת – ערבית של מוצ"ש שתיים, ומבדיל <b>בראשונה בלבד</b>. <b>רש"י:</b> אין טעם להבדיל במנחה של שבת ⇐ כנראה (ב).</li>
+</ul>
+<table class="stack">
+<thead><tr><th>מקרה</th><th>שיטה א</th><th>שיטה ב</th></tr></thead>
+<tbody>
+<tr><td data-l="מקרה">שכח ערבית במוצ"ש – "אתה חוננתנו"</td><td data-l="א">📗 <b>פמ"ג:</b> בתפילה השנייה (תשלומין) – זו ערבית</td><td data-l="ב">📗 <b>רע"א:</b> בראשונה – חובה חד-פעמית בתפילה הראשונה אחרי שבת</td></tr>
+<tr><td data-l="מקרה">שכח מנחה בערב שבת</td><td data-l="א">📗 <b>לבוש:</b> היה ראוי חול – אבל אי אפשר בשבת. ולכן בער"ח – לא יאמר "יעלה ויבוא" בשנייה</td><td data-l="ב">📗 <b>ט"ז:</b> אין מניעה בחול בשבת; החובה – הנוכחית פעמיים. גם בער"ח – "יעלה ויבוא" בשתיהן</td></tr>
+<tr><td data-l="מקרה">אמר "אתה חוננתנו" בשנייה ולא בראשונה</td><td data-l="א">📗 <b>מג"א:</b> פסול רק אם <b>התכוון</b> להפוך את הסדר</td><td data-l="ב">📗 <b>ט"ז:</b> מוכח שהשנייה ערבית – לא התפלל תשלומין כלל</td></tr>
+</tbody>
+</table>
+<div class="note">⚖️ <b>רי"ף, שו"ע:</b> אמר בשנייה ולא בראשונה – רק השנייה עולה. <b>שו"ע</b> כמג"א ומרחיב: כל המכוון להקדים תשלומין לחובה – לא יצא. <b>מ"ב:</b> יתפלל שוב ויתנה – אם אינו חייב, נדבה.</div>
+
+<h2>➕ ד. תשלומין שאינם משלימים</h2>
+<table class="stack">
+<thead><tr><th>מקרה</th><th>הדין</th></tr></thead>
+<tbody>
+<tr><td data-l="מקרה">מוסף</td><td data-l="הדין"><b>תוספות:</b> כנגד הקרבן – עבר זמנו בטל קרבנו. <b>רשב"א:</b> תפילה של מאורע היום. ⇐ <b>נעילה:</b> פמ"ג – משלימים (אינה כנגד קרבן); הרב עובדיה – פוסקים שלא (מיוחדת ליוה"כ)</td></tr>
+<tr><td data-l="מקרה">שכח "יעלה ויבוא" במנחה של ר"ח</td><td data-l="הדין"><b>רבנו יהודה:</b> אין טעם לערבית שתיים – אי אפשר להזכיר. <b>חכמי פרובנס:</b> לא יצא – משלים. <b>רבנו יונה, פוסקים:</b> יחזור ויתנה נדבה</td></tr>
+<tr><td data-l="מקרה">"ותן טל ומטר"</td><td data-l="הדין">רבנו יונה, שו"ע (קח, יא) – ראו בהרחבות</td></tr>
+<tr><td data-l="מקרה">השלמה בחזרת הש"ץ</td><td data-l="הדין"><b>רדב"ז:</b> החסיר והוא חזן – יכוון בחזרה לתשלומין. <b>ברכי יוסף:</b> גם שומע – שומע כעונה</td></tr>
+</tbody>
+</table>
+
+<h2>⚠️ ה. איזו "טעות" מזכה בתשלומין?</h2>
+<ul>
+<li>📜 טעה – משלים; <b>הזיד</b> – לא. ופטור (אונן, עוסק במצווה) – אין מה להשלים.</li>
+<li>📗 <b>רמ"ה; ב"י (שו"ע קח, ח):</b> חשב שיספיק ומתוך טרדה עברה השעה – משלים; רק <b>שאט נפש</b> – לא. טרוד בממונו – אנוס; אבל לכתחילה לא יעבור זמן תפילה משום הפסד ממון.</li>
+<li>📗 <b>ערוה"ש:</b> עסוק בעבודה, או אפילו ישב בטל וחשב שיספיק – אינו שאט נפש. <b>מ"ב:</b> לא היה מרוכז, לא היו מים לנטילה – לא ראוי לדחות, אבל משלים.</li>
+</ul>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>⏳ משלימים בתפילה הסמוכה – מנחה גם בערבית.</li>
+<li>📅 אחרי התפילה הסמוכה – שו"ע: בתנאי נדבה.</li>
+<li>🕯️ שכח מנחה בערב שבת – ערבית של שבת שתיים; במוצ"ש – הבדלה בראשונה.</li>
+<li>⚠️ רק המזיד בשאט נפש אינו משלים; מוסף – אין לו תשלומין.</li>
+</ol>
+<p class="next">🏁 סיום יסודות התפילה. 🔜 בשיעור הבא: חובת התפילה בציבור.</p>
+
+<section class="hx" aria-labelledby="hx9"><div class="hx-head"><h2 id="hx9">📚 הרחבות <small>(7 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 9, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">תירוצים אחרים לקושיית השטמ"ק</span></summary><div class="hxb"><ul><li><b>השטמ"ק:</b> ר' יוחנן עוסק בטעה, ובכל זאת הגמרא מקשה מזה על זמני המשנה – למה לא תירצה בפשטות?</li><li><b>ב"ח (פט, ב):</b> כשם שר' יוחנן לא אמר שערבית נמשכת עד הבוקר – כך לא ששחרית עד הערב. הקושיה – מלשונו משמע ששחרית עד <b>שעת מנחה</b> (שש ומחצה). התירוץ: עד ד'/חצות – שכר בזמנה; משם עד מנחה – שכר תפילה. אין כאן תשלומין כלל.<ul><li>יתרון: הגמרא לא הקשתה דבר שתירוצו מתבקש. חיסרון: מתעלם מ"כולי יומא מצלי ואזיל".</li></ul></li><li><b>פרישה:</b> מסביר יחס מורכב: המזיד יכול להתפלל שחרית בין ד' לחצות, אבל לאחר מכן משלים רק הטועה; ומחדש – המשלים כדינו אחרי מנחה מקבל <b>שכר תפילה בזמנה</b>!</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">האם היחס לערבית שונה בגלל שתפילת ערבית רשות?</span></summary><div class="hxb"><ul><li><b>רא"ה:</b> כמו ביומא (נעילה פוטרת ערבית – רק למ"ד חובה), גם ר' יוחנן רק למ"ד ערבית חובה; למ"ד רשות – אין משלימים.</li><li><b>תוספות:</b> ערבית "רשות" – רק במדרג מול מצוות אחרות; מי שלא התפלל סתם – טעה, ומשלים.</li><li><b>בה"ג:</b> רשות – כשלא קבע להתפלל; קיבל עליו – נעשית חובה (פרטית; תוספות חגיגה ט ע"ב דנים).</li><li><b>רמב"ם (א, ו):</b> אינה חובה, אבל נהגו כל ישראל וקיבלוה עליהם כחובה ⇐ קבלה כללית.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">הערה על תפילת שמונה עשרה בשבת</span></summary><div class="hxb"><ul><li><b>לבוש:</b> שכח מנחה בערב שבת – ערבית של שבת שתיים, כי אי אפשר להתפלל חול בשבת.</li><li><b>ט"ז (קח, ח):</b> תוספות – גם בשבת היה דין י"ח ברכות, ורק לא הטריחו; אין זלזול בבקשות בשבת.</li><li>⇐ שאין משלימים בחול – מוכיח שהתשלומין הם <b>התפילה הנוכחית פעם נוספת</b>, לא השלמת זו שחסרה.</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">בירור במחלוקת הט"ז והמגן אברהם על מנגנון האומר הבדלה בתפילת התשלומין, השלכות לשוכח להתפלל תפילת מנחה של ערב ראש חודש</span></summary><div class="hxb"><ul><li><b>מג"א:</b> הפסול – כוונה להפוך סדר; אם התכוון לערבית ושכח, והבדיל בשנייה מצד חובת הבדלה – יצא.</li><li><b>ט"ז:</b> מעשיו מוכיחים שהשנייה ערבית ⇐ לא התפלל מנחה; גם טענת כוונה לא מועילה.</li><li><b>שתי מחלוקות:</b> (1) הפסול בהיפוך הסדר או בכך שלא התפלל מנחה; (2) האם כוונה מועילה.</li><li><b>ט"ז (קח, י) – ער"ח:</b> שכח מנחה בער"ח והזכיר ר"ח רק בשנייה – כאן כוונתו <b>מועילה</b>, כי "יעלה ויבוא" נובע מ<b>תכונת הזמן</b>; הבדלה – חובה נקודתית חד-פעמית.</li><li><b>מהר"ש גרמיזא (בפרי חדש):</b> אחרי מנחה התחיל תשלומין, ונזכר שטעה במנחה – מתפלל עוד שתיים (כמג"א). <b>פרי חדש:</b> חולק – טעה ולא עקר את התקנה. <b>מ"ב (קח, ט):</b> כפרי חדש.</li></ul></div></details>
+<details><summary><span class="hxn">5</span><span class="hxt">נפקא מינות לתובנה זו להשלמת "יעלה ויבוא" של שחרית בתפילת מוסף הסמוכה, ההבדל בין שוכח ברכה לבין השוכח הזכרה, והשלכה לשוכח "יעלה ויבוא", חזר על תפילתו ושכח להזכיר "ותן טל ומטר"</span></summary><div class="hxb"><ul><li><b>מג"א (קכו, ג):</b> יחיד ששכח ר"ח בשחרית והתפלל מוסף – אינו חוזר לשחרית (המוסף מזכיר ר"ח).</li><li><b>הגר"ח:</b> לפי רבנו יהודה – יצא ידי התפילה; החזרה היא <b>מסגרת</b> (מעין נדבה) רק כדי להזכיר ⇐ אם אי אפשר להזכיר או שכבר הזכיר במוסף – אין טעם.</li><li><b>נדבה – שלושה שימושים:</b> תוספת רשות; תנאי בספק תשלומין; מסגרת להזכרה החסרה.</li><li><b>הגרי"ד:</b> נ"מ – ר"ח בשבת ששכח "יעלה ויבוא" בשחרית – אין נדבה בשבת, ואינו חוזר. לחכמי פרובנס – לא התפלל כלל.</li><li>שו"ע כתר"י – ספק; הגר"ח: ספק ברכות להקל.</li><li><b>קהלת יעקב (טז):</b> שכח "יעלה ויבוא" בזמן "טל ומטר", חזר ושכח "טל ומטר" – מה דינו? בוחן את גבולות העיקרון.</li></ul></div></details>
+<details><summary><span class="hxn">6</span><span class="hxt">ראיות שהחזן והשומע יכולים לכוון לדברים שונים</span></summary><div class="hxb"><ul><li><b>רדב"ז:</b> החסיר תפילה ונעשה חזן – יכוון שחזרתו תהיה תשלומין. <b>ברכי יוסף:</b> גם השומע יכול.</li><li><b>ראיה – שו"ע (קכד, י):</b> שכח "יעלה ויבוא" – ישמע מהש"ץ מתחילה ועד סוף ⇐ גם בקי יוצא בחזרה.</li><li><b>ראיה – גאונים:</b> התפלל חול בליל שבת – יוצא ב"מקדש השבת" של מעין שבע (ונחלקו).</li><li><b>הערות:</b> לשיטת "המסגרת" – יש הבדל בין השלמת הזכרה להשלמת תפילה שלמה. <b>החידוש של הרדב"ז:</b> החזן מוציא את הציבור אף שמכוון לתשלומין שלו. <b>החידוש של ברכי יוסף:</b> הש"ץ מכוון לשחרית, והשומע – לערבית שהחסיר.</li></ul></div></details>
+<details><summary><span class="hxn">7</span><span class="hxt">האם יש להפסיד ממון כדי להתפלל בזמן, או שאפשר לסמוך על תפילת התשלומין?</span></summary><div class="hxb"><ul><li><b>תרומת הדשן (ה):</b> נתעכב בוויכוח עם פקידים על חוב – הפסד ממון נחשב אונס, ומשלים; אבל תפילה היא עבודת קונו – לא היה לו לחוש להפסד ("לאו שפיר עבד").</li><li><b>שו"ע (קח, ח):</b> טרוד שלא יבוא לידי הפסד – אנוס ויש לו תשלומין; ולכתחילה לא יעבור זמן תפילה משום הפסד ממון.</li><li><b>ערוה"ש (קח, ו):</b> בהפסד <b>ודאי</b> – מותר, כבשאר מצוות עשה; הרמ"א מדבר בהפסד ספק (כבתה"ד).</li><li><b>אבל:</b> מתה"ד משמע להחמיר בתפילה יותר משאר מצוות.</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s10" data-n="10" hidden>
+    <header class="ah"><p class="kick">תפילה בציבור ומניין · יחידה 10</p><h1>חובת התפילה בציבור</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/10-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/10-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> ר' יצחק שאל את רב נחמן למה לא בא לבית הכנסת – "לא יכילנא"; ולמה לא כינסו לו עשרה – "טריחא לי מילתא"; ולמה לא ביקש שיודיעו לו מתי הציבור מתפלל? מכאן <b>מדרג</b>: (1) עם הציבור בבית הכנסת; (2) במניין מחוץ לבית הכנסת; (3) ביחיד <b>בשעה שהציבור מתפללים</b> ("עת רצון"); (4) ביחיד בבית הכנסת. שלוש שאלות: מה ערכו של <b>בית הכנסת</b> בלי ציבור? מה ערכה של <b>תפילה במקביל</b> (ובתפילה שונה)? ו<b>כמה צריך לטרוח</b> בשביל מניין?</div>
+
+<h2>🕍 א. בית הכנסת או הציבור?</h2>
+<ul>
+<li>📜 <b>ברכות (ו ע"א):</b> אבא בנימין – אין תפילה נשמעת אלא בבית הכנסת ("במקום רינה"); ר' יצחק – "אלוקים נצב <b>בעדת אל</b>" – בעשרה, בבית הכנסת. <b>יבמות (מט ע"ב):</b> "בכל קראנו אליו" – בציבור; "דרשו ה' בהמצאו" – ביחיד.</li>
+<li>💡 <b>רש"י</b> מערבב: "במקום רינה" – שהציבור מנעים קולם; "עדת אל" – מקום שהציבור מתפללים.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>ערך בית הכנסת</th><th>יחיד בביכ"נ מול מניין בחוץ</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 תוספות (ע"ז ד ע"ב), טור</td><td data-l="ערך">רק בגלל הציבור</td><td data-l="מול">אין ערך ביחיד בביכ"נ – מניין עדיף</td></tr>
+<tr><td data-l="שיטה">📗 מאירי</td><td data-l="ערך">שם כוונת הלב מצויה (פסיכולוגי). ירושלמי – להפך: בביתו מתרכז יותר</td><td data-l="מול">הציבור מעלה תפילתו גם בלי כוונה ⇐ מניין עדיף</td></tr>
+<tr><td data-l="שיטה">📕 רש"י, רמב"ם (ח, א), תר"י בשם הגאונים; שו"ע</td><td data-l="ערך">מקום תפילת הציבור – גם כשאינם שם; "אין תפילתו נשמעת בכל עת אלא בביכ"נ"</td><td data-l="מול">רש"י – כוח הציבור שהיה שם ⇐ ציבור ממש עדיף. <b>מגן גיבורים</b> (בירושלמי): מניין עדיף</td></tr>
+</tbody>
+</table>
+<div class="note">💡 <b>צל"ח:</b> ייתכן שבית הכנסת כשהציבור עדיין שם (אף שסיימו) עדיף על מניין במקום אחר!</div>
+
+<h2>⏰ ב. "עת רצון" – תפילה במקביל לציבור</h2>
+<ul>
+<li>📜 <b>ע"ז (ד ע"ב):</b> רב יוסף – לא יתפלל מוסף של ר"ה ביחיד בשלוש שעות ראשונות, שמא יעיינו בדינו; ושחרית? "כיוון דאיכא צבורא דקא מצלו – לא קא מדחי".</li>
+<li>📗 <b>תוספות (ר"ת):</b> עם הציבור – <b>נשמעת</b>; במקביל במקום אחר – רק <b>אינה נדחית</b>.</li>
+<li>📗 <b>רמ"א (צ, ט) בשם סמ"ג:</b> במקום שאין מניין – יתפלל בשעה שהציבור מתפללים. <b>קהלת יעקב:</b> לצרף לציבור <b>מסוים</b> – בעירו, ואם אין – בעיר סמוכה; לא לכל תפילה שבעולם.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>תפילה שונה במקביל לציבור</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📕 מג"א (צ, יז; רלו, ג)</td><td data-l="שונה">מוסף מול שחרית הציבור – אין מעלה ⇐ מנחה עם ציבור שמתפלל ערבית – לכל היותר "בשעה שהציבור מתפללים"</td></tr>
+<tr><td data-l="שיטה">📗 מגן גיבורים (ברש"י)</td><td data-l="שונה">הבעיה רק במוסף <b>ר"ה</b> (דין); בשאר ימים – יש ערך</td></tr>
+<tr><td data-l="שיטה">📗 ט"ז (רלו, ד)</td><td data-l="שונה">כמג"א בערבית – כבר תפילת היום הבא; אבל יתפלל מנחה במקביל ל<b>קבלת עול מלכות שמיים</b> של הציבור</td></tr>
+<tr><td data-l="שיטה">📗 פמ"ג; מ"ב (רלו, יא; צ, ל)</td><td data-l="שונה">אם יש ערבית מאוחרת – מנחה עכשיו עם הציבור, ערבית עם הבא. מ"ב: "בשעה שהציבור מתפללין" ≠ "תפילת הציבור" – העומד עמם משתתף בתפילתם גם בתפילה אחרת</td></tr>
+</tbody>
+</table>
+<ul>
+<li>🕯️ <b>איחר בשבת – הציבור במוסף:</b> <b>באר יצחק</b> – מוסף עם הציבור; <b>אגרות משה</b> – שחרית קודם (ראו בהרחבות). <b>גרשז"א:</b> תפילה בבית במקביל לציבור – עדיפה על ביכ"נ ביחיד.</li>
+</ul>
+
+<h2>💪 ג. "לא יכילנא" – כמה לטרוח?</h2>
+<ul>
+<li>📘 <b>רמב"ם (ח, א):</b> "<b>יכול</b>" להתפלל עם הציבור – לא יתפלל ביחיד. <b>רש"י, מג"א:</b> רב נחמן – <b>תש כוחו</b>, לא חולה ⇐ הרף נמוך.</li>
+<li>📗 <b>שו"ע (צ, ט):</b> "<b>ישתדל</b>". <b>יד אליהו:</b> אין חובה להוציא ממון – כ"ש לטרוח.</li>
+<li>📕 <b>אבל:</b> <b>רא"ש (ד, יא):</b> גם לומדי תורה – ייגזל מזמן התורה ויתפללו במניין, ואת הלימוד ישלימו מזמן הבטלה. <b>טור:</b> פסחים (מו ע"א) – לתפילה הולכים <b>ד' מילין</b> לפניו ומיל לאחריו, "לכן ישתדל בכל כחו".</li>
+<li>📗 <b>אגרות משה (ב, כז):</b> השתדלות רצינית – אך לא מוחלטת: עיקר המצווה היא התפילה עצמה, והציבור מסייע לה. <b>תורת חיים:</b> ההשתדלות – להתפלל <b>בבית הכנסת</b>; התפילה במניין – חובה.</li>
+</ul>
+
+<h2>⛓️ ד. לעבור על עשה בשביל מניין?</h2>
+<ul>
+<li>📜 <b>ברכות (מז ע"ב):</b> ר' אליעזר שחרר עבדו להשלים עשרה – "מצווה דרבים שאני".</li>
+<li>📗 <b>רמב"ן:</b> (א) "לעולם בהם תעבודו" – רק שחרור בחינם; לצורך – מותר (וכן רמב"ם, עבדים ט, ו); (ב) הקב"ה בא לביכ"נ ואינו מוצא עשרה – כועס. <b>רא"ש:</b> מצווה של רבים.</li>
+<li>📕 <b>רש"י, תוספות הרא"ש:</b> בשביל קדיש, קדושה וברכו. ⇐ היתר <b>ליצור</b> מניין – לא להצטרף למניין קיים.</li>
+<li>📗 <b>חוות יאיר (קטו):</b> שכירת נכרי להעבירו בנהר בשבת – אין להתיר אפילו שבות דשבות כדי להצטרף למניין קיים.</li>
+<li>🙅 <b>"טריחא לי מילתא":</b> <b>סמ"ג</b> – אינו רוצה להטריח את הציבור. <b>מג"א:</b> אין חובה להביא מניין, ואין להטריחם.</li>
+</ul>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>🕍 שו"ע – יש ערך בבית הכנסת גם ביחיד; אבל מניין עדיף.</li>
+<li>⏰ אין מניין – יתפלל בשעה שהציבור מתפללים.</li>
+<li>💪 "ישתדל" – השתדלות רצינית (ד' מילין לפניו).</li>
+<li>⛓️ מותר לעבור עשה ליצור מניין – לא להצטרף לקיים.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: המניין – מהו "ציבור".</p>
+
+<section class="hx" aria-labelledby="hx10"><div class="hx-head"><h2 id="hx10">📚 הרחבות <small>(7 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 10, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">במה שונה הפסוק "בכל קראנו אליו" מהפסוקים שהביא רבי יצחק?</span></summary><div class="hxb"><ul><li><b>ברכות (ז ע"ב):</b> "ואני תפלתי לך ה' עת רצון" – בשעה שהציבור מתפללים. <b>יבמות (מט ע"ב):</b> "בכל קראנו אליו" – בציבור; "דרשו ה' בהמצאו" – ביחיד.</li><li><b>מהרש"א:</b> שתפילת ציבור מקובלת – מן התורה (בכל קראנו); ר' יצחק מחדש שיחיד מצטרף ב<b>זמן</b> הציבור: "ואני תפלתי" – ביחיד, "עת רצון" – של ציבור.</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">האם רבי יוחנן 'גנב' לאבא בנימין את המימרא?</span></summary><div class="hxb"><ul><li><b>אבא בנימין (ו ע"א):</b> אין תפילה נשמעת אלא בבית הכנסת. <b>ר' יוחנן (ז ע"ב):</b> עת רצון – בשעה שהציבור מתפללים.</li><li><b>רי"ף:</b> "אמר ר' יוחנן... אין תפילתו נשמעת אלא בבית הכנסת, שנאמר ואני תפלתי..." – ערבוב.</li><li><b>טור:</b> לא יתפלל אלא בבית הכנסת <b>עם הציבור</b>. <b>מעדני יו"ט:</b> הפסוק הקפיד על <b>שעת</b> הציבור, ואין הציבור מתפללים אלא בבית הכנסת ⇐ המימרות נשענות זו על זו.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">מעלת התפילה בבית המדרש, והנחיות מיוחדות לתלמידי חכמים?</span></summary><div class="hxb"><ul><li><b>ברכות (ח ע"א), שו"ע (צ, יח):</b> בית מדרש קבוע קדוש מביכ"נ, ומצווה להתפלל בו – בעשרה.</li><li><b>פמ"ג:</b> לא יבטל לימודו כדי להתפלל ברוב עם; אם אינו מבטל – ברוב עם עדיף. <b>מ"ב (נה):</b> כוונתו לבית מדרש פרטי; בית מדרש ציבורי – קדוש יותר.</li><li><b>מ"ב (לג):</b> ת"ח שיש חשש חילול ה' שיבוא אחרי התפילה – יתפלל בביתו.</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">משמעות "אינה נדחית" ו"נשמעת"</span></summary><div class="hxb"><ul><li><b>תוספות (ר"ת):</b> במקביל לציבור במקום אחר – "לא מדחי"; בבית הכנסת עמם – "נשמעת".</li><li><b>מחצית השקל (צ, יז):</b> אינה נדחית – מקובלת ומקבל שכר מצווה; נשמעת – נעשית בקשתו (כמבואר בשל"ה).</li><li>❓ ומי שמתפלל לגמרי לבד – אין לו אפילו שכר מצווה? <b>קהלת יעקב (ג):</b> מחלק אחרת בין "נדחית" ל"אינה נשמעת".</li></ul></div></details>
+<details><summary><span class="hxn">5</span><span class="hxt">הקדמת מוסף עם הציבור לשחרית ביחיד</span></summary><div class="hxb"><ul><li>תמיד של שחר – מסגרת העבודה ⇐ שחרית קודמת למוסף. <b>באר יצחק:</b> האם מעכב? מה שכשר בדיעבד בקרבנות – מתקבל בתפילות.</li><li><b>אגרות משה:</b> לא ייתכן שמעלת ציבור תיצור <b>בחירה</b> לכתחילה במה שבקרבנות רק בדיעבד.</li><li><b>ברכות (כז):</b> מנחה קודמת למוסף – "תדיר קודם" ⇐ גם משחרר מהסדר, וגם מעדיף תדיר.</li><li><b>אגרות משה – ראיה:</b> הרא"ש ביוה"כ התפלל מוסף ביחידות כדי לא להגיע לחצות (ואז מנחה קודמת) ⇐ ק"ו: שחרית ביחיד לפני מוסף.</li></ul></div></details>
+<details><summary><span class="hxn">6</span><span class="hxt">הליכה ד' מילין לנטילת ידיים לפני התפילה</span></summary><div class="hxb"><ul><li><b>פסחים (מו ע"א):</b> לגבל, לתפילה ולנטילת ידיים – ד' מילין (לפניו; לאחריו – מיל).</li><li><b>ערוך:</b> "לתפילה" = נטילה לתפילה. <b>תוספות:</b> כרש"י – לתפילה במניין.</li><li><b>ברכות (טו ע"א):</b> הנפנה ונוטל ידיו... – העיקר נקיון הידיים, לא דווקא מים.</li><li><b>רמב"ם (ד, א):</b> טהרת ידיים מעכבת. <b>שו"ע (צב, ד):</b> בדרך – לחזור אחרי מים עד פרסה.</li></ul></div></details>
+<details><summary><span class="hxn">7</span><span class="hxt">שחרור עבדים לצורך מצווה</span></summary><div class="hxb"><ul><li><b>ברכות (מז ע"ב):</b> ר"א שחרר – "מצווה הבאה בעבירה?" – "מצווה דרבים שאני". ❓ איזו עבירה במצווה עצמה?</li><li><b>רמב"ם (עבדים ט, ו):</b> מותר לשחרר לכל דבר מצווה – כנראה לא גרס את סוף הסוגיה. כרמב"ן (א).</li><li><b>חת"ס, אגרות משה (א, קפח):</b> האיסור – לשחרר <b>בחינם</b>. כאן ה"רווח" הוא מצווה – אבל בשקלול: עובר עשה כדי להרוויח עשה ⇐ אינו מורווח ("מצווה הבאה בעבירה" במובן זה). רק מצווה דרבים מכריעה.</li><li>ומדוע האדון לא מחליט לבד אם הרוויח? ברווח ממוני – ציר אחר; כאן שני הצדדים על אותו ציר – רצון ה', והוא המכריע.</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s11" data-n="11" hidden>
+    <header class="ah"><p class="kick">תפילה בציבור ומניין · יחידה 11</p><h1>המניין</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/11-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/11-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> מהי "תפילה בציבור"? <b>רב הונא:</b> המאחר לא יתחיל את העמידה אלא אם יסיים לפני "מודים" (ריב"ל – לפני קדושה). ומי ש<b>מאריך</b> בתפילתו – ימתין? יתחיל עם הציבור? או <b>יקדים</b> כדי להספיק לקדושה (והרי אסור להקדים לציבור)? מכאן: האם עמידה בתפילה <b>במקביל</b> – גם כשמתחילים מעט לפני או אחרי – היא תפילה בציבור; האם צריך <b>עשרה מתפללים</b> או די ברוב; ו<b>איך מצטרפים</b> – "מחיצה של ברזל אינה מפסקת", וראייה כבזימון.</div>
+
+<h2>🙇 א. המאחר והמאריך</h2>
+<ul>
+<li>📜 <b>ברכות (כא ע"ב):</b> רב הונא – המאחר יתחיל רק אם יגמור לפני שהש"ץ מגיע ל<b>מודים</b>; ריב"ל – ל<b>קדושה</b>.</li>
+<li>💡 ⇐ יש מעלה בעמידה בתפילה בזמן שהציבור מתפלל, גם בלי להתחיל עמם; וקדושה ומודים – <b>מעלה נפרדת</b> (חיי אדם; מ"ב צ, כח).</li>
+<li>❓ <b>פרי תבואה (סח):</b> הרגיל להאריך – (א) ימתין, יאמר קדושה ויתפלל אחר כך; (ב) יתחיל עם הציבור ולא יענה קדושה; (ג) יקדים מעט את הציבור.</li>
+<li>📜 <b>ר' יוחנן (כח ע"ב):</b> אסור להקדים תפילתו לתפילת הציבור.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>למה אסור להקדים</th><th>הקדים מעט – תפילה בציבור?</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 תר"י; פרי תבואה, פרי חדש, הרב עובדיה</td><td data-l="למה">שלא יבטל מעלת תפילת הציבור</td><td data-l="בציבור"><b>כן</b> – עמידה יחד בלחש, גם אם כל אחד בברכה אחרת ⇐ מותר להקדים (פרי חדש נהג כך)</td></tr>
+<tr><td data-l="שיטה">📗 אורחות חיים</td><td data-l="למה"><b>ביזיון הציבור</b></td><td data-l="בציבור">אולי כן – אבל אסור משום כבודם; ואם הבינו – אולי מותר, אבל אין מעלת ציבור</td></tr>
+<tr><td data-l="שיטה">📕 מעשה רקח; עמודי אש</td><td data-l="למה">—</td><td data-l="בציבור">אסור; עמודי אש – וגם אין בזה תפילה בציבור</td></tr>
+<tr><td data-l="שיטה">📗 אגרות משה</td><td data-l="למה">—</td><td data-l="בציבור">עשרה עומדים יחד – להתפלל כמה שיותר במקביל; החלק שבמקביל – נחשב</td></tr>
+</tbody>
+</table>
+
+<h2>🔟 ב. מניין או רוב מניין?</h2>
+<ul>
+<li>📗 <b>אגרות משה (א, כח–ל):</b> מעלת ציבור – רק כש<b>כל העשרה</b> מתפללים; אין "רובו ככולו" בשיעור ומספר. (קדיש וקדושה – שאלה אחרת: האם יש ציבור <b>חייב</b>; שם המיעוט בטל לרוב.)</li>
+<li>📗 <b>יחוה דעת (ה, ז):</b> חולק – די ברוב (על פי הרמב"ם; ראו בהרחבות).</li>
+</ul>
+
+<h2>🧱 ג. איך מצטרפים למניין?</h2>
+<ul>
+<li>📜 <b>פסחים (פה ע"ב):</b> ריב"ל – "<b>אפילו מחיצה של ברזל אינה מפסקת בין ישראל לאביהם שבשמים</b>". <b>סוטה (לח ע"ב)</b> – הלכה כמותו. אבל <b>עירובין (צב ע"ב):</b> שתי חצרות שנפרצו – מצטרפים רק אם תשעה בגדולה ואחד בקטנה.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>"מחיצה של ברזל אינה מפסקת"</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📕 רש"י</td><td data-l="מחיצה">העומדים משני צדי המחיצה מצטרפים ליצור "עדת אל"</td></tr>
+<tr><td data-l="שיטה">📗 תוספות; שו"ע (נה, יג, טז, כ)</td><td data-l="מחיצה">רק <b>אחרי</b> שיש עשרה במקום אחד – העומד בחוץ שותף בשכינה; אינו משלים</td></tr>
+<tr><td data-l="שיטה">📗 רמב"ן</td><td data-l="מחיצה">רש"י – רק בחצרות סמוכות שרואים, והיחיד בקטנה</td></tr>
+</tbody>
+</table>
+<ul>
+<li>👀 <b>רשב"א:</b> הש"ץ בתא נפרד – (א) התא משמש את ביכ"נ וחלק ממנו; (ב) כבזימון (ירושלמי) – <b>רואים אלו את אלו</b>. <b>ראבי"ה</b> – כתירוץ ב.</li>
+<li>📕 <b>רמב"ן – לא ללמוד מזימון:</b> (א) ספק מה מסקנת הירושלמי; (ב) אולי הבבלי חולק; (ג) זימון – רצון לאכול יחד; מניין – מציאות. <b>רשב"ש:</b> (ד) בזימון מצרפים שתי קבוצות שכבר חייבות; כאן <b>יוצרים</b> מניין. <b>בה"ל</b> – כרשב"ש.</li>
+<li>⚖️ <b>שו"ע (נה, יט):</b> כתירוץ א (מ"ב: חידוש שהש"ץ בתיבה מצטרף; העומד על המפתן מצרף פנים וחוץ). <b>(נה, יד):</b> המראה פניו בחלון – מצטרף. <b>שכנה"ג:</b> רק כשיש קשר בין המקומות; <b>ערוה"ש:</b> מחיצה בתוך מקום אחד ≠ רשות אחרת, ורק אחד לעשרה; <b>פרי חדש, מ"ב:</b> תוספות ועירובין – כשאינם רואים; רואים – מצטרפים.</li>
+</ul>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>🙇 המאחר – רק אם יסיים לפני קדושה/מודים.</li>
+<li>⏱️ להקדים מעט את הציבור כדי לומר קדושה – פרי תבואה, הרב עובדיה: מותר ונחשב ציבור.</li>
+<li>🔟 אגרות משה – צריך עשרה מתפללים; יחוה דעת – די ברוב.</li>
+<li>🧱 שו"ע כתוספות – העומד מחוץ לעשרה אינו משלים; רואים – מ"ב מקל.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: חזרת שליח הציבור.</p>
+
+<section class="hx" aria-labelledby="hx11"><div class="hx-head"><h2 id="hx11">📚 הרחבות <small>(4 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 11, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">כיצד ינהג העומד בתפילה והגיע שליח הציבור לברכת "מודים"?</span></summary><div class="hxb"><ul><li><b>תוספות (כא ע"ב):</b> צריך לשוח עם הציבור, שלא ייראה ככופר; יכול לכוון את "מודים" שלו לשל הש"ץ (קשה לכוון), ובאמצע ברכה – שוחה בשתיקה; בתחילת/סוף ברכה – אסור לשוח.</li><li><b>ב"ח (קט, ג):</b> שתי מעלות – השחייה, וגם נתינת שבח עם הציבור ("מודים").</li><li><b>למה לא יתחיל ויסמוך על שחייה?</b> <b>ב"י:</b> שמא יהיה בתחילת או סוף ברכה. <b>רמ"א (ד"מ):</b> ישכח מתוך שקיעותו. <b>ט"ז:</b> שחייה מחמת הקהל – קצת הפסק.</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">להקדים את תפילתו לתפילת הציבור, בבית הכנסת, כאשר השעה עוברת</span></summary><div class="hxb"><ul><li><b>טור (תרכ):</b> ביוה"כ – לקצר בפיוטים כדי למהר מוסף לפני ז' שעות; הרא"ש הקדים לבדו כשהאריכו.</li><li><b>שו"ע (צ, י):</b> אסור להקדים לציבור, אלא אם השעה עוברת; ואם לא – יאמר פיוטים ותחינות עמהם, ולא יפרוש אפילו לדברי תורה.</li><li><b>עטרת זקנים:</b> טוב שיצא מבית הכנסת. <b>ב"ח:</b> אם הולך לביתו – שמא יעבור הזמן בדרך.</li><li><b>מג"א:</b> אם יש זמן – ילך (כב"ח); אבל מלשון תר"י – אפילו בביכ"נ מותר.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">ביחס לאלו דברים אומרים ש"רובו ככולו"?</span></summary><div class="hxb"><ul><li><b>אגרות משה (א, כח):</b> אין רובו ככולו בשיעורים – גם במספר כל אחד מעכב ⇐ רוב מניין מתפללים אינו "עשרה מתפללים".</li><li><b>קדיש וקדושה כשרוב חייבים (רמב"ן בר"ן מגילה):</b> השאלה שם – האם יש <b>ציבור חייב</b>; המיעוט בטל לרוב ⇐ כולם חייבים. בתפילה – המיעוט אינו מתפלל בגלל הרוב.</li><li><b>ועוד:</b> אולי בעודם יחד המיעוט ממש מתחייב כרוב, וכשיפרשו – מסתלק.</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">שיטת הרמב"ם בהגדרת תפילה בציבור</span></summary><div class="hxb"><ul><li><b>רמב"ם (ח, ד):</b> "וכיצד היא תפלת הציבור? יהיה אחד מתפלל בקול רם והכל שומעים" – כלומר <b>חזרת הש"ץ</b>; ומשלימים בשהתפללו, ובלבד שרוב העשרה לא התפללו.</li><li>❓ ומה עם "בשעה שהציבור מתפללים" – הרמב"ם לא הביא; קשה שדחה גמרא מפורשת.</li><li><b>רמב"ם (ט, ב):</b> החזרה – כדי להוציא את מי שאינו בקי.</li><li><b>פאר הדור (קמח):</b> במקום שכולם בקיאים – לא מבטלים, כי משנתקנה אינה לבטלה ("אם נתחיל לבטל..."); מקבל שאין צורך.</li><li><b>רדב"ז (ד, צד):</b> תשובת רמב"ם – לבטל דווקא את <b>הלחש</b>: המתפללים בלחש עוסקים בדברים אחרים בחזרה ⇐ (א) שאינם בקיאים לא יקשיבו; (ב) חילול ה'. מעניין שלא נימק בכך שזו "תפילת הציבור".</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s12" data-n="12" hidden>
+    <header class="ah"><p class="kick">חזרת הש"ץ, קדיש וקדושה · יחידה 12</p><h1>חזרת שליח הציבור</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/12-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/12-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> <b>ר"ה (ד, ט):</b> רבן גמליאל – הש"ץ מוציא את <b>כולם</b> (הלחש – רק להסדיר את תפילת הש"ץ); חכמים – רק את <b>שאינם בקיאים</b>. אם כולם בקיאים – למה עדיין חוזרים? (רמב"ם: "לא פלוג"; רא"ש: קדושה ומודים; האר"י: משמעות קבלית.) מכאן: השלמת חלקים שחסרו על ידי שמיעה מהש"ץ, השאלה אם <b>תפילה עם הש"ץ</b> היא תפילה בציבור (תפילה <b>בציבור</b> מול תפילת <b>הציבור</b>), ו"<b>הייכע קדושה</b>" – חמש דרכים לקצר.</div>
+
+<h2>👥 א. את מי הש"ץ מוציא?</h2>
+<ul>
+<li>📜 <b>ר"ה (לד ע"ב):</b> חכמים – חיוב יחיד וחיוב ש"ץ; ר"ג – הש"ץ מוציא את הרבים. <b>ירושלמי:</b> תפילה – בקשת רחמים על עצמנו; לא שייך שאחר יתפלל בשבילנו.</li>
+<li>💡 לכולם – הלחש של הש"ץ נועד <b>להסדיר את תפילתו</b> (מחצית השקל: מוסר – גם הבקי צריך להכין את שליחותו).</li>
+<li>📗 <b>אגרות משה:</b> ש"ץ שנוסחו שונה מנוסח בית הכנסת – יתפלל בלחש בנוסח שיחזור בו. <b>שואל ומשיב, מנחת יצחק, הרב שטרנבוך:</b> אין לחוש – בימינו מתפללים מהסידור, וההבדלים אינם מעכבים.</li>
+<li>📜 <b>מסקנה:</b> הבקי יוצא מהש"ץ רק בר"ה ויוה"כ (ר' יוחנן). <b>רמב"ם, שו"ע</b> – כך. <b>טור:</b> עדיף מהסידור (צריך לכוון לכל מילה). <b>מג"א:</b> הש"ץ מוסיף פיוטים – אי אפשר לצאת ממנו.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>למה חוזרים כשכולם בקיאים</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📘 רמב"ם (תשובה)</td><td data-l="למה">"לא פלוג רבנן" – אם נבחר מתי לקיים, נבטל גם במקום הצורך</td></tr>
+<tr><td data-l="שיטה">📗 רא"ש</td><td data-l="למה">אחרי שתיקנו קדושה ומודים דרבנן – אי אפשר לוותר</td></tr>
+<tr><td data-l="שיטה">📗 בן איש חי בשם האר"י</td><td data-l="למה">משמעות קבלית גדולה – עומדת בפני עצמה</td></tr>
+</tbody>
+</table>
+
+<h2>🧩 ב. השלמה בשמיעה מהש"ץ</h2>
+<ul>
+<li>📜 <b>ברכות (כט ע"א); בה"ג; שו"ע:</b> שכח הזכרה המחייבת חזרה ("יעלה ויבוא") – ישמע מהש"ץ מתחילה ועד סוף. <b>תוספות:</b> כבר התפלל את עיקר התפילה – לכן גם בקי.</li>
+<li>⚠️ צריך לכוון לכל מילה ⇐ <b>מהרש"ל, ב"ח, מ"ב:</b> עדיף לא לסמוך. <b>תשובת הרא"ש:</b> הסיח דעתו – לא יצא. <b>בה"ל:</b> שומע כעונה – כמו המתפלל בהיסח דעת; וחלק שאינו חתימה – לא מעכב (אבל למעשה חושש).</li>
+<li>📗 <b>ברכי יוסף:</b> גם במקום תשלומין (ומאוחרים צמצמו בערבית, שהיא רשות).</li>
+</ul>
+
+<h2>🤝 ג. תפילה עם הש"ץ – תפילה בציבור?</h2>
+<table class="stack">
+<thead><tr><th>ראיה</th><th>אגרות משה – לא</th><th>הצד השני</th></tr></thead>
+<tbody>
+<tr><td data-l="ראיה">המאחר (שו"ע קט, א) – רמ"א: לא יתחיל עם הש"ץ אלא אחרי "האל הקדוש"</td><td data-l="לא">אם היה בזה תפילה בציבור – היה מתחיל עמו</td><td data-l="שני">(א) אולי בכל זאת עדיף קדושה כדינה; (ב) <b>רמב"ם</b>: מתפלל מילה במילה עם הש"ץ – וכך אליה רבה, פמ"ג, מ"ב ⇐ הרמ"א דעת יחיד. אגרות משה: גם לרמב"ם רק שאין הפסד בקדושה</td></tr>
+<tr><td data-l="ראיה">קדושה באמצע התפילה – <b>תוספות:</b> המתפלל עם הש"ץ אומר עמו קדושה "שאינה תפילת יחיד"</td><td data-l="לא">החידוש: אף שזו תפילת יחיד – מותר לו לענות קדושה</td><td data-l="שני">משמע שאינה תפילת יחיד</td></tr>
+</tbody>
+</table>
+<ul>
+<li>🔇 <b>הגיע הש"ץ לקדושה ואתה באמצע ברכה אחרת:</b> רש"י – ישתוק וישמע; תוספות – שמיעה כדיבור, אסור; להלכה – יסיים את הברכה וישמע.</li>
+<li>📗 <b>פמ"ג</b> – מתלבט. <b>חת"ס:</b> אדרבה – עיקר תפילת הציבור היא החזרה! <b>שבט הלוי, הגרי"ד:</b> שני דברים – <b>תפילה בציבור</b> (עשרה בלחש) ו<b>תפילת הציבור</b> (החזרה).</li>
+<li>📕 <b>אגרות משה:</b> אם כך – למה הרמב"ם והרא"ש כתבו תשובות חלשות? ולמה לא נתפלל תמיד עם הש"ץ? (<b>אשל אברהם</b> מבוטשאטש דוחה את ראייתו מהמאחר.)</li>
+</ul>
+
+<h2>⚡ ד. "הייכע קדושה" – איך מקצרים?</h2>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>תפילת היחיד</th><th>הש"ץ בקול</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 כלבו</td><td data-l="יחיד">אין – כולם יוצאים מהש"ץ</td><td data-l="קול">מתחילה ועד סוף</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם</td><td data-l="יחיד">במקביל לש"ץ (ושאינו יודע – יוצא ממנו). רי"ד, רדב"ז – התנגדו; מהרי"ל – מתנדב שעונה</td><td data-l="קול">מתחילה ועד סוף</td></tr>
+<tr><td data-l="שיטה">📗 מנהג ספרד (ב"י)</td><td data-l="יחיד">במקביל; אמצעיות בלחש</td><td data-l="קול">שלוש ראשונות ואחרונות</td></tr>
+<tr><td data-l="שיטה">📗 שבלי הלקט בשם רב האי</td><td data-l="יחיד">לחש כרגיל</td><td data-l="קול">רק עד "האל הקדוש"</td></tr>
+<tr><td data-l="שיטה">📗 דברי חמודות</td><td data-l="יחיד">כרגיל – אחרי קדושה ו"האל הקדוש"</td><td data-l="קול">שלוש ראשונות, ממשיך בלחש</td></tr>
+</tbody>
+</table>
+<p>⚖️ להלכה – ראו <b>פסקי תשובות (רלב, ב)</b>.</p>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>👥 הש"ץ מוציא רק שאינם בקיאים (ובר"ה–יוה"כ גם בקיאים); חוזרים תמיד – "לא פלוג", קדושה.</li>
+<li>🧩 שכח "יעלה ויבוא" – יכול לשמוע מהש"ץ (מ"ב: עדיף לא לסמוך).</li>
+<li>🤝 תפילה עם הש"ץ – מחלוקת; גרי"ד: תפילה בציבור ≠ תפילת הציבור.</li>
+<li>⚡ "הייכע קדושה" – כמה דרכים, ולכל אחת מחיר.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: קדיש וקדושה.</p>
+
+<section class="hx" aria-labelledby="hx12"><div class="hx-head"><h2 id="hx12">📚 הרחבות <small>(6 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 12, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">כמי הגמרא באמת פוסקת?</span></summary><div class="hxb"><ul><li><b>ר"ה (לה ע"א):</b> ר' יוחנן – הלכה כר"ג בברכות של ר"ה ויוה"כ. ❓ בימים שאיש אינו בקי – ממילא כולם יוצאים כאינם בקיאים!</li><li><b>ראשונים:</b> היתה תקנה – בימים אלה כולם נהגו כר"ג.</li><li><b>גאונים (הרכבי רנו):</b> בר"ה כולם מתפללים בלחש שבע (כשאר המועדים), ואת התשע ("אוושי ברכות") יוצאים מהש"ץ.</li><li><b>גאונים מאוחרים (רב נטרונאי, רי"צ גיאת):</b> קיבלו להתנגד למנהג.</li><li><b>רשב"א:</b> המחלוקת אינה <b>מה</b> מתפללים היחידים אלא תפקיד הלחש מול החזרה; ראיות מלשון המשנה.</li><li><b>רא"ש:</b> המחסיר ברכה שלמה – כלא התפלל ⇐ אין משמעות לשבע בר"ה.</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">שלבי יצירת חזרת הש"ץ</span></summary><div class="hxb"><ul><li>התקנה – להוציא את שאינם בקיאים. <b>רמב"ם:</b> גם כשבטל הטעם – לא מבטלים.</li><li><b>רא"ש:</b> אחר כך נוספו קדושה, ברכת כהנים ועוד.</li><li><b>ערוה"ש (קכד, ג):</b> הטור הוסיף טעם קדושה; ואפשר גם ברכת כהנים – שאי אפשר בלי שלוש ברכות אחרונות.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">רקע לברכת מודים</span></summary><div class="hxb"><ul><li><b>סוטה (מ ע"א):</b> "בזמן שש"ץ אומר מודים – העם מה הם אומרים?" – רב: "על שאנו מודים לך"; ושאר אמוראים – נוסחים שונים.</li><li>מובן לגמרא: (א) העם חייבים לומר משהו; (ב) מודים על הזכות להודות.</li><li><b>אבודרהם:</b> אין דרך העבד להודות לרבו על ידי שליח – כל אחד מודה בעצמו.</li><li><b>תוספות:</b> לשוח עם הציבור שלא ייראה ככופר; ואין עיקר בגמרא למודים דרבנן. <b>מהרש"א:</b> הרי בסוטה! <b>צל"ח:</b> אין שם <b>תקנה</b> – כל אמורא כמנהגו.</li><li><b>רמב"ם (ט, ד), שו"ע (קכז, א):</b> נוסח קבוע; שוחים ולא יותר מדי; ויש אומרים – הכל בשחייה אחת, וכן המנהג.</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">"כמעט"?</span></summary><div class="hxb"><ul><li><b>רמב"ם (תשובה רנו):</b> הציבור משיחים ויוצאים – והש"ץ מברך <b>כמעט</b> לבטלה. <b>שו"ע (קכד, ד):</b> אם אין ט' מכוונים – "<b>קרוב</b> להיות" לבטלה.</li><li><b>דרישה:</b> "קרוב" – לא ממש: התחיל בעשרה – גומר אפילו יצאו מקצתם; התקנה מתקיימת. אבל נכון שהציבור יקשיבו ויענו.</li></ul></div></details>
+<details><summary><span class="hxn">5</span><span class="hxt">האם ניתן להשלים ברכה שלמה על ידי שמיעתה מן החזן?</span></summary><div class="hxb"><ul><li><b>תוספות בשם מהר"ם:</b> רק הזכרה (ר"ח); ברכה שלמה – אינו יוצא בשמיעה.</li><li><b>טור:</b> "או בכל דבר שצריך לחזור בשבילו" ⇐ <b>ב"י, ערוה"ש (קכד, יז):</b> אין חילוק.</li><li><b>ט"ז (קכד, ה):</b> כמהר"ם – וזו כוונת התוספות, הרא"ש והטור: השוכח ברכה – כלא התפלל; השוכח הזכרה – יצא, וחסרה לו "משבצת".</li><li><b>רא"ש (ר"ה ד, יד) – הרמב"ן:</b> מנהג שבע ביחיד ותשע מהש"ץ – לב"י מובן (משלים שתיים); לרא"ש/ט"ז – המתפלל שבע לא התפלל כלל.</li></ul></div></details>
+<details><summary><span class="hxn">6</span><span class="hxt">הערה על שיטת הרמב"ם</span></summary><div class="hxb"><ul><li>הרמב"ם: גם "תפילה בציבור" היא הלחש, וגם "תפילת הציבור" היא חזרת הש"ץ ⇐ חכמי בריסק: שני דברים נפרדים.</li><li><b>אגרות משה:</b> הרמב"ם חריג בין הראשונים בהכרזה שהחזרה היא תפילת הציבור ⇐ אין להוכיח ממנו שהמתפלל עם הש"ץ מתפלל בציבור; רוב הראשונים חולקים.</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s13" data-n="13" hidden>
+    <header class="ah"><p class="kick">חזרת הש"ץ, קדיש וקדושה · יחידה 13</p><h1>קדיש וקדושה</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/13-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/13-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> "<b>ונקדשתי בתוך בני ישראל</b>" – אין דבר שבקדושה בפחות מעשרה. אבל <b>מי</b> אומר קדושה – רק הציבור בחזרה, או גם יחיד שמתפלל עם הש"ץ? (תוספות, רמב"ם-מרכבת המשנה, רש"י-הגרי"ד.) ומה עם "נקדש/נעריצך" – הש"ץ קורא, והציבור עונה. אחר כך – <b>שלוש הקדושות</b> (יוצר, עמידה, סדרא): מה דומה ומה שונה. ולבסוף – <b>קדיש יתום</b>: האם מותר לכוון לתועלת הנפטר?</div>
+
+<h2>🔟 א. "כל דבר שבקדושה"</h2>
+<ul>
+<li>📜 <b>ברכות (כא ע"ב):</b> ריב"ל – המאחר ממתין ל<b>קדושה</b>; רב הונא – ל<b>מודים</b>. רב אדא בר אהבה: "ונקדשתי בתוך בני ישראל" – אין דבר שבקדושה בפחות מעשרה. <b>מגילה (ד, ג)</b> – רשימת הדברים.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>יחיד וקדושה</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 רא"ש (תוספות הרא"ש)</td><td data-l="יחיד">לרב הונא – יחיד אומר קדושה לבדו (קדושה אינה במשנה)</td></tr>
+<tr><td data-l="שיטה">📕 רש"י – מהר"ם בנעט</td><td data-l="יחיד">אין מחלוקת שצריך ציבור; יחיד אומר כל אימת שהוא <b>עם</b> הציבור</td></tr>
+<tr><td data-l="שיטה">📕 רש"י – הגרי"ד</td><td data-l="יחיד">גם ב<b>תפילה בציבור</b> (הלחש שלו עם הציבור), לא רק ב<b>תפילת הציבור</b> (החזרה)</td></tr>
+</tbody>
+</table>
+<p>⚖️ הלכה כריב"ל.</p>
+
+<h2>🗣️ ב. מי אומר "נקדש"?</h2>
+<ul>
+<li>📗 <b>רא"ש; מחצית השקל, לבוש:</b> הש"ץ קורא לציבור להקדיש – הציבור <b>אינו</b> אומר "נקדש/נקדישך" (כשם שאין כולם אומרים קדיש).</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>המתפלל במקביל לש"ץ</th><th>ההגדרה</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 תוספות; רי"ף, תר"י; כס"מ ברמב"ם</td><td data-l="מקביל">אומר את <b>כל</b> הקדושה עם הש"ץ</td><td data-l="הגדרה">תפילתו אינה תפילת יחיד</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם – מרכבת המשנה</td><td data-l="מקביל">"<b>עונה</b> קדושה עם הציבור" – רק הפסוקים</td><td data-l="הגדרה">תפילת יחיד; רק הש"ץ קורא</td></tr>
+<tr><td data-l="שיטה">📕 רש"י – הגרי"ד</td><td data-l="מקביל">אומר</td><td data-l="הגדרה">קדושה היא מהות חלק מהעמידה – רק אי אפשר בלחש</td></tr>
+</tbody>
+</table>
+<div class="note">⚖️ <b>שו"ע:</b> הציבור אינם אומרים "נקדש", אבל המתפלל במקביל לש"ץ – אומר הכל. <b>רמ"א:</b> לכתחילה לא להתחיל עם הש"ץ – <b>מג"א:</b> לא לערב קדושת ציבור באמצע לחש. <b>מג"א, רע"א – המקובלים:</b> כל הציבור יאמרו הכל. <b>שו"ע הרב:</b> לכתחילה – הש"ץ לבד; אין איסור בלחש; ועל פי הקבלה – יחד.</div>
+
+<h2>✨ ג. שלוש הקדושות</h2>
+<table class="stack">
+<thead><tr><th>שאלה</th><th>הדין</th></tr></thead>
+<tbody>
+<tr><td data-l="שאלה">קדושת יוצר וסדרא – ביחיד?</td><td data-l="הדין"><b>רמב"ם, רשב"א:</b> לא. <b>רא"ש:</b> כן – <b>סיפור</b> דברי המלאכים, לא "ונקדשתי" (והרמב"ם כנראה חזר בו לאור המנהג). <b>שו"ע:</b> מותר; עם הציבור – עדיף שכולם יענו יחד</td></tr>
+<tr><td data-l="שאלה">באמצע לחש – לענות לקדושה אחרת?</td><td data-l="הדין">לא. <b>רשב"א:</b> (א) הקדושות שונות; (ב) ההיתר – רק כמצטרף לתפילת הש"ץ. נ"מ: קדושת מוסף כשהוא בשחרית – שו"ע: לא; רמ"א: כן</td></tr>
+<tr><td data-l="שאלה">יצאו מקצתם – קדיש וקדושה דסדרא?</td><td data-l="הדין"><b>ירושלמי:</b> התחילו – גומרים. <b>רמב"ם; שו"ע, עדות המזרח:</b> רק מה שהתחילו (ק"ש, חזרה). <b>תרומת הדשן; רמ"א, אשכנזים:</b> סדרא וקדיש תתקבל – סיום הלחש (והש"ץ פוסע בסוף תתקבל)</td></tr>
+<tr><td data-l="שאלה">תפילין ויציאה</td><td data-l="הדין"><b>שו"ע:</b> לא לפני קדושה דסדרא. <b>רמ"א בשם המקובלים:</b> ג' קדושות וד' קדישים. <b>של"ה:</b> טעות – ג' קדישים וד' קדושות (כולל ברכו)</td></tr>
+</tbody>
+</table>
+
+<h2>🕯️ ד. קדיש יתום</h2>
+<ul>
+<li>📗 <b>רמ"א (קלב, ב) על פי מהרי"ל:</b> שלושה סוגים – (א) קדישי הש"ץ בתפילה; (ב) אחרי <b>עלינו</b> – ליתומים, ואם אין – מי שאין לו אב ואם (ואף מי שיש לו); (ג) אחרי פיטום הקטורת ושיר של יום – ליתומים, אין הכרח.</li>
+<li>📜 הרעיון שהקדיש מועיל לנפטר – ממדרשי תנאים (מחזור ויטרי, ארחות חיים).</li>
+<li>⚖️ <b>יד אליהו:</b> לכוון רק להלל את ה', לא לתועלת הנפטר. <b>כף החיים ורבים:</b> לציין שנאמר לעילוי הנשמה.</li>
+<li>📜 <b>פסחים (ח ע"א):</b> "סלע זו לצדקה בשביל שיחיה בני" – צדיק גמור; מול <b>אבות (א, ג):</b> "שלא על מנת לקבל פרס". <b>תוספות (ע"ז יט ע"א):</b> מותר לכוון לתועלת – ובלבד שאינו <b>מתנה</b> (לא יתחרט אם לא קיבל).</li>
+<li>💡 הקדיש מגדיל את שמו – ומתוך מעשי הבן מתקדש השם שהאב יצר; אבל אם הכוונה <b>רק</b> לנפטר – לא קידש כלל. <b>שלמת חיים (הרב זוננפלד):</b> כוונה להועיל להוריו – גם היא מצווה: <b>כיבוד אב ואם</b>.</li>
+</ul>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>🔟 קדושה רק בעשרה; הלכה כריב"ל – המאחר ממתין לקדושה.</li>
+<li>🗣️ "נקדש" – רק הש"ץ; המתפלל עמו – אומר הכל (שו"ע).</li>
+<li>✨ קדושת יוצר – גם ביחיד (רא"ש, שו"ע).</li>
+<li>🕯️ קדיש – להגדיל שמו; כוונה לנפטר – מותרת אם אינה תנאי.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: ברכת כהנים – במקדש, בארץ ובחו"ל.</p>
+
+<section class="hx" aria-labelledby="hx13"><div class="hx-head"><h2 id="hx13">📚 הרחבות <small>(5 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 13, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">השלכות נוספות להסברו של מרכבת המשנה</span></summary><div class="hxb"><ul><li>למרכבת המשנה – המתפלל עם הש"ץ רק <b>עונה</b>, אינו אומר "נעריצך/נקדש" ⇐ תפילתו תפילת יחיד.</li><li>⇐ יש הבדל <b>תוכני</b> בין נוסח הלחש לנוסח הש"ץ בשלוש הראשונות (לרוב הפוסקים – רק היכולת לומר קדושה; לגרי"ד – קדושה מהותית בכל עמידה).</li><li><b>נ"מ (מרכבת המשנה ט, ב):</b> ש"ץ שטעה בלחש – אינו חוזר, ויוצא בחזרה; אבל טעה ב<b>שלוש ראשונות</b> – חוזר ללחש, כי הנוסח שונה. (כמג"א: ש"ץ שמוסיף פיוטים – אין יוצאים ממנו.)</li><li><b>לגרי"ד</b> – להפך: גם בשלוש ראשונות משלים בחזרתו.</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">ראיות מפריסה על שמע</span></summary><div class="hxb"><ul><li><b>מגילה (ד, ג):</b> "אין פורסין על שמע" בפחות מעשרה; <b>גמרא:</b> התחילו בעשרה – גומרים. ❓ אם רק "ברכו" צריך עשרה – מה "גומרים"? ⇐ גם קדושת יוצר צריכה עשרה.</li><li><b>רבנו יונה (תר"י):</b> פורסין על שמע = להוציא את הציבור בק"ש וברכותיה בשמיעה; החידוש – התחילו ויצאו מקצתם, עדיין מוציא. אין מכאן ראיה לקדושת יוצר ביחיד.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">הסברו של הרב סולוביצ'יק למבנה שלושת הקדושות</span></summary><div class="hxb"><ul><li>אין עונים קדושה אחרת באמצע הלחש; תפילין – עד שלוש הקדושות; ודיניהן שונים ⇐ קדושות שונות במהותן.</li><li><b>רשימות שיעורים (כא ע"ב):</b> קדושת <b>יוצר</b> – שירת המלאכים (תיאור); קדושת <b>העמידה</b> – "ונקדשתי" בציבור; קדושה <b>דסדרא</b> – פסוקים ותרגומם (לימוד).</li><li>קדושת <b>כתר</b> (מוסף שבת ויו"ט) – כקדושה דסדרא ⇐ העומד בשחרית אינו עונה עליה, ואין צורך בסדרא בסוף שחרית של שבת (או – משלימים בפתיחת מנחה).</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">האם לימוד שלא לשמה נעשה סם המוות?</span></summary><div class="hxb"><ul><li><b>תענית (ז ע"א):</b> העוסק בתורה שלא לשמה – נעשית לו סם המוות. מול <b>סוטה (כב ע"ב):</b> לעולם יעסוק אפילו שלא לשמה, שמתוך שלא לשמה בא לשמה.</li><li><b>תוספות (סוטה, תענית):</b> "סם המוות" – הלומד כדי לקנטר; "שלא לשמה" המותר – לכבוד וכדומה. ואבות – "על מנת לקבל פרס".</li><li><b>שלוש רמות במצוות:</b> לשמה; שלא לשמה (להיטיב חייו); מותנה (רק בשביל התועלת).</li><li>בתורה יש רמה רביעית – "סוס טרויאני": להעמיק כדי לבעוט בה מבפנים – זה סם המוות; במצוות אחרות לא שייך.</li></ul></div></details>
+<details><summary><span class="hxn">5</span><span class="hxt">תשובת במראה הבזק – קדיש על ידי אישה</span></summary><div class="hxb"><ul><li><b>במראה הבזק (א, ד; כ-תש"ן):</b> אישה שרוצה לומר קדיש בשקט בעזרת נשים על בעלה שאין לו בנים – הלכתית אין מניעה עקרונית; מנגד – לשקול היחלשות המנהגים (ובנוסח – נוטה לאסור).</li><li>כל קהילה תשקול את היחס בין ההיתר הפשוט לחשש.</li><li><b>במראה הבזק (ג, כח):</b> בתו של השמש – הדיון עבר מ"האם" ל"כיצד" (מקום, אופן).</li><li>העיקר: הקדיש להגדיל שמו – גם אם המניע עילוי הנשמה וכיבוד הורים (הרב שטרנבוך).</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s14" data-n="14" hidden>
+    <header class="ah"><p class="kick">ברכת כהנים · יחידה 14</p><h1>ברכת כהנים – במקדש, בארץ ובחוץ לארץ</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/14-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/14-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> "כה תברכו" – ואהרן נשא כפיו ב<b>יום השמיני</b>, בסיום העבודה. האם ברכת כהנים היא בעיקרה <b>במקדש</b> (ראב"ד, ספרי) או ש<b>בגבולין</b> שווה (רמב"ם)? מכאן – למה <b>בחו"ל</b> לא נושאים כפיים כל יום. ואז השאלה המרכזית: האם הברכה היא <b>עבודת מקדש</b>, או רק "מוקשת" לה? נבחנת ב<b>נטילת ידיים</b> (כקידוש ידיים ורגליים?), ב<b>שכרות</b> (כעבודה או כנזיר?), ובנשיאת כפיים ב<b>מנחה של תענית</b>.</div>
+
+<h2>🏛️ א. במקדש ומחוצה לו</h2>
+<ul>
+<li>📜 <b>במדבר (ו, כב–כז):</b> "כה תברכו". <b>ויקרא (ט, כב):</b> "וישא אהרן את ידיו אל העם ויברכם" – בסיום חנוכת המשכן.</li>
+<li>📜 <b>ספרי זוטא:</b> "בכל המקום אשר אזכיר את שמי" – בכל מקום; "ושמו את שמי" – במקדש: ברכה אחת ארוכה, שם המפורש, ידיים מעל הראש.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>היחס</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 ראב"ד</td><td data-l="היחס">הברכה המרכזית – במקדש; בגבולין – משנית</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם</td><td data-l="היחס">מפרט בהלכות <b>תפילה</b> (גבולין), ובתמידין ומוספין מפנה לשם – אין היררכיה (או שהגבולין עיקר)</td></tr>
+<tr><td data-l="שיטה">📕 מור וקציעה</td><td data-l="היחס">במקדש – מן התורה; בגבולין – דרבנן. רוב הפוסקים חולקים</td></tr>
+</tbody>
+</table>
+
+<h2>🌍 ב. נשיאת כפיים בחוץ לארץ</h2>
+<ul>
+<li>📗 <b>מהרי"ל:</b> (א) נהגו לטבול לקרי – לא תמיד אפשרי; (ב) לא לעכב את הציבור מעבודה ותורה; (ג) הברכה לישראל בלבד – קשה למנוע נוכחות נכרים. ופוסקים מוסיפים: לראב"ד העיקר במקדש – קל יותר לוותר.</li>
+<li>📗 <b>רמ"א:</b> בחו"ל אין <b>שמחה</b> (כמרדכי – כהן רווק אינו נושא כפיו; רשב"א חולק; רמ"א: רווק כן, חו"ל – לא).</li>
+<li>⚠️ <b>שו"ע</b> – לא נוח לו בביטול; פוסקים ניסו לשנות – ולא צלח. <b>הרב שטרנבוך:</b> בחו"ל – לבקש מכהנים בארץ שיכוונו לברך גם אותו.</li>
+</ul>
+
+<h2>🙌 ג. ברכת כהנים – עבודת מקדש?</h2>
+<ul>
+<li>📜 <b>ירושלמי (תענית ד, א):</b> ברכה מוקשת לעבודה ("לשרתו ולברך בשמו") – לכן בעמידה. (א) רק מאפיינים משותפים; (ב) <b>היא</b> עבודה – שאפשר גם מחוץ למקדש.</li>
+</ul>
+<h3>💧 נטילת ידיים</h3>
+<ul>
+<li>📜 <b>סוטה (לט ע"א), ריב"ל:</b> כהן שלא נטל ידיו לא ישא כפיו – "שאו ידיכם קודש וברכו את ה'" (לבוש, רש"ש: שאו – לברכה; קודש – אחרי קידוש בנטילה).</li>
+<li>📘 <b>רמב"ם (טו, ה):</b> נוטל "<b>כדרך שמקדשין לעבודה</b>" – אף שהפעולה כנטילה ללחם ⇐ כקידוש ידיים. <b>ארחות חיים:</b> אפילו רגליים (ולא נהגו).</li>
+<li>📗 <b>מסורה ברש"י (ובב"י בשם ר' אברהם בן הרמב"ם):</b> נטל בבוקר – אינו צריך שוב (רק נקיות). <b>רש"י עצמו, תוספות, מג"א ברמב"ם:</b> נטילה מיוחדת – כקידוש. <b>ב"י:</b> גם אם כקידוש – אין ראיה שצריך פעמיים.</li>
+<li>✋ <b>עד היכן?</b> רמב"ם – שתיהן עד הפרק. <b>פמ"ג:</b> לנו – שחרית עד קשרי אצבעות. <b>עולת תמיד:</b> אין הבדל, ובדיעבד גם לעבודה. <b>נודע ביהודה:</b> נטל שחרית עד הקשרים – לברכת כהנים עד הפרק, ויברך.</li>
+<li>⚖️ <b>שו"ע:</b> נוטלים שנית ולא מברכים. <b>מג"א:</b> אם נגעו במקום מטונף – היו צריכים לברך, ולא נהגו.</li>
+</ul>
+<h3>🍷 שכרות</h3>
+<ul>
+<li>📜 <b>תענית (כו ע"ב):</b> מברך מוקש ל<b>נזיר</b> ול<b>שירות</b> – ואסמכתא. <b>רמב"ם (טו, ד), רש"י:</b> משום ההיקש לעבודה. <b>לחם משנה:</b> נזיר – רק לבעל מום. <b>שפת אמת:</b> רמב"ם וראב"ד דוחים את נזיר – כעבודה לעניין שכרות.</li>
+</ul>
+<h3>🕰️ נשיאת כפיים בתעניות</h3>
+<ul>
+<li>📜 <b>תענית (כו ע"ב):</b> ר"מ – בכל התפילות (אין שכרות בצום); ר' יהודה – שחרית ומוסף; <b>ר' יוסי</b> – גם נעילה (אין נעילה בשכרות), לא מנחה. הלכה כר' יוסי. ומה שנוהגים במנחה? – סמוך לשקיעה, כנעילה.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>מנחה של תענית</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 תוספות</td><td data-l="מנחה">לא במנחה <b>גדולה</b> (גם ביום שיש נעילה – מנחה קטנה כן)</td></tr>
+<tr><td data-l="שיטה">📗 גאונים, ריטב"א</td><td data-l="מנחה">לא ביום שיש בו נעילה</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם</td><td data-l="מנחה">יש נעילה – לא; אין – כן, "הואיל וסמוכה לשקיעה" (סיבה או תנאי?)</td></tr>
+<tr><td data-l="שיטה">📗 חזו"א</td><td data-l="מנחה">נוטה – גם במנחה גדולה; ובדיעבד אם עלו לא ירדו</td></tr>
+<tr><td data-l="שיטה">📕 לבוש, מחצית השקל, רבצ"א שאול, שבט הלוי, גרשז"א</td><td data-l="מנחה">לא במנחה גדולה</td></tr>
+</tbody>
+</table>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>🏛️ ראב"ד – העיקר במקדש; רמב"ם – אין היררכיה.</li>
+<li>🌍 בחו"ל – רק ביו"ט: טבילה, טרחה, שמחה (רמ"א).</li>
+<li>💧 נטילה לברכת כהנים – כקידוש ידיים לעבודה (רמב"ם); שו"ע: בלי ברכה.</li>
+<li>🕰️ תענית – נשיאת כפיים במנחה סמוך לשקיעה; רוב הפוסקים: לא במנחה גדולה.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: ברכת כהנים – גדריה (בעל מום, המתברכים).</p>
+
+<section class="hx" aria-labelledby="hx14"><div class="hx-head"><h2 id="hx14">📚 הרחבות <small>(4 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 14, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">ביאור נוסף לפסוק</span></summary><div class="hxb"><ul><li><b>ויקרא (ט, כב):</b> "וישא אהרן את ידיו אל העם ויברכם".</li><li><b>רש"י:</b> ברכת כהנים – יברכך, יאר, ישא.</li><li><b>רמב"ן:</b> לא הכרחי – אולי ברכה כללית שאמר מעצמו (שאם לא – פרשת "כה תברכו" מוקדמת); כשיטתו למעט בהקדמת המאוחר.</li><li><b>ירושלמי (תענית ד, א):</b> "ויברכם – ברכה סתומה, ולא שמענו איזו היא עד שבא הכתוב ופירשה" – כרש"י.</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">שיטת ספר המקצעות – הקשר בין נידה לבין ברכת כהנים</span></summary><div class="hxb"><ul><li><b>ראב"ד (תמיד) בשם ספר המקצעות:</b> כהן שאשתו נידה – לא יעלה לדוכן, שמא נגע במיטתה וכו'.</li><li>מעלות קבליות שאין פוסקים כמותן; אבל האחרונים סמכו עליהן כטעם לביטול נשיאת כפיים בחו"ל.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">מניין שהרוח הרעה שורה רק עד קשרי האצבעות?</span></summary><div class="hxb"><ul><li><b>יומא (עז ע"ב):</b> ביוה"כ אסור לרחוץ; מלוכלך – רוחץ; האישה מדיחה ידה לתת פת לתינוק.</li><li><b>רש"י:</b> רוח רעה שורה על הלחם בידיים שלא נטלו ⇐ בלי אוכל – אין צריך. <b>תוספות (ר"ת):</b> מותר ליטול שחרית בלי פת – לא גרע ממלוכלך.</li><li><b>רבנו ירוחם; שו"ע (תריג, ב):</b> ביוה"כ – רק עד קשרי האצבעות. <b>עטרת צבי:</b> עד שם שורה רוח רעה ⇐ מוכח שהיא עד הקשרים בלבד.</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">שכרות ממשקאות אחרים</span></summary><div class="hxb"><ul><li><b>רמב"ם (טו, א, ד):</b> ששה מונעין נשיאת כפיים, ובהם <b>יין</b> בלבד. אבל במקדש – כל משכר: <b>כריתות (יג ע"ב)</b>; <b>רמב"ם (ביאת המקדש א, ב):</b> אפילו חלב ודבילה – לוקה.</li><li><b>מג"א (קכח, לח):</b> כנזיר ⇐ שאר משקים מותרים (אלא אם שיכור כלוט). <b>עולת תמיד:</b> מוקש לעבודה ⇐ גם שאר משכרים.</li><li><b>מג"א – הצד ההפוך:</b> כנזיר ⇐ גם <b>מיץ ענבים</b> אסור. <b>אליה רבה:</b> הרי רק שתייה משכרת אוסרת – מיץ ענבים לא.</li><li><b>נ"מ:</b> קידוש לפני מוסף כשהתפילה ארוכה – עדיף שכר או מיץ ענבים? חיי אדם (לב, ז), אז נדברו (ז, ו).</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s15" data-n="15" hidden>
+    <header class="ah"><p class="kick">ברכת כהנים · יחידה 15</p><h1>ברכת כהנים – גדריה</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/15-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/15-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> <b>כהן בעל מום</b> – פסול לעבודה, אבל לנשיאת כפיים פוסל רק אם <b>יסיח את דעת המתברכים</b>. מכאן השאלה: מה <b>חלקם של המתברכים</b>? (א) הם "חפצא" של מצוות הכהן – הכהן צריך "לאחוז" בהם ("אמור להם" – כאדם האומר לחברו); (ב) גם לישראל יש חובה להשתתף. ומשם – <b>לאיזה כיוון</b> מברכים את ברכת המצווה, "<b>לברך באהבה</b>", ולבסוף – האם <b>ישראל</b> מותר לברך ברכת כהנים.</div>
+
+<h2>🩹 א. כהן בעל מום</h2>
+<ul>
+<li>📜 <b>תענית (כו ע"ב):</b> נשיאת כפיים מוקשת לנזיר ולשירות. בעל מום – פסול לעבודה (כלים א, ט) – אבל כשר לברכה (מחמת נזיר).</li>
+<li>❓ איך הכריעו מתי כנזיר ומתי כעבודה? <b>ט"ז:</b> "דבר אל אהרן ו<b>אל בניו</b>" – כל זרע הכהונה; ההיקש לעבודה – לאופן הברכה (עמידה וכו'). <b>מור וקציעה:</b> הדיון בגבולין, שהוא דרבנן לשיטתו – פחות משמעותי.</li>
+<li>📜 <b>מגילה (כד ע"ב), שו"ע (קכח, ל–לב):</b> מום שמסיח דעת – פוסל; מום קל שאינו בולט, או בולט ומוכר לציבור ("דש בעירו") – כשר; ודבר בולט שאינו מום (צבע בידיים) – פוסל.</li>
+<li>✋ <b>מום שמונע נשיאת כפיים:</b> <b>נודע ביהודה</b> (מלשון הרמב"ם) – לא יכול לקיים. <b>רדב"ז:</b> נשיאת הכפיים אינה מעכבת (לא הזכירו בסוגיה). <b>מגן גיבורים:</b> המומים שבסוגיה אינם מונעים נשיאה.</li>
+</ul>
+
+<h2>👀 ב. הבטה בכהנים</h2>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>למה לא להביט</th><th>נ"מ</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📕 רש"י</td><td data-l="למה">השכינה שורה על ידיהם – עיניו כהות</td><td data-l="נ&quot;מ">אסור גם רגע</td></tr>
+<tr><td data-l="שיטה">📗 תוספות (וירושלמי); רמב"ם, שו"ע</td><td data-l="למה">הגמרא על כהות עיניים – רק במקדש; כאן – <b>היסח הדעת</b></td><td data-l="נ&quot;מ">מ"ב: ראייה רגעית – אין פגם</td></tr>
+<tr><td data-l="שיטה">📗 זוהר</td><td data-l="למה">גם בלי לראות שכינה – חוצפה כלפי שמיא</td><td data-l="נ&quot;מ">—</td></tr>
+</tbody>
+</table>
+<div class="note">❓ <b>למה המתברך צריך להתרכז – הרי הוא סביל?</b> <b>ריטב"א (סוכה לא ע"ב):</b> אין חיוב על ישראל – מצוות הכהן בלבד. <b>חרדים:</b> ישראל "נמי בכלל המצווה". <b>יהודה יעלה:</b> אין מחלוקת – לישראל חובה <b>לסייע</b> לכהן לקיים מצוותו.</div>
+
+<h2>🗣️ ג. "אמור להם" – כאדם האומר לחברו</h2>
+<ul>
+<li>📜 <b>סוטה (לח ע"א):</b> (א) <b>בקול רם</b> – תוספות: אף שהקב"ה פועל את הברכה; (ב) <b>פנים כנגד פנים</b>, לא עורף.</li>
+<li>📕 <b>רש"י:</b> החובה על ישראל. אבל <b>(לח ע"ב):</b> אנוס שמאחורי הכהנים – מתברך; העם שמאחוריהם שאינם אנוסים – לא, משום <b>זלזול</b>, לא חובה. <b>ערוה"ש:</b> כך בהיסח הדעת – לכבד את הברכה.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>ברכת המצווה – לאן פונים?</th><th>המשמעות</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 מאירי; שו"ע</td><td data-l="לאן">כבר פונים אל העם</td><td data-l="משמעות">המתברכים חלק מהמצווה – "עובר לעשייתן", כאוחז לולב</td></tr>
+<tr><td data-l="שיטה">📘 רמב"ם</td><td data-l="לאן">לארון הקודש, ואז פונים לעם</td><td data-l="משמעות">הכהן – רק צינור מה' לעם</td></tr>
+<tr><td data-l="שיטה">📗 ברכי יוסף, פרי חדש</td><td data-l="לאן">מסתובבים באמצע הברכה (ערוה"ש תמה – אבל התקבל)</td><td data-l="משמעות">פשרה</td></tr>
+</tbody>
+</table>
+<ul>
+<li>❤️ "<b>לברך את עמו ישראל באהבה</b>": <b>באר שבע</b> – "אמור להם" – לא כחפצא, אלא חיבור בין מברך למתברך. <b>מג"א (זוהר):</b> כהן שאינו אוהב מישהו בציבור – לא ישא כפיו שם.</li>
+</ul>
+
+<h2>🚫 ד. ישראל שעולה לדוכן?</h2>
+<ul>
+<li>📜 <b>כתובות (כד ע"ב):</b> זר שנושא כפיו – עובר בעשה. אבל <b>שבת (קיח ע"ב):</b> ר' יוסי – אילו אמרו לי חבריי עלה לדוכן – הייתי עולה. <b>ר"י:</b> מותר, ובלבד שלא יברך (לבטלה).</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>יישוב ר' יוסי</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 רמ"א</td><td data-l="יישוב">עובר רק כשעולה <b>לבדו</b>; עם הכהנים – לא</td></tr>
+<tr><td data-l="שיטה">📗 משך חכמה</td><td data-l="יישוב">עולה ושותק – החידוש: מפנה פניו מהברכה, ואנוס כי לא עובר על דברי חבריו</td></tr>
+<tr><td data-l="שיטה">📗 ב"ח; פמ"ג חולק</td><td data-l="יישוב">מברך בלי נשיאת כפיים – שינוי. <b>גר"א:</b> ביד אחת</td></tr>
+<tr><td data-l="שיטה">📗 מגן גיבורים; כתב סופר, כף החיים</td><td data-l="יישוב">די שבדעתו אינו מכוון לברכת כהנים</td></tr>
+<tr><td data-l="שיטה">📗 מ"ב</td><td data-l="יישוב">אם מצוות צריכות כוונה – די שלא יכוון לקיים מצווה</td></tr>
+</tbody>
+</table>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>🩹 בעל מום – פסול רק אם מסיח דעת; "דש בעירו" – כשר.</li>
+<li>👀 לא להביט בכהנים – שו"ע: משום היסח הדעת.</li>
+<li>🗣️ פנים כנגד פנים, בקול, ובאהבה.</li>
+<li>🚫 זר שנושא כפיו – עובר בעשה; בלי כוונת מצווה – יש מקילים.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: היחיד והציבור בקריאת התורה.</p>
+
+<section class="hx" aria-labelledby="hx15"><div class="hx-head"><h2 id="hx15">📚 הרחבות <small>(5 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 15, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">חללים לעניין ברכת כהנים</span></summary><div class="hxb"><ul><li><b>רמב"ם (טו, ה), שו"ע (קכח, מב):</b> החלל אינו נושא כפיו – "לפי שאינו בכיהונו".</li><li><b>רמב"ם (ביאת המקדש ו, י):</b> חלל שעבד – עבודתו כשרה לשעבר ("ופועל ידיו תרצה").</li><li><b>פרי חדש:</b> ובכל זאת – חלל שעלה לדוכן יורד: כאן יש איסור עשה (זר).</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">נשיאת כף</span></summary><div class="hxb"><ul><li><b>אבני נזר (או"ח לא):</b> כהן שנקטעה כף ידו השמאלית – האם מעכב?<ul><li>(ב) "כה תברכו" – אין לדייק ממנו צורה (כבחליצה).</li><li>(ג–ד) אם נשיאת כפיים מן התורה – יש לעשות כפי שנצטווה; <b>רמב"ן:</b> בל תוסיף בברכת כהנים כי יש בה גם <b>מעשה</b> ⇐ הנשיאה מהותית (כאגד בלולב?).</li><li>(ה–ח) "וישא אהרן את <b>ידו</b>" (חסר) – תיאור, לא ציווי; אבל מסמיכת השעיר המשתלח – אפשר לדייק ממילה חסרה ⇐ ביד אחת.</li></ul></li><li><b>מסקנה:</b> מדינא – ביד אחת אפשר; עדיף שיצא בברכת המצווה מכהן אחר ויברך עם אחיו.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">פירוש אחר למושג "פנים כנגד עורף"</span></summary><div class="hxb"><ul><li><b>מאירי (סוטה לח ע"א):</b> הגמרא התלבטה שמא הכהן יעמוד <b>עם עורפו</b> לעם – כדי לעמוד לפני ה' בשעת הברכה (וכך בשעת "רצה" הם פונים לארון); "פנים כנגד פנים" – כשהש"ץ מסיים הודאה מחזירים פניהם לעם.</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">האם ערוך השולחן מסכים עם כף החיים?</span></summary><div class="hxb"><ul><li><b>כף החיים (קכח, ח):</b> זר עובר רק אם מכוון לקיים את מצוות הכהנים; מכוון לברך שלא כדרכם – מותר.</li><li><b>ערוה"ש (קכח, ז) – ביאור הרמ"א:</b> עם הכהנים – ברור שאומר פסוקים ואינו מתכוון לברך ⇐ דומה.</li><li><b>אבל:</b> ערוה"ש – אינו מתכוון לברך <b>כלל</b>; כף החיים – מתכוון לברך, רק לא ככהן. ועוד: מסוף ערוה"ש – אם הציבור מבינים שמתברכים ממנו – אסור, גם בלי כוונה.</li></ul></div></details>
+<details><summary><span class="hxn">5</span><span class="hxt">ביאור שונה בגמרא ובתוספות</span></summary><div class="hxb"><ul><li><b>תורה תמימה (במדבר ו, קלא):</b> לא מצא קורת רוח בכל התירוצים.</li><li>בהקדמת <b>רבנו ירוחם</b> הגרסה: "יודע אני בעצמי שאיני <b>כדאי</b>" (ולא "שאיני כהן") ⇐ "דוכן" = הבמה שממנה דורשים גדולי החכמים (ערוך: דוכן = איצטבא).</li><li>⇐ אין כאן נשיאת כפיים כלל – הגרסה נשתבשה.</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s16" data-n="16" hidden>
+    <header class="ah"><p class="kick">קריאת התורה · יחידה 16</p><h1>היחיד והציבור בקריאת התורה</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/16-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/16-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> הגר"ח (ברכת שמואל): האם חובת קריאת התורה חלה רק על <b>עשרה ביחד</b>, או גם על <b>היחיד</b> – אלא שאי אפשר לקרוא בפחות מעשרה? שתי שאלות: (א) החובה – <b>לקרוא</b> או <b>לשמוע</b> (או שהציבור <b>יקרא וישמיע</b>)? (ב) האם היחיד חייב להצטרף לציבור? נבחנות ב: ראב"ן ותוספות, מאירי, רמב"ן, ריטב"א והגר"מ; קריאה שנייה לאלו שלא שמעו; הבאת ספר תורה ליחידים; לימוד בשעת הקריאה (רב ששת); ו<b>השלמת קריאה</b> שהוחמצה.</div>
+
+<h2>📜 א. תקנת משה ותקנת עזרא</h2>
+<ul>
+<li>📜 <b>ב"ק (פב ע"א):</b> הנביאים שבימי משה תיקנו – שלא ילכו שלושה ימים בלי תורה (שני–חמישי–שבת); <b>עזרא</b> – שלושה עולים, עשרה פסוקים, ומנחה בשבת.</li>
+<li>📕 <b>הגרי"ד (שיעורים לזכר אבא מרי):</b> משה – <b>שמיעת</b> פסוקים; עזרא – הוסיף <b>הבנה</b>: תרגום ויחידה של פסוקים ⇐ העיקר: שמיעת פסוקי התורה.</li>
+</ul>
+
+<h2>👂 ב. לקרוא, לשמוע, או חובת ציבור?</h2>
+<table class="stack">
+<thead><tr><th>הגדרה</th><th>שיטות</th><th>השלכה</th></tr></thead>
+<tbody>
+<tr><td data-l="הגדרה">(א) כל יחיד <b>לקרוא</b></td><td data-l="שיטות">📗 ראב"ן; תוספות</td><td data-l="השלכה">הקורא מוציא את השומעים; סומא פטור – אינו יכול לקרוא</td></tr>
+<tr><td data-l="הגדרה">(ב) כל יחיד <b>לשמוע</b></td><td data-l="שיטות">📗 מאירי; הגרי"ד (שיעורים); בה"ל, אגרות משה</td><td data-l="השלכה">קטן יכול לקרוא – העיקר שהציבור ישמע; חובה לשמוע את כל הקריאה</td></tr>
+<tr><td data-l="הגדרה">(ג) הציבור <b>יקרא וישמיע</b></td><td data-l="שיטות">📗 רמב"ן (לא כמגילה); ריטב"א (לא כשופר); הגרי"ד (ברכות); הגר"מ</td><td data-l="השלכה">בעל קורא שהכריז שאינו מכוון להוציא – לא משנה: הציבור קרא</td></tr>
+</tbody>
+</table>
+
+<h2>🧑‍🤝‍🧑 ג. האם היחיד חייב להצטרף?</h2>
+<ul>
+<li>📗 <b>צפנת פענח:</b> אם יש קריאה בקהילה – אין חובה על כל יחיד; אבל אם הציבור לא התכנס (מת הנשיא) – חובה ליצור ציבור. (<b>גרשז"א</b> – להפך; ראו בהרחבות.)</li>
+<li>📗 <b>משפטי שמואל:</b> הקהילה קראה – אין לקרוא שוב למי שלא שמע (ונראה שמסתייג). <b>נודע ביהודה:</b> לא לנהוג כך – מקובל לקרוא בכל מניין.</li>
+<li>❓ <b>פחות מעשרה שלא שמעו:</b> חיי אדם – ספק; <b>בה"ל</b> (מהר"ן "בי' או רובם") – מקל; <b>אגרות משה</b> – דוחה; <b>ערוה"ש</b> – לא, אין חובה על יחידים; <b>עתים לבינה</b> – אין חובה להתאגד ולהשלים.</li>
+<li>📜 <b>בה"ל (ירושלמי יומא, גאונים במרדכי):</b> אין מביאים ספר תורה ליחידים (אסירים וכו') – אין עליהם חובה; אבל לציבור מנוע – כן.</li>
+</ul>
+
+<h2>📖 ד. ללמוד בשעת הקריאה?</h2>
+<ul>
+<li>📜 <b>ברכות (ח ע"א):</b> רב ששת היה הופך פניו ולומד בשעת קריאת התורה.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>כיוון</th><th>שיטה</th><th>הטעם</th></tr></thead>
+<tbody>
+<tr><td data-l="כיוון" rowspan="2">המצווה מתקיימת – אין חובה להקשיב</td><td data-l="שיטה">📗 בה"ג</td><td data-l="טעם">אם יש עשרה ששומעים</td></tr>
+<tr><td data-l="שיטה">📗 תוספות</td><td data-l="טעם">אם אינו מפריע לקריאה</td></tr>
+<tr><td data-l="כיוון" rowspan="3">רב ששת היה פטור</td><td data-l="שיטה">📗 רי"ף</td><td data-l="טעם">תורתו אומנותו (הגה"מ: ובלבד שיש עשרה מאזינים)</td></tr>
+<tr><td data-l="שיטה">📗 ראבי"ה</td><td data-l="טעם">כבר קרא שניים מקרא ואחד תרגום</td></tr>
+<tr><td data-l="שיטה">📗 רבנו שמחה</td><td data-l="טעם">היה עיוור</td></tr>
+</tbody>
+</table>
+<ul>
+<li>💡 <b>עמק ברכה, עתים לבינה, סמיכה לחיים:</b> אין חובה לשמוע – רק להיות בציבור המשמיע. <b>הרב עובדיה:</b> מי שבאמצע תפילתו – אינו מפסיק לשמוע.</li>
+<li>📕 <b>בה"ל מגביל:</b> (א) שניים מקרא בשעת הקריאה (אור זרוע, תה"ד) – רק כשיש עשרה מאזינים; (ב) ישן – אינו מצטרף (פמ"ג הסתפק); (ג) <b>שבלי הלקט</b> דוחה את התוספות; וכל ההיתר – רק במי שכבר שמע; מי שלא – חייב להאזין (וכך אגרות משה).</li>
+</ul>
+
+<h2>⏰ ה. קריאה מאוחרת והשלמה</h2>
+<ul>
+<li>📘 <b>רמב"ם:</b> בשחרית; <b>שו"ע</b> השמיט. <b>מ"ב:</b> לכתחילה להקדים, בדיעבד – כל היום (חת"ס, הגר"ח עשו כך – לא לקבע).</li>
+<li>❓ <b>לא קראו ביום שני – יקראו בשלישי?</b> <b>עטרת זקנים:</b> כן – שלא יעברו שלושה ימים. <b>גורן דוד, רוב הפוסקים:</b> לא – הקריאה של שני היא של כלל ישראל יחד.</li>
+</ul>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>📜 משה – שמיעה; עזרא – הבנה (גרי"ד).</li>
+<li>👂 לקרוא / לשמוע / חובת ציבור – שלוש תפיסות.</li>
+<li>📖 מי שלא שמע – חייב להאזין (בה"ל); הלומד בשעת הקריאה – רק כשיש עשרה מאזינים.</li>
+<li>⏰ לא משלימים קריאה שהוחמצה ביום אחר.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: חובת היחיד והציבור להשלמת פרשיות התורה.</p>
+
+<section class="hx" aria-labelledby="hx16"><div class="hx-head"><h2 id="hx16">📚 הרחבות <small>(5 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 16, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">האם משה רבינו תיקן את קריאת התורה?</span></summary><div class="hxb"><ul><li><b>בבלי (ב"ק):</b> "נביאים שביניהם" תיקנו. <b>ירושלמי (מגילה ד, א):</b> <b>משה</b> התקין – בשבתות, ימים טובים, ר"ח וחוה"מ ("וידבר משה את מועדי ה'").</li><li><b>הערות:</b> (א) <b>ב"ח (תרפה):</b> מן הפסוק – חובה דאורייתא; רוב הפוסקים חולקים. (ב) מועדי ה' – תקנה אחרת (ענייני החג)? <b>כס"מ:</b> אותה תקנה; משה הנביא הגדול ובית דינו. (ג) שני וחמישי – בבבלי מימי משה, בירושלמי מעזרא; <b>מראה הפנים:</b> מחלוקת; <b>אגרות משה (ב, ח):</b> אין מחלוקת – אופי התקנה השתנה כל כך שהירושלמי מייחס לעזרא.</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">מצוות שופר – לשמוע או לתקוע?</span></summary><div class="hxb"><ul><li><b>שאילתות, סמ"ג:</b> המצווה – <b>לתקוע</b>.</li><li><b>רמב"ם (סהמ"צ קע; תשובה קמב):</b> <b>לשמוע</b> – "ההבדל ביניהם גדול מאד".</li><li><b>רא"ש:</b> ר"ת – מברכים "על תקיעת שופר", העשייה גמר המצווה; ראבי"ה מהירושלמי – "לשמוע קול שופר".</li><li>⇐ גם בקריאת התורה – קריאה או שמיעה.</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">ראיות נוספות להבנה זו</span></summary><div class="hxb"><ul><li><b>רשימות שיעורים (רי"ד, ברכות ב ע"א):</b> קיום ת"ת שבכתב רק <b>בקריאה בפה</b> – מברכות (טו ע"ב) ועוד.</li></ul></div></details>
+<details><summary><span class="hxn">4</span><span class="hxt">נפקא מינה לשמיעת פרשת זכור כאשר הקורא מכוון לקרוא בתורה ולא לקיים את מצוות זכור</span></summary><div class="hxb"><ul><li><b>הר צבי (או"ח א, נח):</b> מי שלא שמע זכור ומכוון לצאת בקריאת "כי תצא" – הקורא מכוון רק לקריאת התורה.</li><li>(כחזרת הש"ץ – יחידה 12: שומע שמכוון לדבר אחר.)</li><li><b>ראב"ן:</b> קריאת התורה תמיד בשומע כעונה ⇐ יוצא. <b>החולקים:</b> חובת הקריאה שונה ⇐ אולי צריך שהקורא יכוון כ"שומע כעונה".</li><li>נהוג להכריז בכי תצא לכוון לצאת ולהוציא זכור.</li></ul></div></details>
+<details><summary><span class="hxn">5</span><span class="hxt">כיצד הגרש"ז מוכיח את ההיפך מסוגיה זו, ומשמעות "בני הכנסת"</span></summary><div class="hxb"><ul><li><b>הליכות שלמה (מילואים יז) – מו"ק (כב):</b> אף שכל אחד התפלל ביחידות, חייבים ללכת לקריאת התורה בביכ"נ ⇐ החובה על כל פרט.</li><li><b>שורש המחלוקת – "בני הכנסת":</b> <b>רוגוצ'ובר</b> – נבחרים מן הקהילה ששומעים בשביל הציבור; <b>גרשז"א</b> – כל חברי הקהילה.</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s17" data-n="17" hidden>
+    <header class="ah"><p class="kick">קריאת התורה · יחידה 17</p><h1>חובת היחיד והציבור להשלמת פרשיות התורה</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/17-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/17-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> מה קוראים? במועדים – מעניין המועד; בשבתות – <b>על הסדר</b>, עד שמשלימים את התורה (בשנה; ובא"י היו בשלוש שנים). מכאן שתי חובות: (א) <b>היחיד</b> – "לעולם ישלים אדם פרשיותיו עם הציבור, <b>שניים מקרא ואחד תרגום</b>" – למה, על מה ועד מתי; (ב) <b>הציבור</b> – קריאה שבוטלה: <b>אור זרוע</b> – אין "פרשת השבוע" קבועה, משלימים; <b>מהר"ם מינץ</b> – יש "פרשת השבוע", ולכן משלימים רק פרשה אחת, מאותו חומש, ורק אם הציבור לא קרא כלל.</div>
+
+<h2>📅 א. תקנת הקריאות</h2>
+<ul>
+<li>📜 <b>ירושלמי, מגילה (לב ע"א):</b> "וידבר משה את מועדי ה'" – לקרוא בכל מועד בעניינו; ומשה תיקן לשאול ולדרוש בהלכות החג בחג. <b>רמב"ם (יג, ח)</b> מקשר ביניהן.</li>
+<li>📜 <b>מגילה (ג, ד):</b> בארבע הפרשיות "מפסיקין", ואחר כך "חוזרין לכסדרן" ⇐ כבר אז קראו על הסדר (מחלוקת אם הפסיקו את הרצף או רק הוסיפו).</li>
+<li>📘 <b>רמב"ם</b> (וספר החילוקים): המנהג הפשוט – כל התורה בשנה; יש שמשלימים בשלוש שנים ("בני מערבא").</li>
+</ul>
+
+<h2>📖 ב. שניים מקרא ואחד תרגום</h2>
+<ul>
+<li>📜 <b>ברכות (ח ע"א):</b> "לעולם ישלים אדם פרשיותיו עם הציבור שניים מקרא ואחד תרגום – ואפילו עטרות ודיבון" – ומאריכין לו ימיו. <b>מאירי:</b> מוכח שסיום התורה בחג – מנהג קדום. <b>ערוה"ש:</b> מימי משה.</li>
+<li>⚖️ <b>רמת החיוב:</b> רי"ף, רא"ש – "לעולם"; שבלי הלקט – "ראוי"; <b>רמב"ם, שו"ע</b> – "<b>חייב</b>".</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>מטרת התקנה</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 שער הציון (שו"ע קלט, א)</td><td data-l="מטרה">חלקה – להכין את העולה, במקום שהעולה קורא בעצמו</td></tr>
+<tr><td data-l="שיטה">📗 ראב"ן</td><td data-l="מטרה">תחליף לשמיעה בציבור כשנמנע, ומפני שלא תמיד מתרכזים בקריאה</td></tr>
+<tr><td data-l="שיטה">📗 חינוך, לבוש, ערוה"ש</td><td data-l="מטרה">להיות בקיא ולהכיר את התורה</td></tr>
+</tbody>
+</table>
+<ul>
+<li>📗 <b>תרומת הדשן:</b> קריאות המועדים – תלוי אם הכנה לקריאת הציבור או הכרת התורה; לא נהגו במועדים, אבל נהגו בהפטרות – כדי להיות מוכן. <b>שו"ע:</b> אין חובה במועדים. <b>רמ"א:</b> אין חובה בהפטרות – ונהגו.</li>
+</ul>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>זמן הקריאה</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📜 ברכות (ח ע"ב)</td><td data-l="זמן">רב ביבי רצה להשלים הכל בערב יוה"כ – "ובלבד שלא יקדים ושלא יאחר"</td></tr>
+<tr><td data-l="שיטה">📗 אור זרוע</td><td data-l="זמן">בשבת עצמה</td></tr>
+<tr><td data-l="שיטה">📗 תוספות; צוואת רבי; רמב"ם</td><td data-l="זמן">ממנחת שבת הקודמת עד השבת; לפני הסעודה; חובה שבועית</td></tr>
+<tr><td data-l="שיטה">📗 כלבו</td><td data-l="זמן">עד יום שלישי (כהבדלה)</td></tr>
+<tr><td data-l="שיטה">📗 אבודרהם; רבנו שמחה</td><td data-l="זמן">עד שמחת תורה (ועדיף לפני יוה"כ); לא אחרי סיום התורה</td></tr>
+</tbody>
+</table>
+
+<h2>🔁 ג. חובת הציבור להשלים</h2>
+<ul>
+<li>📗 <b>אור זרוע:</b> קהילה שביטלה את הקריאה – משלימים בשבת הבאה. אין "פרשת שבוע" קבועה – רק הפרשה שרוב ישראל קוראים.</li>
+<li>📕 <b>מהר"ם מינץ (פה)</b> – מחלוקת בקהילה, רוב הציבור קרא במקום אחר. שלוש הגבלות:</li>
+</ul>
+<table class="stack">
+<thead><tr><th>הגבלה</th><th>המהר"ם מינץ</th><th>החולקים</th></tr></thead>
+<tbody>
+<tr><td data-l="הגבלה">מי חייב</td><td data-l="מינץ">הציבור המשיך במקום אחר (אף אחרי שעות, ואף לא כולם) – יצאו</td><td data-l="חולקים"><b>אמת ליעקב, עולת שבת:</b> קראו בביכ"נ אחר בעיר – די. <b>אליה רבה, שערי אפרים:</b> רק אותה קהילה</td></tr>
+<tr><td data-l="הגבלה">כמה פרשיות</td><td data-l="מינץ">רק אחת (יש "פרשת השבוע"; טורח ציבור)</td><td data-l="חולקים"><b>אליה רבה, ערוה"ש:</b> החובה להשלים הכל – מה לי שתיים ומה לי שלוש</td></tr>
+<tr><td data-l="הגבלה">מחומש קודם</td><td data-l="מינץ">לא; <b>שערי אפרים</b> – כמותו</td><td data-l="חולקים"><b>פרי חדש, ערוה"ש:</b> אין מניעה</td></tr>
+</tbody>
+</table>
+<ul>
+<li>📋 <b>איך קוראים?</b> <b>כף החיים:</b> כל הפרשה הקודמת + שלושה פסוקים בעלייה אחת – העיקר פרשת השבוע. לאור זרוע – כשתי פרשיות מחוברות.</li>
+<li>📌 <b>מה קוראים במנחה ובשני–חמישי?</b> פתחי שערים, דגול מרבבה – מה שכל ישראל קוראים, "בזמנו". <b>סדר:</b> אור זרוע – ממקום שהפסיקו; שערי אפרים – עקרונית פרשת השבוע קודם, אבל הסדר גובר.</li>
+<li>🚫 <b>לא היה מניין:</b> <b>שערי אפרים</b> – לא חלה חובה, אינם משלימים. <b>שבות יעקב</b> – משלימים (אבל אם מתבטל תדיר – לא). <b>חיד"א</b> – עיקר הציבור קרא – פטורים; לא התכנס – משלימים. <b>במנחה של אותה שבת?</b> חיד"א – לא; <b>דגול מרבבה, מ"ב</b> – כן.</li>
+</ul>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>📖 שניים מקרא ואחד תרגום – חובה (רמב"ם, שו"ע), בשבוע של הפרשה.</li>
+<li>🔁 קריאה שבוטלה – משלימים בשבת הבאה (רמ"א כאור זרוע).</li>
+<li>⚖️ יותר מפרשה אחת / מחומש קודם – מהר"ם מינץ אוסר; אליה רבה, ערוה"ש – משלימים הכל.</li>
+</ol>
+<p class="next">🔜 בשיעור הבא: קריאת התורה – העלייה לתורה.</p>
+
+<section class="hx" aria-labelledby="hx17"><div class="hx-head"><h2 id="hx17">📚 הרחבות <small>(3 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 17, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">הכנת קריאת התורה על ידי עולה כאשר יש בעל קורא</span></summary><div class="hxb"><ul><li><b>שער הציון:</b> חלק מטעם שניים מקרא – להכשיר את העולה לקרוא; <b>שו"ע (קלט, א)</b> – במקום שהעולה קורא בקול.</li><li><b>מ"ב (רפה, יט):</b> אצלנו התהפך – חשוב יותר להכין את ההפטרה, שאדם אכן עשוי לקרוא.</li><li><b>מ"ב (קלט, ג):</b> ובכל זאת – מצווה מן המובחר לעבור על העלייה.</li><li>לשיטות שהעולה קורא עם הקורא (יחידה 18) – אפשר בלי הכנה, אבל קשה לעמוד בקצב ⇐ עדיף, לא חובה.</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">מיום ראשון, או מצהרי שבת?</span></summary><div class="hxb"><ul><li><b>תוספות:</b> מתחילים ממנחת שבת – כשהציבור מתחיל את הפרשה הבאה. <b>שו"ע:</b> מיום ראשון (מ"ב רפה, ז).</li><li><b>כלבו (לז):</b> אף שהתחילו במנחה, השבת כולה "שבת פרשת" הקודמת – לא קוראים מהבאה בשבת.</li><li><b>רדב"ז (א, רפח):</b> להפך – אחרי שקרא, יעבור לבאה בהקדם.</li><li>אולי תלוי במחלוקת דגול מרבבה וחיד"א אם בצהרי שבת אפשר להשלים את קריאת הבוקר (הליכות שלמה, תפילה יב, מו).</li></ul></div></details>
+<details><summary><span class="hxn">3</span><span class="hxt">תשובת "במראה הבזק" המלאה</span></summary><div class="hxb"><ul><li><b>מקור – אור זרוע (ב, מה):</b> בקלוניא עיכבו קריאה בשבת אמור; ר' אליעזר ציווה לקרוא בשבת הבאה אמור ובהר – "מימות משה נתקן לקרות התורה בפרשיותיה ולהשלימה בכל שנה", ו"אין קבע בפרשיות". ראיות: יו"ט שדחה פרשה – חוזרים לסדר; לא חוששים לטורח ציבור.</li><li>❓ איך תקנה להשלים <b>בשנה</b>, והרי היה גם מנהג לשלוש שנים? ⇐ הכוונה: לקרוא <b>כסדר</b>, ולהמשיך ממקום שפסקו (מגילה ג, ד–ו; לא ע"ב: "מקום שמפסיקין"; <b>מאירי</b>; <b>רמב"ם יג, ג</b>).</li><li><b>מהר"ם מינץ</b> דייק מקיצור <b>האגודה</b> – "שתי פרשיות" בלבד, ומאותו חומש; אבל מהאור זרוע עצמו – להפך; ואילו ראה – היה חוזר בו (רמ"א חו"מ כה: "אי הוי שמיע להו הוי הדרי בהו"). <b>הגהות מנהגים:</b> "לא נראין דבריו".</li><li><b>רמ"א (קלה, ב):</b> כאור זרוע. <b>מג"א, עטרת זקנים:</b> כמהר"ם מינץ. <b>אליה רבה, בית דוד, דבר משה, ר' נתן אדלר (בשם חת"ס), זכור לאברהם (השלימו קרח-חוקת-בלק), ערוה"ש, בצל החכמה:</b> משלימים הכל.</li><li><b>מ"ב (קלה, ו):</b> שתי הדעות; מהגר"א ("כמ"ש בתפילה") – כמינץ, ואולי גם רק בשוגג. <b>ברכת אליהו:</b> ההשוואה לתפילה אינה בכל פרטיה (בפרשיות – ההשלמה <b>קודמת</b>).</li><li><b>לא התאספו כלל (מגפה):</b> <b>שערי אפרים</b> – פטורים; <b>שבות יעקב, חיים שאל, נודע ביהודה (שיטפון תקמ"ד), פדה את אברהם, תשורת שי, בצל החכמה</b> – משלימים: אין קבע לשבת; החובה – לקרוא כל התורה כסדר.</li><li><b>בית כנסת אחר:</b> אליה רבה, שערי אפרים, מ"ב – רק אם רוב הקהל הקבוע שמע.</li><li><b>ארבע פרשיות</b> – אין משלימים (שערי אפרים, רע"א, מ"ב); פרה – יש שמשלימים לפני החודש.</li><li><b>חלוקת עליות</b> בשתי פרשיות – לבוש: בשווה; ט"ז, לחם רב, מ"ב: שבעה בשווה, התוספות בשנייה; אינו לעיכובא.</li><li><b>הפטרה:</b> רק של אותה שבת (דברי שלום, נגד ערוה"ש).</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+<article id="s18" data-n="18" hidden>
+    <header class="ah"><p class="kick">קריאת התורה · יחידה 18</p><h1>קריאת התורה – העלייה לתורה</h1>
+    <p class="src"><a href="https://eretzhemdah.org/wp-content/uploads/18-MKR_MOR_TEFILA.pdf">דף המקורות (PDF)</a><br><a href="https://eretzhemdah.org/wp-content/uploads/18-HAR_MOR_TEFILA.pdf">דף ההרחבות (PDF)</a></p></header>
+    <div class="body"><div class="flow">🧭 <b>הקו המנחה:</b> במשנה – <b>העולה הוא הקורא</b>; הראשון בירך לפני, האחרון אחרי, ותיקנו שכל אחד יברך (משום הנכנסים והיוצאים). מה עושים כשהעולה <b>אינו יודע לקרוא</b>? (כמו במקרא ביכורים – שם הקריאו לכולם.) שש דרכים מרב נטרונאי ועד מנהג רומניא; והמפתח – "<b>שומע כעונה</b>": האם העולה יכול "לקרוא" בשמיעה מהבעל קורא? ומכאן: <b>סומא ובור</b>, נקרא לתורה <b>באמצע ק"ש</b>, ו<b>כמה עולים יחד</b>.</div>
+
+<h2>📜 א. העולה והקורא</h2>
+<ul>
+<li>📜 <b>מגילה (ד, א; כא ע"ב):</b> העולים קראו כל אחד את עלייתו; הפותח מברך לפניה והחותם לאחריה – ואחר כך תיקנו שכולם מברכים, משום הנכנסים והיוצאים. <b>רמב"ם (יב, ה)</b> – כך.</li>
+<li>📜 <b>ביכורים (ג, ז):</b> בתחילה מי שיודע קרא ומי שאינו יודע – הקריאו לו; נמנעו מלהביא ⇐ התקינו שיקריאו את הכל.</li>
+</ul>
+
+<h2>🗣️ ב. העולה שאינו יודע לקרוא</h2>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>הדרך</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📗 רב נטרונאי גאון</td><td data-l="דרך">חזן מסייע לעולה – בקול או בלחש</td></tr>
+<tr><td data-l="שיטה">📗 הגאון (תשובות הגאונים)</td><td data-l="דרך">מי שאינו יודע – שלא יעלה (אולי ילמד); אין להשוות לביכורים (חובה דאורייתא). החזן מקריא בלחש; לא יקראו יחד בקול; העולה אינו יוצא בשמיעה</td></tr>
+<tr><td data-l="שיטה">📗 ר"ת</td><td data-l="דרך">אסור לשניים לקרוא יחד – אבל כבביכורים, עוברים על כך משום כבוד הבריות</td></tr>
+<tr><td data-l="שיטה">📗 רא"ש</td><td data-l="דרך">הבעיה – מי שחושבים שיודעים וטועים ⇐ העולה מברך וקורא <b>בלחש</b> (שלא תהיה ברכה לבטלה), והחזן בקול</td></tr>
+<tr><td data-l="שיטה">📗 בית יוסף (זוהר)</td><td data-l="דרך">אין שניים קוראים יחד ⇐ (א) לדחות את הרא"ש; (ב) העולה יוצא <b>כשומע כעונה</b>; (ג) יקרא בלחש שאף הוא לא ישמע. <b>רמ"א:</b> כל עוד הציבור שומע קול אחד – אין בעיה</td></tr>
+<tr><td data-l="שיטה">📗 מנהג רומניא (ב"י)</td><td data-l="דרך">החזן קורא והעולה <b>חוזר אחריו</b> – לכו"ע, כי אינם קוראים יחד</td></tr>
+</tbody>
+</table>
+<div class="note">💡 <b>איך העולה "מוציא" בלחש?</b> לפי התפיסה שהחובה היא שהציבור <b>יתאגד ומישהו יקרא</b> (יחידה 16) – העולה קורא (בשמיעה או בלחש), והחזן משמיע לעשרה. שתי חובות, שני מקורות (קושיית גרשז"א).</div>
+
+<h2>👁️ ג. סומא ובור</h2>
+<table class="stack">
+<thead><tr><th>שיטה</th><th>הדין</th><th>הטעם</th></tr></thead>
+<tbody>
+<tr><td data-l="שיטה">📕 רא"ש</td><td data-l="דין">בור – אינו עולה</td><td data-l="טעם">העולה חייב לקרוא</td></tr>
+<tr><td data-l="שיטה">📗 מהרי"ל</td><td data-l="דין">סומא ובור – עולים</td><td data-l="טעם">שומע כעונה = מקיים דיבור על ידי שליח</td></tr>
+<tr><td data-l="שיטה">📕 יעב"ץ</td><td data-l="דין">לא</td><td data-l="טעם">שומע כעונה – כאילו אמר; אבל אמירה בלי ראייה אינה קריאה</td></tr>
+<tr><td data-l="שיטה">📕 שו"ע</td><td data-l="דין">רק מי שהכין; לא בור ולא סומא; העולה קורא עם החזן</td><td data-l="טעם">כרא"ש</td></tr>
+<tr><td data-l="שיטה">📗 רמ"א</td><td data-l="דין">מעלים בור וסומא – כך נהגו</td><td data-l="טעם"><b>בה"ל:</b> כמהרי"ל; או – רק כדי שלא יימנעו לעולם, ולכתחילה כרא"ש</td></tr>
+</tbody>
+</table>
+
+<h2>⚡ ד. מקרים</h2>
+<ul>
+<li>📿 <b>נקרא לתורה באמצע ק"ש:</b> <b>מנהיג</b> – יעלה ויקרא; <b>רשב"א, שו"ע</b> – לא יפסיק; <b>לבוש</b> – חולק; <b>אליה רבה</b> – יעלה וישמע, ויקרא בשומע כעונה!</li>
+<li>👥 <b>כמה עולים יחד:</b> <b>מג"א</b> – בעייתי. <b>אליה רבה</b> – אינם קוראים בקול, אין "תרי קלי". <b>פמ"ג, ערוה"ש</b> – לא נכון שיברכו כמה, אבל נוהגים בשמחת תורה.</li>
+</ul>
+
+<h2>🔑 נקודות לזכור</h2>
+<ol>
+<li>📜 במקור – העולה קורא; היום – בעל קורא.</li>
+<li>🗣️ רא"ש, שו"ע – העולה קורא בלחש עם הבעל קורא.</li>
+<li>👁️ סומא ובור – שו"ע לא; רמ"א – נהגו להעלות.</li>
+</ol>
+<p class="next">🏁 בזאת מסתיימת סדרת תפילת הציבור והלכות התפילה. בריך רחמנא דסייען! 🔜 הסדרה הבאה: הלכות ברכות.</p>
+
+<section class="hx" aria-labelledby="hx18"><div class="hx-head"><h2 id="hx18">📚 הרחבות <small>(2 שאלות)</small></h2><button type="button" class="hx-all" aria-pressed="false">פתח הכל</button></div><p class="hx-src">סיכום דף ההרחבות של יחידה 18, לפי סדר השאלות בדף.</p><details><summary><span class="hxn">1</span><span class="hxt">שומע כעונה</span></summary><div class="hxb"><ul><li><b>צפנת פענח (גירושין ב, טז):</b> יוצא במה שאמר האחר – אבל לא <b>באופן</b> שאמר (עשרת בני המן – נחשב שאמר, לא בנשימה אחת).</li><li><b>בית הלוי:</b> השמיעה מעבירה את <b>הדיבור</b> בלבד, לא את תנאי המצווה; (אותו חכם – מעבירה את כל המצווה).</li><li><b>חזון איש (או"ח כט, ג):</b> השומע מגילה בלי מגילה כשרה בידו – יוצא; ואילו רק "כאילו דיבר" – הרי קורא שלא מן הכתב ⇐ <b>כל פעולת המשמיע</b> עוברת לשומע.</li><li><b>הר צבי (א, נז) – ברכת כהנים:</b> עיקרה דיבור אל חברו ("אמור להם") – זה אי אפשר בשומע כעונה.</li><li><b>הערה א – רש"י ותוספות</b> (שמיעת קדושה באמצע תפילה): תוספות – שמיעה = דיבור ממש; רש"י – רק יוצא. אבל השאלות אינן חופפות: רש"י/תוספות – <b>מה</b> עובר לשומע; חזו"א/רוגוצ'ובר – <b>כמה</b> מן המעשה עובר.</li><li><b>הערה ב – אבני נזר (תלט):</b> קורא מגילה באטמים – גם השומעים לא יצאו. אבל אין זה תלוי במחלוקת: כמו הקלטה – אין יוצאים ממי שאמירתו אינה מוציאה.</li><li><b>סומא כבעל קורא:</b> לרא"ש – אין בעיה (העולה קורא); למהרי"ל – צ"ע מה תפקיד הקורא.</li><li><b>שלושה דיונים:</b> (א) יציאה מאמירה שאינה מוציאה; (ב) שומע כעונה – כמי שענה (רש"י) או ענה ממש (תוספות); (ג) כעונה בלבד (רוגוצ'ובר) או העתקת כל המעשה (חזו"א).</li></ul></div></details>
+<details><summary><span class="hxn">2</span><span class="hxt">ברכה של אחד וקריאה של אחר בקריאת מגילה</span></summary><div class="hxb"><ul><li><b>רא"ש:</b> המברך חייב לקרוא בעצמו.</li><li>במגילה כולם חייבים וכולם "קוראים" – אולי אין בעיה שאחד יברך ואחר יקרא; בתורה – מורכב.</li><li><b>ירושלמי (מגילה ד, א), ר' הונא:</b> באופן כללי אחד מברך ואחר קורא – "<b>שומע כקורא</b>" (כחזו"א – כאילו קרא מן הספר).</li><li><b>ט"ז (קמא, ג):</b> ⇐ סומא עולה לתורה; תמה על הב"י.</li><li><b>בה"ל (קמא, ב):</b> "שומע כקורא" רק במקום שכולם חייבים לקרוא (מגילה); בקריאת התורה אין חובה כזו.</li></ul></div></details></section>
+</div>
+    <nav class="pn"></nav></article>
+</main>
+<aside class="hxside" id="hxside" aria-label="הרחבות"></aside>
+</div>
+<script>
+{
+const arts=[...document.querySelectorAll('article')];
+const ids=arts.map(a=>a.id);
+for(const t of document.querySelectorAll('.body table')){const w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)}
+arts.forEach((a,i)=>{const p=a.querySelector('.pn');const prev=arts[i-1],next=arts[i+1];
+p.innerHTML=(prev?`<a href="#${prev.id}" aria-label="יחידה קודמת">→ יחידה ${prev.dataset.n}</a>`:'<span></span>')+'<a href="#" class="home-l">☰ לאינדקס</a>'+(next?`<a href="#${next.id}" aria-label="יחידה הבאה">יחידה ${next.dataset.n} ←</a>`:'<span></span>')});
+function markOn(h){h=h??location.hash.slice(1);document.querySelectorAll('.idx a[href^="#s"]').forEach(x=>{const on=x.getAttribute('href')==='#'+h;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
+function show(){const h=location.hash.slice(1),home=!ids.includes(h);document.querySelector('.wrap').classList.toggle('home',home);
+arts.forEach(a=>a.hidden=a.id!==h);
+if(home){markOn('');return}
+markOn(h);
+try{localStorage.setItem('morenu-last',h)}catch(e){}}
+window.addEventListener('hashchange',()=>{show();if(ids.includes(location.hash.slice(1)))document.getElementById('main').scrollIntoView({block:'start'});else window.scrollTo(0,0)});
+show();
+const q=document.getElementById('q'),idx=document.getElementById('idx'),empty=document.getElementById('empty');
+document.getElementById('rail').innerHTML=[...document.querySelectorAll('.idx-in h3')].map(h=>`<div class="rg"><span class="rgl">${h.textContent}</span><div class="rgn">${[...h.nextElementSibling.querySelectorAll('a')].map(x=>`<a href="${x.getAttribute('href')}" title="${x.dataset.n} · ${x.lastChild.textContent.replace(/"/g,'&quot;')}">${x.dataset.n}</a>`).join('')}</div></div>`).join('');
+markOn();
+const heads=[...document.querySelectorAll('.idx-in h3')];
+heads.forEach((h,k)=>{const ol=h.nextElementSibling,n=ol.children.length;ol.id='g'+k;
+h.innerHTML=`<button type="button" class="gt" aria-expanded="false" aria-controls="g${k}">${h.textContent} <small>(${n===1?'יחידה אחת':n+' יחידות'})</small></button>`;ol.classList.add('shut');
+h.firstChild.addEventListener('click',e=>{const open=e.currentTarget.getAttribute('aria-expanded')!=='true';e.currentTarget.setAttribute('aria-expanded',String(open));ol.classList.toggle('shut',!open)})});
+function openCur(){const a=document.querySelector('.idx-in a.on');if(!a)return;const ol=a.closest('ol');ol.classList.remove('shut');ol.previousElementSibling.firstChild.setAttribute('aria-expanded','true')}
+openCur();window.addEventListener('hashchange',openCur);
+const hxside=document.getElementById('hxside'),wide=matchMedia('(min-width:1200px)');
+document.querySelectorAll('.hx').forEach(x=>x.dataset.home=x.closest('article').id);
+function placeHx(){hxside.querySelectorAll('.hx').forEach(x=>document.querySelector('#'+x.dataset.home+' .body').appendChild(x));hxside.replaceChildren();
+ if(!wide.matches)return;const cur=arts.find(a=>!a.hidden),x=cur&&cur.querySelector('.hx');
+ if(x)hxside.appendChild(x);else hxside.innerHTML='<h2 class="hx-none">📚 הרחבות</h2><p class="hx-none">ליחידה זו אין דף הרחבות.</p>';hxside.scrollTop=0}
+placeHx();window.addEventListener('hashchange',placeHx);wide.addEventListener('change',placeHx);
+const texts=Object.fromEntries(arts.map(a=>[a.id,a.textContent]));
+q.addEventListener('input',()=>{const v=q.value.trim();idx.classList.toggle('searching',!!v);let any=false;
+document.querySelectorAll('.idx li').forEach(li=>{const id=li.querySelector('a').getAttribute('href').slice(1);const ok=!v||texts[id].includes(v);li.hidden=!ok;if(ok)any=true});
+document.querySelectorAll('.idx ol').forEach(o=>{const h=o.previousElementSibling;const vis=[...o.children].some(li=>!li.hidden);o.hidden=!vis;if(h)h.hidden=!vis});
+empty.hidden=any});
+const wrap=document.querySelector('.wrap'),tog=document.getElementById('tog'),scrim=document.getElementById('scrim'),tl=tog.querySelector('.tl');
+const narrow=matchMedia('(max-width:700px)');
+function setIdx(open,save){wrap.classList.toggle('collapsed',!open);tog.setAttribute('aria-expanded',String(open));
+tl.textContent=open?(narrow.matches?'סגור אינדקס':'כווץ לצד'):'אינדקס';tog.title=open?'כווץ את האינדקס לצד':'פתח את האינדקס';
+scrim.hidden=!(open&&narrow.matches);if(save&&!narrow.matches){try{localStorage.setItem('morenu-idx',open?'open':'closed')}catch(e){}}}
+function initIdx(){let st=null;try{st=localStorage.getItem('morenu-idx')}catch(e){}setIdx(narrow.matches?false:st!=='closed')}
+initIdx();narrow.addEventListener('change',initIdx);
+tog.addEventListener('click',()=>{const open=wrap.classList.contains('collapsed');setIdx(open,true);if(open&&!narrow.matches)setTimeout(()=>q.focus({preventScroll:true}),50)});
+scrim.addEventListener('click',()=>setIdx(false));
+idx.addEventListener('click',e=>{if(e.target.closest('a[href^="#s"]')&&narrow.matches)setIdx(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&narrow.matches&&!wrap.classList.contains('collapsed')){setIdx(false);tog.focus()}});
+for(const sec of document.querySelectorAll('.hx')){const btn=sec.querySelector('.hx-all'),ds=[...sec.querySelectorAll('details')];
+const sync=()=>{const all=ds.every(d=>d.open);btn.textContent=all?'סגור הכל':'פתח הכל';btn.setAttribute('aria-pressed',String(all))};
+btn.addEventListener('click',()=>{const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);sync()});
+ds.forEach(d=>d.addEventListener('toggle',sync))}
+document.addEventListener('keydown',e=>{if(e.target===q)return;const i=ids.indexOf(location.hash.slice(1));
+if(e.key==='ArrowLeft'&&ids[i+1])location.hash=ids[i+1];if(e.key==='ArrowRight'&&ids[i-1])location.hash=ids[i-1]});
+}
+</script>
+</body>
+</html>
