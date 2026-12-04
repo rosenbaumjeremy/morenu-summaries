@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תרשימי מחלוקת – הלכות ברכות</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מורנו">
+<meta name="theme-color" content="#1d3f8f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful student's study notebook — calm, exact, easy to review
+   IDEA: a tallit-blue ruled notebook with a tab index down the side
+   PICTURE: a short hero (logo, title, one line); navigation lives in the right-hand index
+   COLOUR/TYPE: white paper, tallit blue #1d3f8f, pomegranate accent #c2334d; Frank Ruhl Libre titles, Heebo body
+   LAYOUT: hero band, then sticky index on the right with every unit number always visible; it collapses to a slim number rail (on phones the rail stays and titles open as a drawer) + one shiur at a time; הרחבות as collapsible questions at the end of each shiur */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1424);--ink:light-dark(#1a1f2e,#e7ebf5);--mute:light-dark(#5b6479,#a3adc4);
+--blue:light-dark(#1d3f8f,#8fb0ff);--band:light-dark(#1d3f8f,#14244f);--paper:light-dark(#f3f6fd,#151d33);
+--line:light-dark(#d9e0ef,#26314f);--acc:light-dark(#c2334d,#ff7d93);--note:light-dark(#fff6e0,#2a2416);--noteb:light-dark(#e9c77a,#6b5420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.hero{background:var(--band);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(24px,3vw,40px)}
+.hero h1{font:700 clamp(30px,4.4vw,48px)/1.08 "Frank Ruhl Libre",serif;margin:0 0 8px;text-wrap:balance}
+.hero p{margin:0;opacity:.88;max-width:60ch}
+.brand{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px)}
+.logo{flex:none;width:clamp(64px,8vw,96px);height:auto;background:#fff;border-radius:16px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+@media(max-width:600px){.brand{flex-direction:column;align-items:flex-start}}
+.wrap{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(20px,3vw,48px);max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.idx{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-inline-end:4px}
+.search{width:100%;font:16px Heebo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px}
+.search:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.idx h3{font:700 15px Heebo,sans-serif;color:var(--acc);margin:18px 0 4px}
+.idx ol{list-style:none;margin:0;padding:0}
+.idx li a{display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--ink);line-height:1.35}
+.idx li a:hover{background:var(--paper)}
+.idx li a.on{background:var(--paper);color:var(--blue);font-weight:700;box-shadow:inset -3px 0 0 var(--blue)}
+.num{font:700 14px "Frank Ruhl Libre",serif;color:var(--mute);flex:none;width:22px}
+.empty{color:var(--mute);font-size:14px;margin-top:12px}
+article{max-width:780px}
+.ah{border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:8px}
+.kick{margin:0;color:var(--acc);font-weight:700;font-size:15px}
+.ah h1{font:700 clamp(28px,3.6vw,40px)/1.1 "Frank Ruhl Libre",serif;margin:4px 0 8px;color:var(--blue);text-wrap:balance}
+.src{margin:0;font-size:14px}
+.body h2{font:700 22px/1.3 "Frank Ruhl Libre",serif;margin:34px 0 10px;color:var(--ink)}
+.body ul,.body ol{padding-inline-start:1.4em;margin:8px 0}
+.body li{margin:5px 0}
+.body li>ul,.body li>ol{margin:4px 0}
+.body b{color:light-dark(#10275e,#cfdcff)}
+.flow{background:var(--paper);border-inline-start:4px solid var(--blue);border-radius:12px;padding:14px 18px;margin:16px 0 6px;line-height:1.8}
+.ask{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:18px;padding:8px 16px;border-radius:999px;background:#fff;color:#1d3f8f;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.ask:hover,.ask:focus-visible{background:#ffe3e8;outline:none}
+.note{background:var(--note);border:1px solid var(--noteb);border-radius:12px;padding:12px 16px;margin:14px 0;line-height:1.75}
+.next{margin-top:30px;padding:12px 16px;background:var(--paper);border-radius:12px;font-weight:500}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--paper);font-weight:700}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;border-top:2px solid var(--line);padding-top:16px}
+.pn a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:500;background:var(--paper)}
+.pn a:focus-visible{outline:2px solid var(--blue)}
+.tog{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;margin-bottom:12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--blue);font:500 15px Heebo,sans-serif;cursor:pointer;text-align:start}
+.tog .ti{font-size:18px;line-height:1}
+.tog:hover{border-color:var(--blue)}
+.tog:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rail{display:grid;gap:6px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.rg{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:8px}
+.rgl{font:700 13px/1.2 Heebo,sans-serif;color:var(--acc)}
+.rgn{display:flex;flex-wrap:wrap;gap:4px}
+.rail a{display:grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "Frank Ruhl Libre",serif;text-decoration:none}
+.rail a:hover{border-color:var(--blue);color:var(--blue)}
+.rail a.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.rail a:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.idx.searching .rail{display:none}
+.idx-in h3{margin:4px 0 0}
+.gt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--acc);font:700 16px Heebo,sans-serif;cursor:pointer;text-align:start}
+.gt:hover{background:var(--paper)}
+.gt:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.gt small{font:500 13px Heebo,sans-serif;color:var(--mute)}
+.gt::after{content:"";flex:none;width:8px;height:8px;margin-inline-start:auto;margin-block-end:3px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.gt[aria-expanded=true]::after{transform:rotate(-135deg);margin-block:3px 0}
+.idx-in ol{padding-inline-start:10px;margin-bottom:6px}
+.idx-in ol.shut{display:none}
+.idx.searching .idx-in ol.shut{display:block}
+.wrap:not(.collapsed) .rail{display:none}
+.wrap.collapsed{grid-template-columns:56px minmax(0,1fr)}
+.wrap.collapsed .idx-in{display:none}
+.wrap.collapsed .idx{padding:0;scrollbar-width:thin}
+.wrap.collapsed .tog{justify-content:center;width:48px;padding:0;gap:0}
+.wrap.collapsed .tog .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap.collapsed .rail{gap:0;border:0;margin:0;padding:0;justify-items:start}
+.wrap.collapsed .rg{display:block;padding:6px 0;border-top:1px solid var(--line)}
+.wrap.collapsed .rgl{display:none}
+.wrap.collapsed .rgn{flex-direction:column;align-items:flex-start;gap:4px}
+.wrap.collapsed .rail a{width:44px;height:32px}
+.wrap.collapsed article{margin-inline:auto}
+.scrim{display:none}
+@media(max-width:1060px){.wrap{grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px}}
+@media(max-width:700px){
+.wrap,.wrap.collapsed{grid-template-columns:48px minmax(0,1fr);gap:12px;padding-inline:0 14px;padding-top:16px}
+.wrap.collapsed .idx{position:sticky;top:0;height:100vh;height:100dvh;max-height:none;padding:6px 0 0 0;border-inline-end:1px solid var(--line);background:var(--bg)}
+.wrap.collapsed .tog{width:44px;margin:0 auto 8px}
+.wrap.collapsed .rail{justify-items:center}
+.wrap.collapsed .rgn{align-items:center}
+.wrap.collapsed .rail a{width:40px;height:34px;font-size:13.5px}
+.wrap:not(.collapsed) .idx{position:fixed;top:0;bottom:0;right:0;z-index:30;height:100vh;height:100dvh;width:min(90vw,360px);max-height:none;background:var(--bg);padding:12px 14px 24px;box-shadow:-8px 0 30px rgba(0,0,0,.25);overscroll-behavior:contain}
+.scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(10,15,30,.45)}
+.scrim[hidden]{display:none}
+}
+.hx{margin-top:40px;border-top:2px solid var(--line);padding-top:6px}
+.hx-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.hx h2{margin:22px 0 4px}
+.hx h2 small{font:500 15px Heebo,sans-serif;color:var(--mute)}
+.hx-src{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+.hx-all{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);font:500 15px Heebo,sans-serif;cursor:pointer}
+.hx-all:hover{background:var(--paper)}
+.hx-all:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hx details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg);overflow:hidden}
+.hx details[open]{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.hx summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;cursor:pointer;list-style:none;font:700 17.5px/1.4 "Frank Ruhl Libre",serif;color:var(--ink)}
+.hx summary::-webkit-details-marker{display:none}
+.hx summary::after{content:"";flex:none;width:9px;height:9px;margin-inline-start:auto;margin-block-end:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.hx details[open]>summary::after{transform:rotate(-135deg);margin-block:4px 0}
+.hx summary:hover{background:var(--paper)}
+.hx summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.hx details[open]>summary{background:var(--paper)}
+.hxn{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--bg);font:700 14px Heebo,sans-serif}
+.hxb{padding:6px 18px 12px;border-top:1px solid var(--line)}
+.hxside{display:none}
+.hx-none{color:var(--mute);margin:8px 0}
+@media(min-width:1200px){
+.wrap{max-width:none;margin:0;grid-template-columns:minmax(0,280px) minmax(0,1fr) minmax(0,400px);gap:32px;padding-inline:20px 20px}
+.wrap.collapsed{grid-template-columns:56px minmax(0,1fr) minmax(0,400px)}
+article{margin-inline:auto}
+.hxside{display:block;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding:4px 4px 12px;scrollbar-width:thin}
+.hxside .hx{margin-top:0;border-top:0;padding-top:0}
+.hxside .hx h2{margin-top:4px;font-size:21px}
+.hxside .hx summary{font-size:15.5px;min-height:44px;padding:8px 12px;gap:10px}
+.hxside .hxn{width:24px;height:24px;font-size:13px}
+.hxside .hxb{padding:4px 14px 10px;font-size:15px;line-height:1.65}
+.hxside .hx-all{min-height:40px;padding:6px 14px;font-size:14px}
+}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){article:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+.home-top{display:inline-block;margin:0 0 6px;color:inherit;opacity:.85;font:500 14px Heebo,sans-serif;text-decoration:none;border-bottom:1px solid currentColor}
+.home-top:hover{opacity:1}
+/* home: page opens with the index alone until a unit is chosen */
+.wrap.home{grid-template-columns:minmax(0,1fr)!important;max-width:820px;margin:0 auto;padding-inline:max(4vw,16px)!important}
+.wrap.home main,.wrap.home .hxside,.wrap.home .tog,.wrap.home .rail,.wrap.home .scrim{display:none!important}
+.wrap.home .idx{position:static!important;max-height:none!important;height:auto!important;width:auto!important;overflow:visible!important;box-shadow:none!important;padding:0!important;border:0!important;background:none!important}
+.wrap.home .idx-in{display:block!important}
+.pn{flex-wrap:wrap}.pn .home-l{font-size:14px}@media(max-width:700px){.pn{gap:6px}.pn a{padding:8px 9px;font-size:14px}}
+
+/*FC-START flowcharts: question -> opinions -> נפקא מינה rows -> למעשה */
+:root{--oa:light-dark(#1d3f8f,#8fb0ff);--oa-bg:light-dark(#eaf0fc,#17244a);--ob:light-dark(#c2334d,#ff7d93);--ob-bg:light-dark(#fdecef,#3a1a24);--oc:light-dark(#0f7a5c,#5fd6ae);--oc-bg:light-dark(#e6f5ef,#12322a);--rule:light-dark(#8a96b3,#4d5a7d)}
+.fc{margin:20px 0 10px;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:18px clamp(10px,2.4vw,22px) 20px;line-height:1.5}
+.fc-cap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 14px}
+.fc-cap b{font:700 13px Heebo,sans-serif;color:#fff;background:var(--acc);border-radius:99px;padding:2px 10px}
+.fc-cap span{font:700 19px/1.3 "Frank Ruhl Libre",serif}
+.fc-q{margin:0 auto;max-width:540px;text-align:center;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:700;line-height:1.45}
+.fc-q small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.fc-fork{position:relative;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px;padding-top:30px}
+.fc-fork::before{content:"";position:absolute;top:0;left:50%;height:15px;border-left:2px solid var(--rule)}
+.fc-br{position:relative;display:flex;flex-direction:column}.fc-br>.fc-op{flex:1}
+.fc-br::before{content:"";position:absolute;top:-15px;left:50%;height:15px;border-left:2px solid var(--rule)}
+.fc-br::after{content:"";position:absolute;top:-15px;border-top:2px solid var(--rule);left:-6px;right:-6px}
+.fc-br:first-child::after{right:50%}.fc-br:last-child::after{left:50%}.fc-br:only-child::after{display:none}
+.fc-op{border-radius:12px;padding:10px 12px;border:2px solid var(--c);background:var(--cb);text-align:center;line-height:1.45}
+.fc-who{display:block;font:700 17px/1.25 "Frank Ruhl Libre",serif;color:var(--c)}
+.fc-view{display:block;font-weight:700;margin-top:3px}
+.fc-why{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.fc .ca{--c:var(--oa);--cb:var(--oa-bg)}.fc .cb{--c:var(--ob);--cb:var(--ob-bg)}.fc .cc{--c:var(--oc);--cb:var(--oc-bg)}
+.fc-tag{display:inline-block;font:700 12.5px Heebo,sans-serif;color:#fff;background:var(--c);border-radius:99px;padding:1px 10px;margin-bottom:4px}
+.fc-nm{margin-top:16px;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));column-gap:12px}
+.fc-nmh{grid-column:1/-1;text-align:center;font:700 14px Heebo,sans-serif;color:var(--acc);margin:2px 0 4px}
+.fc-case{grid-column:1/-1;display:flex;justify-content:center;margin:10px 0 0}
+.fc-case span{background:var(--bg);border:1px dashed var(--rule);border-radius:99px;padding:3px 14px;font-weight:700;font-size:14.5px;text-align:center}
+.fc-res{position:relative;margin-top:22px;border-radius:10px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--c);font-size:14.5px;line-height:1.5;text-align:center}
+.fc-res::before{content:"";position:absolute;top:-20px;left:50%;height:15px;border-left:2px solid var(--c)}
+.fc-res::after{content:"";position:absolute;top:-9px;left:calc(50% - 5px);border:5px solid transparent;border-top:6px solid var(--c)}
+.fc-res b{color:var(--c)}
+.fc-res.all{grid-column:1/-1}
+.fc-s{display:block;color:var(--mute);font-size:12.5px}
+.fc-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fc-mini div{border-radius:8px;background:var(--paper);padding:4px 6px}
+.fc-hal{margin:20px auto 0;max-width:640px;border:2px solid var(--noteb);background:var(--note);border-radius:12px;padding:9px 14px;text-align:center;line-height:1.55}
+.fc-hal::before{content:"⚖️ למעשה";display:block;font:700 13px Heebo,sans-serif;color:light-dark(#8a6512,#e9c77a)}
+.fc-link{display:block;text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+.fc-gate .fc-res{margin-top:22px}.fc-gate+.fc-fork,.fc-q2{margin-top:22px}
+@media(max-width:560px){.fc{padding:14px 8px 16px}.fc-who{font-size:15.5px}.fc-why{display:none}.fc-res,.fc-case span{font-size:13.5px}.fc-fork,.fc-nm{column-gap:7px}.fc-mini{grid-template-columns:1fr}}
+@media print{.fc{break-inside:avoid}}
+/*FC-END*/
+
+.g-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+.g-top button{font:500 14px Heebo,sans-serif;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:40px}
+.g-top button:hover{border-color:var(--blue)}
+.g-count{color:var(--mute);font-size:14px}
+.g-unit{margin:28px 0 0;scroll-margin-top:16px}
+.g-unit>h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font:700 22px/1.3 "Frank Ruhl Libre",serif;margin:0 0 4px}
+.g-unit>h2 .num{width:auto;font-size:15px;color:var(--acc)}
+.g-unit>h2 a{font:500 14px Heebo,sans-serif;margin-inline-start:auto}
+.g-grp{font:700 15px Heebo,sans-serif;color:var(--acc);margin:36px 0 0;padding-bottom:4px;border-bottom:2px solid var(--line)}
+details.fcd{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg);scroll-margin-top:16px}
+details.fcd>summary{list-style:none;cursor:pointer;padding:12px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
+details.fcd>summary::-webkit-details-marker{display:none}
+details.fcd>summary:hover{background:var(--paper);border-radius:14px}
+details.fcd>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.fcd-n{font:700 13px Heebo,sans-serif;color:#fff;background:var(--acc);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.fcd-t{font:700 17px/1.35 "Frank Ruhl Libre",serif}
+.fcd-q{grid-column:2/3;color:var(--mute);font-size:14px;line-height:1.45}
+.fcd-a{grid-row:1/3;grid-column:3;color:var(--blue);font-size:20px;transition:transform .15s}
+details.fcd[open] .fcd-a{transform:rotate(-90deg)}
+details.fcd[open]>summary{border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
+details.fcd .fc{margin:0;border:0;border-radius:0 0 14px 14px}
+details.fcd .fc-cap{display:none}
+.g-idx{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-inline-end:4px}
+.g-idx h3{font:700 15px Heebo,sans-serif;color:var(--acc);margin:18px 0 4px}
+.g-idx ol{list-style:none;margin:0;padding:0}
+.g-idx li a{display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--ink);line-height:1.35}
+.g-idx li a:hover{background:var(--paper)}
+.g-list>summary{list-style:none;cursor:pointer;font:700 15px Heebo,sans-serif;color:var(--blue);padding:10px 4px}
+.g-list>summary::-webkit-details-marker{display:none}
+.g-list>summary::after{content:" ▾"}
+@media(min-width:861px){.g-list>summary{display:none}}
+.g-idx a .cnt{margin-inline-start:auto;color:var(--mute);font-size:12.5px;flex:none}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.g-idx{position:static;max-height:none}.g-idx ol{columns:2;column-gap:12px}}
+@media(max-width:520px){.g-idx ol{columns:1}details.fcd>summary{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="brand"><img class="logo" src="data:image/png;base64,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" alt="לוגו מורנו" width="82" height="95"><div>
+<a class="home-top" href="index.html">→ כל הנושאים</a>
+<h1>תרשימי מחלוקת – הלכות ברכות</h1>
+<p>כל התרשימים במקום אחד: השאלה, השיטות, הנפקא מינות ו"למעשה". לחצו על תרשים כדי לפתוח אותו.</p>
+<a class="ask" href="berachot.html">← לסיכומים המלאים</a>
+</div></div>
+</header>
+<div class="wrap">
+<aside class="g-idx" aria-label="אינדקס התרשימים">
+<input class="search" id="q" type="search" placeholder="חיפוש בתרשימים (למשל: לימון, פלטה, חזון איש)" aria-label="חיפוש בתרשימים">
+<p class="empty" id="empty" hidden>לא נמצאו תרשימים.</p>
+<details class="g-list" id="gl" open><summary>רשימת היחידות</summary>
+<h3>מבוא</h3><ol><li><a href="#u1"><span class="num">1</span>הקדמה להלכות ברכות: סוגי הברכות ומשמעותן<span class="cnt">3</span></a></li></ol><h3>ברכות מיני דגן</h3><ol><li><a href="#u2"><span class="num">2</span>ברכת הגרעין, הדגן והקמח<span class="cnt">4</span></a></li><li><a href="#u3"><span class="num">3</span>תערובות דגנים<span class="cnt">3</span></a></li><li><a href="#u4"><span class="num">4</span>הגדרת הלחם – אפייה<span class="cnt">3</span></a></li><li><a href="#u5"><span class="num">5</span>הגדרת פת הבאה בכיסנין<span class="cnt">4</span></a></li><li><a href="#u6"><span class="num">6</span>קביעת סעודה על פת הבאה בכיסנין<span class="cnt">4</span></a></li><li><a href="#u7"><span class="num">7</span>לחם העובר עיבוד נוסף<span class="cnt">3</span></a></li></ol><h3>ברכת המזון</h3><ol><li><a href="#u8"><span class="num">8</span>ברכת המזון ומעין שלוש – מן התורה או מדרבנן<span class="cnt">3</span></a></li></ol><h3>שינוי מקום</h3><ol><li><a href="#u9"><span class="num">9</span>שינוי מקום בסעודה<span class="cnt">4</span></a></li><li><a href="#u10"><span class="num">10</span>פרטי הלכות שינוי מקום בסעודה<span class="cnt">3</span></a></li></ol><h3>מאכלים בסעודה, עיקר וטפל</h3><ol><li><a href="#u11"><span class="num">11</span>מאכלים הנאכלים בסעודה<span class="cnt">3</span></a></li><li><a href="#u12"><span class="num">12</span>דיני קינוח<span class="cnt">3</span></a></li><li><a href="#u13"><span class="num">13</span>העיקר פוטר את הטפלה<span class="cnt">4</span></a></li></ol><h3>פירות וירקות</h3><ol><li><a href="#u14"><span class="num">14</span>ברכת הפירות והירקות<span class="cnt">4</span></a></li><li><a href="#u15"><span class="num">15</span>הגדרת פירות וירקות<span class="cnt">2</span></a></li></ol><h3>סדר הקדימה</h3><ol><li><a href="#u16"><span class="num">16</span>סדר הקדימה בברכות האכילה<span class="cnt">4</span></a></li></ol><h3>הזימון</h3><ol><li><a href="#u17"><span class="num">17</span>הזימון<span class="cnt">4</span></a></li></ol><h3>ברכות השבח</h3><ol><li><a href="#u18"><span class="num">18</span>ברכת שהחיינו והטוב והמטיב<span class="cnt">3</span></a></li></ol>
+</details>
+</aside>
+<main>
+<div class="g-top"><button type="button" id="openall">פתח הכל</button><button type="button" id="closeall">סגור הכל</button><span class="g-count" id="cnt">61 תרשימים</span></div>
+<h2 class="g-grp">מבוא</h2><section class="g-unit" id="u1"><h2><span class="num">יחידה 1</span>הקדמה להלכות ברכות: סוגי הברכות ומשמעותן<a href="berachot.html#s1">לשיעור ←</a></h2><details class="fcd" id="c1-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">מהי ברכת המצוות?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"אשר קדשנו במצוותיו וציוונו" – מה תפקידה?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהי ברכת המצוות?</span></figcaption>
+<div class="fc-q">"אשר קדשנו במצוותיו וציוונו" – מה תפקידה?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ריטב"א · חת"ס</span><span class="fc-view">מגדירה את המעשה כמצווה</span><span class="fc-why">עבודת הנפש קודמת לעבודת הגוף</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 החינוך</span><span class="fc-view">שבח / בקשת רשות</span><span class="fc-why">שקידשנו ונתן לנו תורתו</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 רמב"ם · רמב"ן</span><span class="fc-view">כברכת הנהנין</span><span class="fc-why">הנפש נהנית ממצוות</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧘 לומר "לשם ייחוד" לפני הברכה</span></div>
+<div class="fc-res ca"><b>אין צורך</b> – הברכה עצמה ההכנה (נו"ב)</div>
+<div class="fc-res cb">—</div>
+<div class="fc-res cc">—</div>
+<div class="fc-case"><span>🔚 ברכה גם אחרי המצווה?</span></div>
+<div class="fc-res ca"><b>לא</b></div>
+<div class="fc-res cb"><b>לא</b></div>
+<div class="fc-res cc"><b>שייכת</b> – כבאכילה (רמב"ן)</div>
+</div>
+</figure></details><details class="fcd" id="c1-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">ספק אם בירך – חוזר?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">ספק אם בירך ברכה לפני אכילה</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>ספק אם בירך – חוזר?</span></figcaption>
+<div class="fc-q">ספק אם בירך ברכה לפני אכילה<small>"ספק ברכות להקל"</small></div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · מג"א</span><span class="fc-view">אינו חוזר</span><span class="fc-why">ספק ברכות להקל</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ר"י · מהרש"א · רעק"א</span><span class="fc-view">חוזר ומברך</span><span class="fc-why">ברכת הנהנין מתירה – אסור לאכול בלי</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍎 ספק אם בירך על התפוח</span></div>
+<div class="fc-res ca"><b>לא יברך</b></div>
+<div class="fc-res cb"><b>יברך</b></div>
+<div class="fc-case"><span>📿 ספק אם בירך על מצווה</span></div>
+<div class="fc-res cc all"><b>לא יברך</b> – ברכת המצוות אינה מעכבת</div>
+</div>
+</figure></details><details class="fcd" id="c1-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">נשים וברכת התורה</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">נשים פטורות מת"ת – ובכל זאת מברכות ברכת התורה (שו"ע מז, יד). למה?</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>נשים וברכת התורה</span></figcaption>
+<div class="fc-q">נשים פטורות מת"ת – ובכל זאת מברכות ברכת התורה (שו"ע מז, יד). למה?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 ב"י</span><span class="fc-view">חייבות ללמוד הלכותיהן</span><span class="fc-why">הר צבי: הכשר מצווה – אין מברכים!</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 גר"ח – ציץ אליעזר</span><span class="fc-view">"תורה בעי ברכה" – מתירה</span><span class="fc-why">אסור ללמוד בלי ברכה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 גר"ח – הר צבי</span><span class="fc-view">שבח על החיבור</span><span class="fc-why">קדושת ישראל דרך התורה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>👩 אשה לומדת גמרא לשמה</span></div>
+<div class="fc-res ca"><b>ספק</b> ברכה</div>
+<div class="fc-res cb"><b>מברכת</b></div>
+<div class="fc-res cc"><b>מברכת</b></div>
+</div>
+</figure></details></section><h2 class="g-grp">ברכות מיני דגן</h2><section class="g-unit" id="u2"><h2><span class="num">יחידה 2</span>ברכת הגרעין, הדגן והקמח<a href="berachot.html#s2">לשיעור ←</a></h2><details class="fcd" id="c2-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">גרעין וקמח – מה מברכים?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">גרעין חיטה, שעורים, קמח – כל שלב והברכה שלו</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>גרעין וקמח – מה מברכים?</span></figcaption>
+<div class="fc-q">גרעין חיטה, שעורים, קמח – כל שלב והברכה שלו</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 שו"ע · רמ"א</span><span class="fc-view">לפי הרגל האכילה</span><span class="fc-why">חיטה – האדמה; שעורים, קמח – שהכל</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ערוה"ש · פסקי תשובות</span><span class="fc-view">אין לברך</span><span class="fc-why">אין דרך לאכלם היום</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 אבודרהם</span><span class="fc-view">שעורים – כלום</span><span class="fc-why">מאכל בהמה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌾 גרעין חיטה קלוי</span></div>
+<div class="fc-res ca"><b>האדמה</b></div>
+<div class="fc-res cb"><b>צ"ע / אין לברך</b></div>
+<div class="fc-res cc"><b>האדמה</b></div>
+<div class="fc-case"><span>🥄 קמח לבן</span></div>
+<div class="fc-res ca"><b>שהכל</b></div>
+<div class="fc-res cb"><b>אין לברך</b></div>
+<div class="fc-res cc"><b>שהכל</b></div>
+</div>
+<span class="fc-link">אולי זו שאלת מציאות – היכן נמצא הגרעין בזמן ובמקום מסוים</span>
+</figure></details><details class="fcd" id="c2-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">שתיתא רכה – למה שהכל?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">קמח במים: עבה – מזונות; רכה – שהכל. למה?</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>שתיתא רכה – למה שהכל?</span></figcaption>
+<div class="fc-q">קמח במים: עבה – מזונות; רכה – שהכל. למה?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 שטמ"ק · מאירי · רשב"א</span><span class="fc-view">לרפואה</span><span class="fc-why">"לא אוכל ולא משקה אלא רפואה"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות · מ"ב</span><span class="fc-view">משקה</span><span class="fc-why">עשויה לשתות ולא לסעוד</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥣 דייסה נוזלית (לא לרפואה)</span></div>
+<div class="fc-res ca"><b>מזונות</b></div>
+<div class="fc-res cb"><b>שהכל</b></div>
+</div>
+</figure></details><details class="fcd" id="c2-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">דגן מבושל – מזונות או האדמה?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">גרעינים מבושלים – מתי נעשו "דייסה"?</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>דגן מבושל – מזונות או האדמה?</span></figcaption>
+<div class="fc-q">גרעינים מבושלים – מתי נעשו "דייסה"?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תר"י · רי"ד</span><span class="fc-view">נתבקעו ונדבקו</span><span class="fc-why">מזונות</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם · אג"מ</span><span class="fc-view">רק "מעשה קדרה"</span><span class="fc-why">גרעין שלם – האדמה גם כשנמעך</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 פמ"ג · מ"ב</span><span class="fc-view">די בהסרת הקליפה</span><span class="fc-why">גריסים – ספק</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍚 גרעיני חיטה שלמים שהתבקעו בבישול</span></div>
+<div class="fc-res ca"><b>מזונות</b></div>
+<div class="fc-res cb"><b>האדמה</b></div>
+<div class="fc-res cc"><b>מזונות</b></div>
+<div class="fc-case"><span>🥣 גריסים בלי קליפה שלא נמעכו</span></div>
+<div class="fc-res ca"><b>האדמה</b></div>
+<div class="fc-res cb"><b>מזונות</b> – מעשה קדרה</div>
+<div class="fc-res cc"><b>ספק</b> – בסעודה; המברכים מזונות – אין למחות</div>
+</div>
+</figure></details><details class="fcd" id="c2-4"><summary><span class="fcd-n">תרשים 4</span><span class="fcd-t">קמח מעורב שלא בושל</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">בצק עוגיות / פתיתי שיבולת שועל במים קרים</span></summary><figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>קמח מעורב שלא בושל</span></figcaption>
+<div class="fc-q">בצק עוגיות / פתיתי שיבולת שועל במים קרים</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 פשט השו"ע (רח, ו)</span><span class="fc-view">שהכל</span><span class="fc-why">מזונות רק במבושל או אפוי</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רש"י · רמב"ם · גרש"ז</span><span class="fc-view">מזונות</span><span class="fc-why">שתיתא – קמח קלוי במים, בלי בישול</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍪 בצק עוגיות</span></div>
+<div class="fc-res ca"><b>שהכל</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🥣 שיבולת שועל במים קרים שנדבקו</span></div>
+<div class="fc-res ca"><b>שהכל</b></div>
+<div class="fc-res cb"><b>מזונות</b> ועל המחיה</div>
+</div>
+</figure></details></section><section class="g-unit" id="u3"><h2><span class="num">יחידה 3</span>תערובות דגנים<a href="berachot.html#s3">לשיעור ←</a></h2><details class="fcd" id="c3-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">ברכה אחרונה על גרעין דגן</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">כוסס חיטה (האדמה) – מה מברכים אחריה?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>ברכה אחרונה על גרעין דגן</span></figcaption>
+<div class="fc-q">כוסס חיטה (האדמה) – מה מברכים אחריה?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · תוספות</span><span class="fc-view">נפשות – בספק</span><span class="fc-why">לא מצינו "על האדמה ועל פרי האדמה"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם · שו"ע</span><span class="fc-view">נפשות</span><span class="fc-why">פשוט (מראה הפנים)</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌾 חיטים שלוקות</span></div>
+<div class="fc-res ca"><b>לאכול בסעודה</b></div>
+<div class="fc-res cb"><b>נפשות</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב (יח)</b>: אם אכל שלא בסעודה – נפשות.</div>
+</figure></details><details class="fcd" id="c3-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">קמח בתבשיל – מתי מזונות?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"כל שיש בו מחמשת המינין – מזונות" – אלא אם הקמח לדבק</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>קמח בתבשיל – מתי מזונות?</span></figcaption>
+<div class="fc-q">"כל שיש בו מחמשת המינין – מזונות" – אלא אם הקמח לדבק</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">לטעם – עיקר</span><span class="fc-why">לדבק, ריח או צבע – טפל</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ט"ז · אליה רבה · מ"ב</span><span class="fc-view">קמח משמעותי לדבק – ספק</span><span class="fc-why">קשה להתעלם מכמות כזו</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 מאירי</span><span class="fc-view">גם שם התבשיל</span><span class="fc-why">קרוי על שם הדגן</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥣 קמח כדי להסמיך מרק</span></div>
+<div class="fc-res ca"><b>האדמה / שהכל</b></div>
+<div class="fc-res cb"><b>האדמה</b> (מיעוט)</div>
+<div class="fc-res cc"><b>לפי השם</b></div>
+<div class="fc-case"><span>🥜 הרבה קמח בשקדים לחולה – לדבק</span></div>
+<div class="fc-res ca"><b>טפל</b></div>
+<div class="fc-res cb"><b>ספק</b> – לגמעו בסעודה</div>
+<div class="fc-res cc">—</div>
+<div class="fc-case"><span>🍖 שניצל בפירורי לחם</span></div>
+<div class="fc-res cc all"><b>שהכל</b> – הציפוי טפל<span class="fc-s">שבט הלוי, להורות נתן</span></div>
+</div>
+</figure></details><details class="fcd" id="c3-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">פת מתערובת קמחים</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">לחם שרק חלק קטן ממנו קמח חיטה – המוציא וברכת המזון?</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>פת מתערובת קמחים</span></figcaption>
+<div class="fc-q">לחם שרק חלק קטן ממנו קמח חיטה – המוציא וברכת המזון?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 אשכול</span><span class="fc-view">תמיד פת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ר' יונה · שו"ע</span><span class="fc-view">רק עם כזית בכדי אכילת פרס</span><span class="fc-why">אחרת – המוציא ועל המחיה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 גר"א</span><span class="fc-view">בלי השיעור – נפשות</span><span class="fc-why">על המחיה – טעות סופר</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🫓 טורטייה עם מעט חיטה – לאחריה</span></div>
+<div class="fc-res ca"><b>ברכת המזון</b></div>
+<div class="fc-res cb"><b>על המחיה</b></div>
+<div class="fc-res cc"><b>נפשות</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: ירא שמיים יאכל בסעודה; העולם מברכים על המחיה – "יש להם על מי לסמוך". <b>אג"מ</b>: לאכול עד שיש כזית דגן.</div>
+</figure></details></section><section class="g-unit" id="u4"><h2><span class="num">יחידה 4</span>הגדרת הלחם – אפייה<a href="berachot.html#s4">לשיעור ←</a></h2><details class="fcd" id="c4-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">מהי אפייה? – ר' יוחנן וריש לקיש</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">מאפה באילפס (מחבת) בלי משקה – לחם?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהי אפייה? – ר' יוחנן וריש לקיש</span></figcaption>
+<div class="fc-q">מאפה באילפס (מחבת) בלי משקה – לחם?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ר' יוחנן</span><span class="fc-view">מעשה אילפס – לחם</span><span class="fc-why">"כל שהאור מהלך תחתיו"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ריש לקיש</span><span class="fc-view">רק תנור</span><span class="fc-why">"לחמכם בתנור אחד"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍳 הרתיח את המחבת ולבסוף הדביק</span></div>
+<div class="fc-res cc all"><b>לחם לכו"ע</b> – כעין תנור (עולא)</div>
+<div class="fc-case"><span>🔥 הדביק ולבסוף הרתיח</span></div>
+<div class="fc-res ca"><b>לחם</b></div>
+<div class="fc-res cb"><b>פטור</b> – כחמה</div>
+<div class="fc-case"><span>💧 ע"י משקה (בישול / טיגון עמוק)</span></div>
+<div class="fc-res cc all"><b>אינו אפייה לכו"ע</b> (תוספות)<span class="fc-s">מעט שמן למשוח – לא משקה (ריב"ש, רמ"א)</span></div>
+<div class="fc-case"><span>🥯 בייגל – נחלט ואחר כך נאפה</span></div>
+<div class="fc-res cc all"><b>המוציא</b> – חזר ואפאו בתנור (שו"ע קסח, יד)</div>
+</div>
+</figure></details><details class="fcd" id="c4-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">עיסה עבה שבושלה או טוגנה</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">לש עיסה עבה ובישל / טיגן אותה – חלה? המוציא?</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>עיסה עבה שבושלה או טוגנה</span></figcaption>
+<div class="fc-q">לש עיסה עבה ובישל / טיגן אותה – חלה? המוציא?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ר"ת</span><span class="fc-view">עבה – לחם</span><span class="fc-why">חלה משעת גלגול; המנחות המטוגנות – המוציא</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ר"ש משאנץ · רמב"ן · רמב"ם</span><span class="fc-view">הולך אחר דעת הלש</span><span class="fc-why">"שמא תימלך לעשותה עיסה"</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 תלמיד ר' יונה</span><span class="fc-view">חלה – כן; ברכה – לא</span><span class="fc-why">"נתבטל מתורת לחם"</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥟 לש לבשל ובישל</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>פטור מחלה · מזונות</b></div>
+<div class="fc-res cc"><b>חייב בחלה · מזונות</b></div>
+<div class="fc-case"><span>🔄 לש לאפות ונמלך לבשל</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>חייב · המוציא</b> (בגדי ישע, ב"ח)</div>
+<div class="fc-res cc"><b>חייב · מזונות</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע (קסח, יג)</b>: בישל או טיגן – מזונות; <b>ירא שמים יצא ידי שניהם</b> (בסעודה). <b>מג"א</b>: אין מקום לחומרה.</div>
+</figure></details><details class="fcd" id="c4-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">פסטה, בייגל וקוגל</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">גם לר"ת – צריך "תוריתא דנהמא". מה עם מבושל שחזר ונאפה?</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>פסטה, בייגל וקוגל</span></figcaption>
+<div class="fc-q">גם לר"ת – צריך "תוריתא דנהמא". מה עם מבושל שחזר ונאפה?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מאירי · רא"ש · יראים · חזו"א</span><span class="fc-view">נאפה – לחם</span><span class="fc-why">אפייה אחר בישול</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רמב"ן</span><span class="fc-view">רק מה שלא היה ראוי לפני כן</span><span class="fc-why">נתבשל כל צרכו – אין לו חיוב</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥯 בייגל</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>המוציא</b> – אינו ראוי אחרי החליטה</div>
+<div class="fc-case"><span>🍝 קוגל אטריות</span></div>
+<div class="fc-res ca"><b>ספק</b> – אין תואר לחם; שמן רב</div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🍝 פסטה</span></div>
+<div class="fc-res cc all"><b>מזונות לכו"ע</b> – אין תואר לחם (רמ"א)</div>
+</div>
+<div class="fc-hal"><b>ברכת הבית</b>: קוגל – ספק ספקא, מזונות. <b>אור לציון</b>: אטריות – מזונות גם בקביעות.</div>
+</figure></details></section><section class="g-unit" id="u5"><h2><span class="num">יחידה 5</span>הגדרת פת הבאה בכיסנין<a href="berachot.html#s5">לשיעור ←</a></h2><details class="fcd" id="c5-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">מהי פת הבאה בכיסנין?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"פת ולא פת" – שלושה פירושים, ושו"ע: הלכה כדברי כולם</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהי פת הבאה בכיסנין?</span></figcaption>
+<div class="fc-q">"פת ולא פת" – שלושה פירושים, ושו"ע: הלכה כדברי כולם</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רש"י</span><span class="fc-view">מתוקה – לקינוח</span><span class="fc-why">תבלין הרבה, מאכלה מועט</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רב האי גאון</span><span class="fc-view">נכסס – יבש</span><span class="fc-why">"יביש הוה כיסנין"</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 ר"ח</span><span class="fc-view">כיסים ממולאים</span><span class="fc-why">סוכר, שקדים ואגוזים</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍪 עוגייה</span></div>
+<div class="fc-res ca"><b>כיסנין</b></div>
+<div class="fc-res cb">—</div>
+<div class="fc-res cc">—</div>
+<div class="fc-case"><span>🥨 קרקר / בייגלה</span></div>
+<div class="fc-res ca">—</div>
+<div class="fc-res cb"><b>כיסנין</b></div>
+<div class="fc-res cc">—</div>
+<div class="fc-case"><span>🥐 מאפה במילוי מתוק</span></div>
+<div class="fc-res ca">—</div>
+<div class="fc-res cb">—</div>
+<div class="fc-res cc"><b>כיסנין</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע (קסח, ז)</b>: כל אחד מהם – מזונות, ואם קבע – המוציא.</div>
+</figure></details><details class="fcd" id="c5-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">כמה תוספת טעם עושה כיסנין?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">לחם עם מעט סוכר / מי פירות – "לחמניות מזונות"</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>כמה תוספת טעם עושה כיסנין?</span></figcaption>
+<div class="fc-q">לחם עם מעט סוכר / מי פירות – "לחמניות מזונות"</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 שו"ע · כה"ח (ספרדים)</span><span class="fc-view">טעם ניכר</span><span class="fc-why">מספק (ב"י)</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רמ"א · ט"ז · מ"ב</span><span class="fc-view">הטעם משתלט – עיקר</span><span class="fc-why">חלות שבת מתובלות – המוציא</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍞 חלה מתוקה של שבת</span></div>
+<div class="fc-res ca"><b>מזונות</b> (ירא שמים יחוש)</div>
+<div class="fc-res cb"><b>המוציא</b></div>
+<div class="fc-case"><span>✈️ "לחמניות מזונות" במטוס</span></div>
+<div class="fc-res ca"><b>מזונות</b> – אם הטעם ניכר</div>
+<div class="fc-res cb"><b>ספק המוציא</b> – "מכשול לרבים"</div>
+<div class="fc-case"><span>🍯 לעקי"ך – רוב דבש ותבלין</span></div>
+<div class="fc-res cc all"><b>כיסנין לכו"ע</b></div>
+</div>
+</figure></details><details class="fcd" id="c5-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">פת ממולאת – פיצה וסמבוסק</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">פת עם בשר, דגים או גבינה</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>פת ממולאת – פיצה וסמבוסק</span></figcaption>
+<div class="fc-q">פת עם בשר, דגים או גבינה</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מג"א</span><span class="fc-view">לחם</span><span class="fc-why">בשר ודגים – מזון, לא קינוח</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ט"ז</span><span class="fc-view">כיסנין</span><span class="fc-why">אין חילוק – גם בשר מלפת</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ביה"ל · גרש"ז</span><span class="fc-view">לפי מטרת המאפה</span><span class="fc-why">לשובע – לחם; לנשנוש – כיסנין</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍕 פיצה בארץ ישראל</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-res cc"><b>המוציא</b> – אוכלים לסעודה</div>
+<div class="fc-case"><span>🥟 סמבוסק בקידוש</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-res cc"><b>מזונות</b></div>
+</div>
+<div class="fc-hal"><b>ילקוט יוסף</b>: פיצה – המוציא; סמבוסק – מזונות.</div>
+</figure></details><details class="fcd" id="c5-4"><summary><span class="fcd-n">תרשים 4</span><span class="fcd-t">בלילה רכה – פנקייק, קרפ, וופל</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">עיסה נשפכת שנאפתה – לחם?</span></summary><figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>בלילה רכה – פנקייק, קרפ, וופל</span></figcaption>
+<div class="fc-q">עיסה נשפכת שנאפתה – לחם?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוס' הרא"ש · שו"ע</span><span class="fc-view">שלוש דרגות</span><span class="fc-why">עבה – לחם; טרוקנין – כיסנין; טריתא – מזונות תמיד</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 מג"א · טור</span><span class="fc-view">גם טריתא – לחם אם קבע</span><span class="fc-why">לאחר אפייה</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥞 קרפ דק – קבע עליו</span></div>
+<div class="fc-res ca"><b>מזונות</b> ועל המחיה</div>
+<div class="fc-res cb"><b>המוציא</b></div>
+<div class="fc-case"><span>🧇 וופל</span></div>
+<div class="fc-res ca"><b>ספק</b> (ר"י – רק בסעודה)</div>
+<div class="fc-res cb"><b>המוציא</b> אם קבע</div>
+</div>
+<div class="fc-hal"><b>ט"ז</b>: אין לקבוע סעודה על בלילה רכה. <b>גרש"ז</b>: חביתיות דקות ווופלים – מזונות אף שקבע.</div>
+</figure></details></section><section class="g-unit" id="u6"><h2><span class="num">יחידה 6</span>קביעת סעודה על פת הבאה בכיסנין<a href="berachot.html#s6">לשיעור ←</a></h2><details class="fcd" id="c6-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">ברכה אחרונה על כיסנין בלי קביעות</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">אכל מעט פת הבאה בכיסנין – מה לאחריו?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>ברכה אחרונה על כיסנין בלי קביעות</span></figcaption>
+<div class="fc-q">אכל מעט פת הבאה בכיסנין – מה לאחריו?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף</span><span class="fc-view">לא כלום</span><span class="fc-why">אין אכילה קבועה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רש"י · תר"י</span><span class="fc-view">בורא נפשות</span><span class="fc-why">אין בה הזכרת המאכל</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רשב"א · תוספות</span><span class="fc-view">מעין שלוש</span><span class="fc-why">לא גרע מתאנים וענבים</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍪 שלוש עוגיות</span></div>
+<div class="fc-res ca"><b>כלום</b></div>
+<div class="fc-res cb"><b>נפשות</b></div>
+<div class="fc-res cc"><b>על המחיה</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע (קסח, ו)</b>: מזונות ומעין שלוש.</div>
+</figure></details><details class="fcd" id="c6-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">קביעות – שיעור אחרים או שובע אישי?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"כל שאחרים קובעים עליו סעודה" – ומה אם הוא עצמו שבע?</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>קביעות – שיעור אחרים או שובע אישי?</span></figcaption>
+<div class="fc-q">"כל שאחרים קובעים עליו סעודה" – ומה אם הוא עצמו שבע?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · שו"ע</span><span class="fc-view">רק שיעור אחרים</span><span class="fc-why">"בטלה דעתו אצל כל אדם"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ראב"ד · רמב"ם</span><span class="fc-view">הנמוך מביניהם</span><span class="fc-why">גם אם הוא קבע – המוציא</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>😋 אכל מעט עוגה ושבע</span></div>
+<div class="fc-res ca"><b>מזונות · מעין שלוש</b></div>
+<div class="fc-res cb"><b>המוציא · ברכת המזון</b></div>
+<div class="fc-case"><span>🍰 אכל שיעור ולא שבע</span></div>
+<div class="fc-res cc all"><b>המוציא · ברכת המזון</b></div>
+<div class="fc-case"><span>👴 זקן שאוכל מעט</span></div>
+<div class="fc-res cc all"><b>לפי בני מינו</b> (ביה"ל)</div>
+</div>
+</figure></details><details class="fcd" id="c6-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">כמה הוא שיעור קביעת סעודה?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">כמה עוגה צריך לאכול כדי לברך המוציא?</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>כמה הוא שיעור קביעת סעודה?</span></figcaption>
+<div class="fc-q">כמה עוגה צריך לאכול כדי לברך המוציא?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוספת יוה"כ · מ"ב (לכתחילה)</span><span class="fc-view">3–4 ביצים</span><span class="fc-why">כשיעור סעודה לעירוב</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 שו"ע הרב · ערוה"ש</span><span class="fc-view">חצי עשרון</span><span class="fc-why">≈1.2 ליטר – כמן</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 אג"מ · גר"א</span><span class="fc-view">סעודת ערב ובוקר במקום</span><span class="fc-why">"אין אדם אוכל ליטרא וחצי"</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍰 230 גרם עוגה</span></div>
+<div class="fc-res ca"><b>המוציא</b> (לכתחילה ליטול על פת)</div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-res cc"><b>לפי המקום</b></div>
+</div>
+<div class="fc-hal"><b>פסקי תשובות / וזאת הברכה</b>: עד ~230 גרם – מזונות; מעל 280 – המוציא; ביניהם – ספק, לאכול בסעודה.</div>
+</figure></details><details class="fcd" id="c6-4"><summary><span class="fcd-n">תרשים 4</span><span class="fcd-t">האם שאר המאכלים מצטרפים?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">עוגה עם בשר, דגים וסלטים בחתונה / קידוש</span></summary><figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>האם שאר המאכלים מצטרפים?</span></figcaption>
+<div class="fc-q">עוגה עם בשר, דגים וסלטים בחתונה / קידוש</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מג"א · אג"מ</span><span class="fc-view">מצטרפים</span><span class="fc-why">"ליל פורים וברית מילה"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 דרך החיים · גרש"ז</span><span class="fc-view">רק מה שמלפת את הפת</span><span class="fc-why">מה שנאכל לעצמו – לא</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ברכי יוסף · ילקוט יוסף</span><span class="fc-view">לא מצטרפים</span><span class="fc-why">משערים בפת בלבד</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>💒 קייקס בחתונה בלי נטילה</span></div>
+<div class="fc-res ca"><b>אסור</b> – ליטול (אג"מ)</div>
+<div class="fc-res cb"><b>תלוי מה אכל עמם</b></div>
+<div class="fc-res cc"><b>מזונות</b></div>
+<div class="fc-case"><span>🍲 קידוש עם קוגל וטשולנט</span></div>
+<div class="fc-res ca"><b>ספק</b> – שש"כ בשם גרש"ז</div>
+<div class="fc-res cb"><b>לא</b> – נאכלים לעצמם</div>
+<div class="fc-res cc"><b>מזונות</b></div>
+</div>
+</figure></details></section><section class="g-unit" id="u7"><h2><span class="num">יחידה 7</span>לחם העובר עיבוד נוסף<a href="berachot.html#s7">לשיעור ←</a></h2><details class="fcd" id="c7-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">לחם שבושל או הודבק – מה הקריטריון?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">פירורי לחם במרק – מתי הם עדיין "פת"?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>לחם שבושל או הודבק – מה הקריטריון?</span></figcaption>
+<div class="fc-q">פירורי לחם במרק – מתי הם עדיין "פת"?<small>רב יוסף: כזית · רבא: תוריתא דנהמא</small></div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רש"י</span><span class="fc-view">מבושל – רק צורת הפת</span><span class="fc-why">למסקנה כרב ששת ורבא</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות</span><span class="fc-view">צורת הפת בלבד</span><span class="fc-why">כזית – סימן שבדרך כלל שומר צורה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ר"ת · רא"ש · ר' יונה</span><span class="fc-view">מבושל – כזית; מודבק – כזית או צורה</span><span class="fc-why">מפורר בלבד – תמיד לחם</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍲 פרוסה גדולה שבושלה ונמחקה צורתה</span></div>
+<div class="fc-res ca"><b>מזונות</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-res cc"><b>המוציא</b> – יש כזית</div>
+<div class="fc-case"><span>🍯 פירורים קטנים מודבקים בדבש, ניכר שהם פת</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>המוציא</b></div>
+<div class="fc-res cc"><b>המוציא</b></div>
+<div class="fc-case"><span>💧 לחם שרוי במים בלי בישול</span></div>
+<div class="fc-res cc all"><b>המוציא</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע (קסח, י)</b>: כר' יונה. ובניגוד לכיסנין – קביעת סעודה לא משנה.</div>
+</figure></details><details class="fcd" id="c7-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">לחם מטוגן – כבישול או כהדבקה?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">פרנץ' טוסט, קרוטונים, מצה בריי</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>לחם מטוגן – כבישול או כהדבקה?</span></figcaption>
+<div class="fc-q">פרנץ' טוסט, קרוטונים, מצה בריי</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מ"ב · ילקוט יוסף</span><span class="fc-view">טיגון כבישול</span><span class="fc-why">פחות מכזית – בסעודה / מזונות</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 חזון איש</span><span class="fc-view">טיגון כהדבקה</span><span class="fc-why">צורת הפת מספיקה</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍞 פרנץ' טוסט מפרוסה שלמה</span></div>
+<div class="fc-res cc all"><b>המוציא</b> – יש כזית</div>
+<div class="fc-case"><span>🥗 קרוטונים קטנים מטוגנים</span></div>
+<div class="fc-res ca"><b>ספק – בסעודה</b> (ילקוט יוסף: מזונות)</div>
+<div class="fc-res cb"><b>המוציא</b></div>
+<div class="fc-case"><span>🍳 מצה בריי מפתיתים</span></div>
+<div class="fc-res ca"><b>בסעודה</b></div>
+<div class="fc-res cb"><b>המוציא</b> – ניכר שהן מצה</div>
+</div>
+</figure></details><details class="fcd" id="c7-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">קניידלך – גיבול מחדש של קמח מצה</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"בשערסן" – מה מקנה שם לחם: האפייה המקורית או החדשה?</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>קניידלך – גיבול מחדש של קמח מצה</span></figcaption>
+<div class="fc-q">"בשערסן" – מה מקנה שם לחם: האפייה המקורית או החדשה?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מג"א · שו"ע הרב</span><span class="fc-view">האפייה המקורית</span><span class="fc-why">גיבול לכזית מחזיר שם לחם</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 אבן העוזר · מ"ב</span><span class="fc-view">רק אפייה מחדש</span><span class="fc-why">בבישול שם לחם פקע</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥟 קניידל בגודל כזית ויותר</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🍪 קמח מצה שגובל ונאפה</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>בסעודה</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב (נט)</b>: קניידלך – מזונות, וכן המנהג. <b>חת"ס</b>: יפרר שיהיה פחות מכזית.</div>
+</figure></details></section><h2 class="g-grp">ברכת המזון</h2><section class="g-unit" id="u8"><h2><span class="num">יחידה 8</span>ברכת המזון ומעין שלוש – מן התורה או מדרבנן<a href="berachot.html#s8">לשיעור ←</a></h2><details class="fcd" id="c8-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">מעין שלוש – מן התורה?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"ואכלת ושבעת וברכת" – רק על לחם, או גם על שבעת המינים?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מעין שלוש – מן התורה?</span></figcaption>
+<div class="fc-q">"ואכלת ושבעת וברכת" – רק על לחם, או גם על שבעת המינים?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רש"י · תלמיד ר' יונה</span><span class="fc-view">דרבנן</span><span class="fc-why">"ארץ" הפסיק הענין</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 בה"ג · רשב"א · רמב"ן · תוס' הרא"ש</span><span class="fc-view">דאורייתא</span><span class="fc-why">שתי רמות: מפורטת ללחם, תמציתית לשאר</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍇 ספק אם בירך מעין שלוש על ענבים</span></div>
+<div class="fc-res ca"><b>אינו חוזר</b></div>
+<div class="fc-res cb"><b>חוזר ומברך</b></div>
+</div>
+</figure></details><details class="fcd" id="c8-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">מה מחויב בברכת המזון מן התורה?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">הזן · הארץ · בונה ירושלים – מה מהם דאורייתא?</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>מה מחויב בברכת המזון מן התורה?</span></figcaption>
+<div class="fc-q">הזן · הארץ · בונה ירושלים – מה מהם דאורייתא?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רשב"א · טור · חזו"א</span><span class="fc-view">שלוש ברכות</span><span class="fc-why">המטבע הקבוע – ממשה ויהושע</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ה · דגול מרבבה</span><span class="fc-view">שלושה עניינים</span><span class="fc-why">מזון, ארץ, ירושלים – בכל נוסח</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 רמב"ם · רמב"ן</span><span class="fc-view">ברכה "כל אחד כפי דעתו"</span><span class="fc-why">הפסוקים אסמכתא</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧩 יודע רק ברכה אחת</span></div>
+<div class="fc-res ca"><b>לא יברך</b> – מעכבות (מג"א)</div>
+<div class="fc-res cb"><b>לא יברך</b></div>
+<div class="fc-res cc"><b>יברך מה שיודע</b> (אבן העוזר)</div>
+<div class="fc-case"><span>👷 פועלים – שתי ברכות</span></div>
+<div class="fc-res ca"><b>עקירה בשב ואל תעשה</b> (תוספות)</div>
+<div class="fc-res cb"><b>יצאו</b> – הארץ וירושלים כלולות</div>
+<div class="fc-res cc"><b>אין קושיה</b> – אין מניין ברכות</div>
+<div class="fc-case"><span>🔁 בירך על המחיה על לחם</span></div>
+<div class="fc-res ca"><b>לא יצא</b> (ב"ח, דרישה)</div>
+<div class="fc-res cb"><b>יצא</b></div>
+<div class="fc-res cc"><b>יצא</b></div>
+</div>
+<div class="fc-hal"><b>ברכת ה'</b>: בירך על המחיה על לחם – יצא; ואם שבע – נכון ליטול, לאכול כזית ולברך ברכת המזון. <b>יביע אומר</b>: אינו חוזר.</div>
+</figure></details><details class="fcd" id="c8-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">ברית ותורה – מעכבים?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"כל שלא אמר ברית ותורה… לא יצא"</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>ברית ותורה – מעכבים?</span></figcaption>
+<div class="fc-q">"כל שלא אמר ברית ותורה… לא יצא"</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 שו"ע · נשמת אדם · פמ"ג</span><span class="fc-view">מעכב</span><span class="fc-why">"לא יצא" – גם מן התורה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רא"ה · חזו"א</span><span class="fc-view">לכתחילה בלבד</span><span class="fc-why">במעין שלוש לא מזכירים</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🤔 ספק אם הזכיר ברית ותורה</span></div>
+<div class="fc-res ca"><b>חוזר</b> (נשמת אדם)</div>
+<div class="fc-res cb"><b>אינו חוזר</b></div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: ספק – אינו חוזר; ממילא אומרים מתוך הרגל.</div>
+</figure></details></section><h2 class="g-grp">שינוי מקום</h2><section class="g-unit" id="u9"><h2><span class="num">יחידה 9</span>שינוי מקום בסעודה<a href="berachot.html#s9">לשיעור ←</a></h2><details class="fcd" id="c9-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">שינוי מקום באמצע סעודה</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">יצא באמצע הסעודה וחזר – צריך לברך?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>שינוי מקום באמצע סעודה</span></figcaption>
+<div class="fc-q">יצא באמצע הסעודה וחזר – צריך לברך?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · רמב"ם (כרב ששת)</span><span class="fc-view">צריך לברך</span><span class="fc-why">"לא סמכינן אשינויא"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · רשב"ם (כרב חסדא)</span><span class="fc-view">תלוי במאכל</span><span class="fc-why">טעון ברכה במקומו – "לקיבעא קמא הדר"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍞 סעודת פת</span></div>
+<div class="fc-res ca"><b>מברך</b></div>
+<div class="fc-res cb"><b>אינו מברך</b> – חוזר לקביעותו</div>
+<div class="fc-case"><span>🍎 אכילת פירות</span></div>
+<div class="fc-res ca"><b>מברך</b></div>
+<div class="fc-res cb"><b>מברך</b></div>
+</div>
+</figure></details><details class="fcd" id="c9-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">ברכה אחרונה למפרע?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">יצא ממקומו – האם בירך על מה שאכל?</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>ברכה אחרונה למפרע?</span></figcaption>
+<div class="fc-q">יצא ממקומו – האם בירך על מה שאכל?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם · שו"ע</span><span class="fc-view">"הרי פסק אכילתו"</span><span class="fc-why">ברכה אחרונה למפרע וברכה חדשה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות · רמ"א</span><span class="fc-view">רק היסח הדעת</span><span class="fc-why">"למפרע" בברייתא – עצה בלבד</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍞 יצא באמצע סעודת פת</span></div>
+<div class="fc-res ca"><b>ברכת המזון</b> ושוב <b>המוציא</b></div>
+<div class="fc-res cb"><b>אינו מברך כלל</b></div>
+<div class="fc-case"><span>🍪 יצא באמצע אכילת עוגיות</span></div>
+<div class="fc-res ca"><b>מעין שלוש</b> ושוב <b>מזונות</b></div>
+<div class="fc-res cb"><b>רק ברכה ראשונה</b> על מה שיאכל</div>
+</div>
+<div class="fc-hal"><b>כה"ח</b>: גם הספרדים נוטים לרמ"א – לא לצאת לכתחילה, ואם יצא – לא יברך שוב.</div>
+</figure></details><details class="fcd" id="c9-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">מה טעון ברכה במקומו?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">מאיזה מאכל ברכה אחרונה "קובעת מקום"?</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>מה טעון ברכה במקומו?</span></figcaption>
+<div class="fc-q">מאיזה מאכל ברכה אחרונה "קובעת מקום"?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רשב"א · גר"א</span><span class="fc-view">רק פת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · ב"י</span><span class="fc-view">פת ומיני דגן</span><span class="fc-why">"ברכה שהוא זן"</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 רמב"ם · רשב"ם</span><span class="fc-view">גם שבעת המינים</span><span class="fc-why">מעין שלוש – ברכה חשובה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍰 עוגה – יצא באמצע</span></div>
+<div class="fc-res ca"><b>הפסק</b></div>
+<div class="fc-res cb"><b>לא הפסק</b></div>
+<div class="fc-res cc"><b>לא הפסק</b></div>
+<div class="fc-case"><span>🍇 ענבים – יצא באמצע</span></div>
+<div class="fc-res ca"><b>הפסק</b></div>
+<div class="fc-res cb"><b>הפסק</b></div>
+<div class="fc-res cc"><b>לא הפסק</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: לכתחילה לברך במקומו גם על שבעת המינים.</div>
+</figure></details><details class="fcd" id="c9-4"><summary><span class="fcd-n">תרשים 4</span><span class="fcd-t">מהו "הפליג"?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">יציאה קצרה מהחדר – הפסק?</span></summary><figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>מהו "הפליג"?</span></figcaption>
+<div class="fc-q">יציאה קצרה מהחדר – הפסק?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 כ"מ · מ"ב</span><span class="fc-view">יציאה מפתח הבית</span><span class="fc-why">הרחיק ממקומו</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 יעב"ץ · שו"ע הרב</span><span class="fc-view">רק שהייה</span><span class="fc-why">"הפליג" – שהה בדברים</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🚪 יצא רגע לחצר לקרוא לחבר</span></div>
+<div class="fc-res ca"><b>הפסק</b> (בפירות)</div>
+<div class="fc-res cb"><b>אינו הפסק</b></div>
+<div class="fc-case"><span>🚻 הלך לבית הכסא</span></div>
+<div class="fc-res cc all"><b>אינו הפסק</b> בסעודת פת (רמ"א)<span class="fc-s">ביה"ל: בפירות – הפסק</span></div>
+</div>
+</figure></details></section><section class="g-unit" id="u10"><h2><span class="num">יחידה 10</span>פרטי הלכות שינוי מקום בסעודה<a href="berachot.html#s10">לשיעור ←</a></h2><details class="fcd" id="c10-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">מחדר לחדר – שינוי מקום?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"מבית לבית" – ומה עם חדר אחר באותו בית?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מחדר לחדר – שינוי מקום?</span></figcaption>
+<div class="fc-q">"מבית לבית" – ומה עם חדר אחר באותו בית?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · ר"ח · רא"ש · חיי אדם</span><span class="fc-view">שינוי מקום</span><span class="fc-why">"מבית לבית" = מחדר לחדר</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רש"י · רי"ץ גיאת · מגיד משנה</span><span class="fc-view">אינו שינוי</span><span class="fc-why">רק בקידוש חמור יותר</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍎 אוכל פירות ועבר לסלון</span></div>
+<div class="fc-res ca"><b>מברך שוב</b></div>
+<div class="fc-res cb"><b>אינו מברך</b></div>
+<div class="fc-case"><span>🍷 קידוש בחדר אחד וסעודה בחדר אחר</span></div>
+<div class="fc-res cc all"><b>אינו במקום סעודה</b> – "מאיגרא לארעא"</div>
+<div class="fc-case"><span>🛋️ בתוך טרקלין גדול</span></div>
+<div class="fc-res cc all"><b>אינו שינוי מקום</b></div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: לכתחילה להימנע; בדיעבד – אינו מברך (ספק ברכות להקל).</div>
+</figure></details><details class="fcd" id="c10-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">מה מגדיר "מקום"? – מחיצות או דעת</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">עבר למקום אחר כשהיה בדעתו מתחילה</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>מה מגדיר "מקום"? – מחיצות או דעת</span></figcaption>
+<div class="fc-q">עבר למקום אחר כשהיה בדעתו מתחילה</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רמ"א · מ"ב</span><span class="fc-view">דעת – רק תחת גג אחד</span><span class="fc-why">"והוא שיהיו שני המקומות בבית אחד"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ראב"ד · ט"ז · אבן העוזר</span><span class="fc-view">דעת מועילה גם לבית אחר</span><span class="fc-why">הכל תלוי בדעת</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🏠 תכנן לעבור לחדר אחר</span></div>
+<div class="fc-res cc all"><b>אינו מברך</b></div>
+<div class="fc-case"><span>🏡 תכנן להמשיך אצל השכן</span></div>
+<div class="fc-res ca"><b>מברך</b> (גרש"ז: דירה אחרת – כבית אחר)</div>
+<div class="fc-res cb"><b>אינו מברך</b></div>
+<div class="fc-case"><span>🌳 מגן לגן</span></div>
+<div class="fc-res cc all"><b>מברך</b> – אף שהיה דעתו (שו"ע קעח, ג)</div>
+</div>
+<div class="fc-hal"><b>שבט הלוי</b>: יציאה למטבח לצורך הסעודה – אינה הפסק.</div>
+</figure></details><details class="fcd" id="c10-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">אכילה מתמשכת – הולכי דרכים</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">אוכל תוך כדי הליכה ממקום למקום</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>אכילה מתמשכת – הולכי דרכים</span></figcaption>
+<div class="fc-q">אוכל תוך כדי הליכה ממקום למקום</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 ט"ז · חיי אדם</span><span class="fc-view">פטור – היה דעתו לכך</span><span class="fc-why">כראב"ד</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 מג"א · אג"מ</span><span class="fc-view">פטור – לא קבע מקום</span><span class="fc-why">אכילה אחת</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍬 מסטיק / ממתק ברחוב</span></div>
+<div class="fc-res cc all"><b>ברכה אחת</b> – כל עוד אין הפסק</div>
+<div class="fc-case"><span>🍪 אחז עוגייה בבית ויצא איתה</span></div>
+<div class="fc-res ca"><b>מברך שוב</b> – כל פתיתה דבר אחר (חיי אדם)</div>
+<div class="fc-res cb"><b>אינו מברך</b> – בירך כשהתכונן לצאת (אג"מ)</div>
+</div>
+</figure></details></section><h2 class="g-grp">מאכלים בסעודה, עיקר וטפל</h2><section class="g-unit" id="u11"><h2><span class="num">יחידה 11</span>מאכלים הנאכלים בסעודה<a href="berachot.html#s11">לשיעור ←</a></h2><details class="fcd" id="c11-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">מה פוטרת ברכת המוציא?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"דברים הבאים מחמת הסעודה" – מה הם?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מה פוטרת ברכת המוציא?</span></figcaption>
+<div class="fc-q">"דברים הבאים מחמת הסעודה" – מה הם?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רש"י · בה"ג</span><span class="fc-view">מה שמלפת את הפת</span><span class="fc-why">טפל ללחם</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש</span><span class="fc-view">מה שקובעים עליו סעודה</span><span class="fc-why">מסגרת הסעודה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רשב"א</span><span class="fc-view">כל מה שבא להזין</span><span class="fc-why">"להשביע הם באין"</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥣 דייסה בסעודה</span></div>
+<div class="fc-res ca"><b>מברך לפניה</b></div>
+<div class="fc-res cb"><b>פטורה</b></div>
+<div class="fc-res cc"><b>פטורה</b></div>
+<div class="fc-case"><span>🍗 עוף ואורז בלי לחם</span></div>
+<div class="fc-res ca"><b>פטור</b> – רגיל ללפת</div>
+<div class="fc-res cb"><b>פטור</b></div>
+<div class="fc-res cc"><b>פטור</b></div>
+<div class="fc-case"><span>🍇 פירות באמצע הסעודה</span></div>
+<div class="fc-res cc all"><b>ברכה ראשונה בלבד</b> – ברכת המזון פוטרת אחריהם</div>
+</div>
+<div class="fc-hal"><b>שו"ע (קעז, א)</b>: מחמת הסעודה – שדרך ללפת בהם את הפת, אפילו בלא פת. <b>ביה"ל</b>: גם מה שבא למזון ולשובע.</div>
+</figure></details><details class="fcd" id="c11-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">בשר או דייסה אחרי שמשך ידו מהפת</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">משך ידיו מן הפת – ואז הגיע עוד מנה</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>בשר או דייסה אחרי שמשך ידו מהפת</span></figcaption>
+<div class="fc-q">משך ידיו מן הפת – ואז הגיע עוד מנה</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · שו"ע</span><span class="fc-view">ברכה לפני ואחרי</span><span class="fc-why">נגמרה מסגרת הסעודה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רשב"א</span><span class="fc-view">פטור</span><span class="fc-why">"הן בעצמן מזון"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥩 בשר אחרי שסיים לאכול פת</span></div>
+<div class="fc-res ca"><b>ברכה לפני ואחרי</b></div>
+<div class="fc-res cb"><b>פטור</b></div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: בשר – יברך; דייסה – פטורה כמזון; ספק ברכות להקל.</div>
+</figure></details><details class="fcd" id="c11-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">אכל רק כזית חלה "לחובה"</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">אוכל מעט פת רק כדי לפטור, ובאמת אינו רוצה לחם</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>אכל רק כזית חלה "לחובה"</span></figcaption>
+<div class="fc-q">אוכל מעט פת רק כדי לפטור, ובאמת אינו רוצה לחם</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מג"א · מחצית השקל · מ"ב</span><span class="fc-view">אינו פוטר – חוץ משבת</span><span class="fc-why">בשבת ויו"ט – הפת עיקר</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ערוה"ש</span><span class="fc-view">פוטר</span><span class="fc-why">המוציא קובע מסגרת</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 אגרות משה</span><span class="fc-view">תלוי בכזית בכדי אכילת פרס</span><span class="fc-why">פחות – אין זו סעודה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍞 בחול: חצי פרוסה ואחר כך ארוחה שלמה</span></div>
+<div class="fc-res ca"><b>יברך על כל מאכל</b> (או שלא יאכל פת)</div>
+<div class="fc-res cb"><b>פטור</b></div>
+<div class="fc-res cc"><b>כזית – פטור; פחות – יברך</b></div>
+<div class="fc-case"><span>🕯️ בשבת: כזית חלה ושאר המאכלים</span></div>
+<div class="fc-res ca"><b>פטור</b></div>
+<div class="fc-res cb"><b>פטור</b></div>
+<div class="fc-res cc"><b>פטור</b></div>
+</div>
+</figure></details></section><section class="g-unit" id="u12"><h2><span class="num">יחידה 12</span>דיני קינוח<a href="berachot.html#s12">לשיעור ←</a></h2><details class="fcd" id="c12-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">קינוח – "לאחר הסעודה" בימינו</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">קינוח מתוק בסוף הסעודה, לפני ברכת המזון</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>קינוח – "לאחר הסעודה" בימינו</span></figcaption>
+<div class="fc-q">קינוח מתוק בסוף הסעודה, לפני ברכת המזון</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · שו"ע · אור זרוע</span><span class="fc-view">"אינו מצוי בינינו"</span><span class="fc-why">לא מושכים ידינו מן הפת – ברכה ראשונה בלבד</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 טור · שבט הלוי · אור לציון</span><span class="fc-view">מצוי כשמסלקים שולחן</span><span class="fc-why">קבע עצמו מחדש</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍨 גלידה בסוף ארוחה רגילה</span></div>
+<div class="fc-res cc all"><b>ברכה ראשונה</b> – ברכת המזון פוטרת אחריה</div>
+<div class="fc-case"><span>💒 חתונה – פינו שולחנות ומביאים קינוח</span></div>
+<div class="fc-res ca"><b>ברכה ראשונה בלבד</b></div>
+<div class="fc-res cb"><b>ברכה לפני ואחרי</b></div>
+</div>
+<div class="fc-hal"><b>גרש"ז</b>: מפנים לריקודים ויודעים שתבוא מנה אחרונה – אין היסח הדעת.</div>
+</figure></details><details class="fcd" id="c12-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">אחרי "הב לן ונברך" – מותר לאכול?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">הסיח דעתו מהאכילה לפני ברכת המזון</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>אחרי "הב לן ונברך" – מותר לאכול?</span></figcaption>
+<div class="fc-q">הסיח דעתו מהאכילה לפני ברכת המזון</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · תוספות</span><span class="fc-view">מותר – בברכה חדשה</span><span class="fc-why">היסח הדעת מחייב רק ברכה ראשונה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ר' יונה · ר"ן</span><span class="fc-view">בפת – בלי ברכה; בשתייה – מברך</span><span class="fc-why">האכילה נמשכת</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רשב"א · ראב"ד</span><span class="fc-view">אסור</span><span class="fc-why">כמים אחרונים</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍰 אמר "הב לן" ורוצה עוד עוגה</span></div>
+<div class="fc-res ca"><b>מזונות</b> ואוכל</div>
+<div class="fc-res cb"><b>אוכל בלי ברכה</b></div>
+<div class="fc-res cc"><b>לא יאכל</b></div>
+<div class="fc-case"><span>💧 אחרי מים אחרונים</span></div>
+<div class="fc-res cc all"><b>לא יאכל</b> עד שיברך (שו"ע קעט, א)</div>
+<div class="fc-case"><span>🧑‍🤝‍🧑 אורח אמר "הב לן"</span></div>
+<div class="fc-res cc all"><b>אין היסח הדעת</b> עד שיאמר בעה"ב</div>
+</div>
+<div class="fc-hal"><b>ביה"ל, וזאת הברכה</b>: אין הכרעה – לא לאכול אחרי "הב לן".</div>
+</figure></details><details class="fcd" id="c12-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">עוגות בתוך הסעודה</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">פת הבאה בכיסנין לקינוח – נפטרה בהמוציא?</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>עוגות בתוך הסעודה</span></figcaption>
+<div class="fc-q">פת הבאה בכיסנין לקינוח – נפטרה בהמוציא?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רשב"א</span><span class="fc-view">נפטרה</span><span class="fc-why">ראויה להמוציא</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 שו"ע · מג"א</span><span class="fc-view">מברך</span><span class="fc-why">לקינוח, שלא מחמת הסעודה</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍪 עוגיות יבשות בסוף הסעודה</span></div>
+<div class="fc-res ca"><b>לא מברך</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🥐 רוגלך ממולא</span></div>
+<div class="fc-res ca"><b>לא מברך</b></div>
+<div class="fc-res cb"><b>מזונות</b> – "המברך לא הפסיד" (ביה"ל)</div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: לעק"ך וכעכים – לא יברך. <b>חיי אדם</b>: הטוב ביותר – לכוון בהמוציא לפטור את הקינוחים.</div>
+</figure></details></section><section class="g-unit" id="u13"><h2><span class="num">יחידה 13</span>העיקר פוטר את הטפלה<a href="berachot.html#s13">לשיעור ←</a></h2><details class="fcd" id="c13-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">מתי הלחם טפל?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"מליח ופת עמו – מברך על המליח ופוטר את הפת"</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מתי הלחם טפל?</span></figcaption>
+<div class="fc-q">"מליח ופת עמו – מברך על המליח ופוטר את הפת"</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 תר"י · רש"י</span><span class="fc-view">דין מיוחד – פירות גינוסר</span><span class="fc-why">בכל מאכל אחר הלחם אינו טפל</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות · רמב"ם</span><span class="fc-view">כשהלחם רק מאזן</span><span class="fc-why">נאכל מכורח מאכל אחר</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥃 יי"ש עם מעט עוגה לעדן</span></div>
+<div class="fc-res ca"><b>מברך על העוגה</b></div>
+<div class="fc-res cb"><b>שהכל בלבד</b> – אם ברור שהעוגה לעידון (מג"א)</div>
+<div class="fc-case"><span>🐟 מליח להנאתו ולחם לאזן</span></div>
+<div class="fc-res cc all"><b>מברך על הלחם</b> – אינו אוכל את המליח מכורח</div>
+</div>
+<div class="fc-hal"><b>של"ה, ערוה"ש</b>: עדיף להימנע מהספק – לברך על כל אחד בנפרד.</div>
+</figure></details><details class="fcd" id="c13-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">איך העיקר פוטר את הטפל?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">דג מלוח על קרקר – "מה אתה אוכל?"</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>איך העיקר פוטר את הטפל?</span></figcaption>
+<div class="fc-q">דג מלוח על קרקר – "מה אתה אוכל?"</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 בעל המאור · אבני נזר · אג"מ</span><span class="fc-view">הטפל פטור מברכה</span><span class="fc-why">"דג מלוח" – הקרקר רק עוזר</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 חזו"א</span><span class="fc-view">ברכת העיקר חלה על הטפל</span><span class="fc-why">"דג וקרקר" – מאכל אחד</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍪 אוכל עוגה לפני היין (שלא על בטן ריקה)</span></div>
+<div class="fc-res ca"><b>אין מה לברך</b></div>
+<div class="fc-res cb"><b>חייב לברך</b> – עוד לא בירך על העיקר</div>
+<div class="fc-case"><span>🐟 פחות מכזית דג ויותר מכזית לחם</span></div>
+<div class="fc-res ca"><b>אין ברכה אחרונה</b> (אג"מ) / נפשות (אבני נזר)</div>
+<div class="fc-res cb"><b>לפי העיקר</b></div>
+</div>
+<div class="fc-hal"><b>ט"ז</b>: טפל לפני יין – <b>שהכל</b>. <b>פמ"ג</b>: עדיף לא לאכול רק כהכנה.</div>
+</figure></details><details class="fcd" id="c13-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">מי העיקר – החשוב או הרוב?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">תערובת בלי דגן, ששני רכיביה משמעותיים</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>מי העיקר – החשוב או הרוב?</span></figcaption>
+<div class="fc-q">תערובת בלי דגן, ששני רכיביה משמעותיים</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם · ט"ז</span><span class="fc-view">החשוב</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · גר"א · בא"ח</span><span class="fc-view">הרוב</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥗 סלט – רוב חסה, מעט אגוזים יקרים</span></div>
+<div class="fc-res ca"><b>העץ</b></div>
+<div class="fc-res cb"><b>האדמה</b></div>
+<div class="fc-case"><span>🌾 יש דגן בתערובת</span></div>
+<div class="fc-res cc all"><b>מזונות</b> – הדגן עיקר</div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: אם ברור לו מה העיקר בעיניו – לפיו.</div>
+</figure></details><details class="fcd" id="c13-4"><summary><span class="fcd-n">תרשים 4</span><span class="fcd-t">מתי מחפשים עיקר בכלל?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">מאכל מורכב – ברכה אחת או לכל רכיב?</span></summary><figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>מתי מחפשים עיקר בכלל?</span></figcaption>
+<div class="fc-q">מאכל מורכב – ברכה אחת או לכל רכיב?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ערוה"ש · ר' משה לוי</span><span class="fc-view">ניכר ומשמעותי – לכל אחד</span><span class="fc-why">בכל נגיסה שניהם – ברכה אחת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 גר"ז · ר' עובדיה</span><span class="fc-view">דגן פוטר הכל</span><span class="fc-why">"כל שמברכים על הדגן"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍫 קרמבו / וופל שוקולד</span></div>
+<div class="fc-res ca"><b>שהכל</b> (העלים טפלים) / שתי ברכות</div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🍦 גביע גלידה</span></div>
+<div class="fc-res ca"><b>שהכל</b> – הגביע לנוחות</div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🍲 חמין</span></div>
+<div class="fc-res ca"><b>ברכה לכל סוג ניכר</b></div>
+<div class="fc-res cb"><b>מזונות</b> – ביה"ל: למעוך יחד</div>
+</div>
+<div class="fc-hal"><b>עצה</b>: לאכול קצת מהגביע לבד קודם ולברך עליו.</div>
+</figure></details></section><h2 class="g-grp">פירות וירקות</h2><section class="g-unit" id="u14"><h2><span class="num">יחידה 14</span>ברכת הפירות והירקות<a href="berachot.html#s14">לשיעור ←</a></h2><details class="fcd" id="c14-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">ירקות מבושלים – שלקות</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">ירק שבישלו – האדמה או שהכל?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>ירקות מבושלים – שלקות</span></figcaption>
+<div class="fc-q">ירק שבישלו – האדמה או שהכל?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רי"ף · שו"ע הרב</span><span class="fc-view">תמיד האדמה</span><span class="fc-why">כפת – נשתנה ע"י האור ונשאר</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · רשב"א · שו"ע</span><span class="fc-view">לפי המצב המעולה</span><span class="fc-why">יש יתרון למצב אחד – רק בו האדמה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ראב"ד</span><span class="fc-view">רק המצב האולטימטיבי</span><span class="fc-why">אין יתרון – המצב הטבעי</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧄 שום מבושל</span></div>
+<div class="fc-res ca"><b>האדמה</b></div>
+<div class="fc-res cb"><b>שהכל</b></div>
+<div class="fc-res cc"><b>שהכל</b></div>
+<div class="fc-case"><span>🥔 תפוח אדמה חי</span></div>
+<div class="fc-res ca"><b>שהכל</b></div>
+<div class="fc-res cb"><b>שהכל</b></div>
+<div class="fc-res cc"><b>שהכל</b></div>
+<div class="fc-case"><span>🥕 גזר מבושל (טעים גם חי)</span></div>
+<div class="fc-res ca"><b>האדמה</b></div>
+<div class="fc-res cb"><b>האדמה</b></div>
+<div class="fc-res cc"><b>לפי המעולה</b></div>
+</div>
+<div class="fc-hal"><b>מג"א</b>: טעים חי – האדמה גם אם מבושל עדיף. <b>חיי אדם</b>: לפי מטרת הנטיעה.</div>
+</figure></details><details class="fcd" id="c14-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">מי בישול ומיץ</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"מיא דסלקא כסלקא" – ומה עם בירה וקפה?</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>מי בישול ומיץ</span></figcaption>
+<div class="fc-q">"מיא דסלקא כסלקא" – ומה עם בירה וקפה?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוספות · רא"ש</span><span class="fc-view">רק מי בישול – וכשהבישול גם לאכילה</span><span class="fc-why">מיץ – אינו קולט טעם</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רשב"א</span><span class="fc-view">לפי הדרך הרגילה להפיק טעם</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 בה"ג</span><span class="fc-view">כל מיץ כמי בישול</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍺 בירה</span></div>
+<div class="fc-res ca"><b>שהכל</b> – מבשלים בשביל הנוזל</div>
+<div class="fc-res cb"><b>שהכל</b></div>
+<div class="fc-res cc"><b>האדמה?</b></div>
+<div class="fc-case"><span>🍲 מרק ירקות</span></div>
+<div class="fc-res ca"><b>האדמה</b> (בתנאים)</div>
+<div class="fc-res cb"><b>האדמה</b> – בירקות לבישול</div>
+<div class="fc-res cc"><b>האדמה</b></div>
+</div>
+<div class="fc-hal"><b>כה"ח, ברכת ה'</b>: ספרדים – אין לברך האדמה על מרק ירקות.</div>
+</figure></details><details class="fcd" id="c14-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">מיץ פירות – העץ?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">מיץ תפוזים / תפוחים</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>מיץ פירות – העץ?</span></figcaption>
+<div class="fc-q">מיץ תפוזים / תפוחים</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · מ"ב</span><span class="fc-view">שהכל</span><span class="fc-why">מה שנועד לשתייה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רשב"א</span><span class="fc-view">העץ – אם רגילים לסחוט</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 חזו"א</span><span class="fc-view">זנים שמגדלים למיץ – העץ</span><span class="fc-why">גם לרא"ש</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍊 מיץ תפוזים טבעי</span></div>
+<div class="fc-res ca"><b>שהכל</b></div>
+<div class="fc-res cb"><b>העץ</b></div>
+<div class="fc-res cc"><b>העץ</b> – אם זן למיץ</div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: שהכל; ואם בירך העץ – לא יחזור.</div>
+</figure></details><details class="fcd" id="c14-4"><summary><span class="fcd-n">תרשים 4</span><span class="fcd-t">פרי מרוסק – ריבה וטחינה</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">פרי שנמעך – עדיין "העץ"?</span></summary><figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>פרי מרוסק – ריבה וטחינה</span></figcaption>
+<div class="fc-q">פרי שנמעך – עדיין "העץ"?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם · שו"ע · ספרדים</span><span class="fc-view">תמיד העץ</span><span class="fc-why">טרימא</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תרוה"ד · רמ"א · מ"ב</span><span class="fc-view">מעוך כליל – שהכל</span><span class="fc-why">רש"י, טור; בספק – שהכל</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍓 ריבה שהפרי אינו ניכר</span></div>
+<div class="fc-res ca"><b>העץ</b></div>
+<div class="fc-res cb"><b>שהכל</b></div>
+<div class="fc-case"><span>🍎 רסק תפוחים</span></div>
+<div class="fc-res ca"><b>העץ</b></div>
+<div class="fc-res cb"><b>שהכל</b></div>
+<div class="fc-case"><span>🫘 טחינה</span></div>
+<div class="fc-res ca"><b>האדמה</b> (אבן העוזר)</div>
+<div class="fc-res cb"><b>שהכל</b></div>
+</div>
+</figure></details></section><section class="g-unit" id="u15"><h2><span class="num">יחידה 15</span>הגדרת פירות וירקות<a href="berachot.html#s15">לשיעור ←</a></h2><details class="fcd" id="c15-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">מהו עץ? – שתי הגדרות</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">שתי הגדרות יסוד לאילן</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהו עץ? – שתי הגדרות</span></figcaption>
+<div class="fc-q">שתי הגדרות יסוד לאילן</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם · תוספתא</span><span class="fc-view">גזע שאינו מוציא עלים מעיקרו</span><span class="fc-why">עלים מהבסיס – ירק</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רש"י · גאונים</span><span class="fc-view">אותו ענף מניב שוב</span><span class="fc-why">"איתיה לגווזא והדר מפיק"</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רא"ש · ריטב"א</span><span class="fc-view">נותן פרי שנה אחר שנה</span><span class="fc-why">אין צורך לזרוע</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍌 בננה</span></div>
+<div class="fc-res cc all"><b>האדמה</b> – עלים מתלבשים מהעיקר (שו"ע רג, ג)</div>
+<div class="fc-case"><span>🍓 תות שדה – שיח שמתייבש ופורח משרשיו</span></div>
+<div class="fc-res ca"><b>האדמה</b></div>
+<div class="fc-res cb"><b>האדמה</b></div>
+<div class="fc-res cc"><b>העץ</b></div>
+<div class="fc-case"><span>🌹 ורדים קטנים – ענפים חדשים כל שנה</span></div>
+<div class="fc-res ca">—</div>
+<div class="fc-res cb"><b>האדמה</b></div>
+<div class="fc-res cc"><b>עץ</b> – חייבים בערלה</div>
+</div>
+<div class="fc-hal"><b>שו"ע (רג, ב)</b>: תותים – האדמה. <b>עולת תמיד</b>: בספק – האדמה (ולערלה – לחומרה).</div>
+</figure></details><details class="fcd" id="c15-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">פרי בשנתו הראשונה – חציל ופפאיה</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">שיח עם גזע שנותן פרי כבר בשנה הראשונה</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>פרי בשנתו הראשונה – חציל ופפאיה</span></figcaption>
+<div class="fc-q">שיח עם גזע שנותן פרי כבר בשנה הראשונה</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 כפתור ופרח · שבט הלוי · גרי"ש</span><span class="fc-view">אילן</span><span class="fc-why">גזע שאינו מוציא עלים מעיקרו</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רדב"ז · ר' עובדיה · חזו"א</span><span class="fc-view">ירק</span><span class="fc-why">אין אילן שעושה פרי בתוך שנתו</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍆 חציל</span></div>
+<div class="fc-res ca"><b>ערלה – אסור</b></div>
+<div class="fc-res cb"><b>האדמה</b> · אין ערלה</div>
+<div class="fc-case"><span>🥭 פפאיה</span></div>
+<div class="fc-res ca"><b>ערלה</b> (שבט הלוי: אינו מוחה במקילים)</div>
+<div class="fc-res cb"><b>האדמה</b> · אין ערלה</div>
+<div class="fc-case"><span>🌺 פסיפלורה</span></div>
+<div class="fc-res ca"><b>להחמיר בערלה</b> (גרי"ש)</div>
+<div class="fc-res cb"><b>ירק</b> (ר' מרדכי אליהו, ילקוט יוסף)</div>
+</div>
+<div class="fc-hal"><b>ר' משה לוי</b>: פפאיה – לערלה כאילן, לברכה האדמה.</div>
+</figure></details></section><h2 class="g-grp">סדר הקדימה</h2><section class="g-unit" id="u16"><h2><span class="num">יחידה 16</span>סדר הקדימה בברכות האכילה<a href="berachot.html#s16">לשיעור ←</a></h2><details class="fcd" id="c16-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">מהו "חביב"?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">החביב קודם – אבל לפי מה?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהו "חביב"?</span></figcaption>
+<div class="fc-q">החביב קודם – אבל לפי מה?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">מה שרוצה עכשיו</span><span class="fc-why">הודאה – חוויה סובייקטיבית</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · ר' יונה · שו"ע</span><span class="fc-view">מה שבדרך כלל ערב לו</span><span class="fc-why">מדד אישי וקבוע</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍎 בדרך כלל אוהב תפוח, עכשיו מתחשק לו אגס</span></div>
+<div class="fc-res ca"><b>אגס</b></div>
+<div class="fc-res cb"><b>תפוח</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: אשכנזים – כרא"ש; שניהם חביבים – מה שרוצה עכשיו.</div>
+</figure></details><details class="fcd" id="c16-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">שבעת המינים מול החביב</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">תמר (שבעת המינים) ותפוח החביב עליו</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>שבעת המינים מול החביב</span></figcaption>
+<div class="fc-q">תמר (שבעת המינים) ותפוח החביב עליו</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם (כחכמים)</span><span class="fc-view">החביב קודם</span><span class="fc-why">שבעת המינים – רק כשאין חביב</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 סמ"ק · אליה רבה</span><span class="fc-view">שבעת המינים תמיד</span><span class="fc-why">כר' יהודה – גם בברכות שונות</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רא"ש · שו"ע</span><span class="fc-view">שוות – שבעת המינים; שונות – כרצונו</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌴 תמר ותפוח (העץ – שוות)</span></div>
+<div class="fc-res ca"><b>תפוח</b></div>
+<div class="fc-res cb"><b>תמר</b></div>
+<div class="fc-res cc"><b>תמר</b></div>
+<div class="fc-case"><span>🍇 ענבים ומלפפון (שונות)</span></div>
+<div class="fc-res ca"><b>החביב</b></div>
+<div class="fc-res cb"><b>ענבים</b></div>
+<div class="fc-res cc"><b>כרצונו</b></div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: בשונות – החביב; ואם פרי משבעת המינים חביב בדרך כלל – ודאי יקדימו.</div>
+</figure></details><details class="fcd" id="c16-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">יין לפני פירות?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"הגפן" מסוימת – אבל ענב שלישי בפסוק ותמר שני</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>יין לפני פירות?</span></figcaption>
+<div class="fc-q">"הגפן" מסוימת – אבל ענב שלישי בפסוק ותמר שני</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רבינו פרץ · רמ"א · בא"ח</span><span class="fc-view">יין קודם</span><span class="fc-why">ברכה מסוימת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ר' עובדיה · מנהג העולם</span><span class="fc-view">פירות קודם</span><span class="fc-why">אין לבטל מנהג קדום</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍷 יין ותמרים בקידוש</span></div>
+<div class="fc-res ca"><b>הגפן</b> ואחר כך <b>העץ</b></div>
+<div class="fc-res cb"><b>העץ</b> ואחר כך <b>הגפן</b></div>
+</div>
+</figure></details><details class="fcd" id="c16-4"><summary><span class="fcd-n">תרשים 4</span><span class="fcd-t">מזונות – קודמת לכל?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">אורז ותבשיל דגן מול שבעת המינים</span></summary><figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>מזונות – קודמת לכל?</span></figcaption>
+<div class="fc-q">אורז ותבשיל דגן מול שבעת המינים</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ט"ז · לבוש · טור</span><span class="fc-view">"חשבון" – מקום בפסוק + מזונות</span><span class="fc-why">דגן במזונות קודם להגפן</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 אבן העוזר · מ"ב · ר' משה לוי</span><span class="fc-view">מזונות קודמת מצד עצמה</span><span class="fc-why">הודאה על התזונה</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍚 אורז וזיתים</span></div>
+<div class="fc-res ca"><b>זית קודם</b></div>
+<div class="fc-res cb"><b>אורז קודם</b></div>
+<div class="fc-case"><span>🥣 דייסת שעורים ויין</span></div>
+<div class="fc-res cc all"><b>מזונות</b> ואחר כך <b>הגפן</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב (ריא, לה)</b>: המוציא → מזונות → הגפן → שבעת המינים → העץ/האדמה (לפי החביב) → שהכל.</div>
+</figure></details></section><h2 class="g-grp">הזימון</h2><section class="g-unit" id="u17"><h2><span class="num">יחידה 17</span>הזימון<a href="berachot.html#s17">לשיעור ←</a></h2><details class="fcd" id="c17-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">מהו הזימון?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">הכנה לברכת המזון – או הודאה עצמאית על האכילה המשותפת?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהו הזימון?</span></figcaption>
+<div class="fc-q">הכנה לברכת המזון – או הודאה עצמאית על האכילה המשותפת?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם · גאונים</span><span class="fc-view">הזמנה והכנה לברכה</span><span class="fc-why">ת"ק – "את ה' אלוקיך"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רש"י · רבי</span><span class="fc-view">הודאה עצמאית</span><span class="fc-why">"ברוך שאכלנו משלו" – "גדלו לה' אתי"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🔄 ענה לזימון ורוצה להמשיך לאכול</span></div>
+<div class="fc-res ca"><b>חייב לברך מיד</b> – אכילה = סעודה חדשה</div>
+<div class="fc-res cb"><b>ממשיך ומברך בסוף</b></div>
+<div class="fc-case"><span>🚪 אחד ממהר – והאחרים עוד לא מברכים</span></div>
+<div class="fc-res ca"><b>אין זימון</b> (ב"ח)</div>
+<div class="fc-res cb"><b>מזמנים</b> – ואחר כך ממשיכים</div>
+<div class="fc-case"><span>⏪ שכחו לזמן ובירכו</span></div>
+<div class="fc-res cc all"><b>אין זימון למפרע</b> – ההודאה סמוכה לאכילה</div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: לשכנע את האחרים לברך; במקום הפסד – יברך לבד.</div>
+</figure></details><details class="fcd" id="c17-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">מי מצטרף לזימון בשלושה?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">השלישי לא אכל לחם</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>מי מצטרף לזימון בשלושה?</span></figcaption>
+<div class="fc-q">השלישי לא אכל לחם</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · רמב"ם</span><span class="fc-view">כזית פת</span><span class="fc-why">בשלושה חייבים בסיס של פת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 י"א בשו"ע</span><span class="fc-view">כזית דגן</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רבנו יונה</span><span class="fc-view">כל מאכל או משקה</span><span class="fc-why">די ברוב שאכלו פת</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥤 שניים אכלו פת והשלישי שתה קולה</span></div>
+<div class="fc-res ca"><b>אין זימון</b></div>
+<div class="fc-res cb"><b>אין זימון</b></div>
+<div class="fc-res cc"><b>מזמנים</b></div>
+<div class="fc-case"><span>🍰 השלישי אכל עוגה</span></div>
+<div class="fc-res ca"><b>אין זימון</b></div>
+<div class="fc-res cb"><b>מזמנים</b></div>
+<div class="fc-res cc"><b>מזמנים</b></div>
+</div>
+<div class="fc-hal"><b>למעשה</b>: מצרפים מי שאכל או שתה כל דבר (חוץ ממים).</div>
+</figure></details><details class="fcd" id="c17-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">עד היכן הזימון?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">מי שעצר את אכילתו לענות – עד מתי ימתין?</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>עד היכן הזימון?</span></figcaption>
+<div class="fc-q">מי שעצר את אכילתו לענות – עד מתי ימתין?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רב נחמן · רי"ף · שו"ע</span><span class="fc-view">עד "נברך"</span><span class="fc-why">הקריאה המשותפת היא ההודאה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רב ששת · תוספות · רא"ש · רמ"א</span><span class="fc-view">עד "הזן"</span><span class="fc-why">הזימון מתייחס לברכה ממשית</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🎤 המזמן התחיל ברכת הזן</span></div>
+<div class="fc-res ca"><b>יכול לחזור לאכילתו / להתחיל לבד</b></div>
+<div class="fc-res cb"><b>ישמע "הזן" מפי המזמן</b></div>
+</div>
+</figure></details><details class="fcd" id="c17-4"><summary><span class="fcd-n">תרשים 4</span><span class="fcd-t">קטן מצטרף לזימון?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">קטן היודע למי מברכים</span></summary><figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>קטן מצטרף לזימון?</span></figcaption>
+<div class="fc-q">קטן היודע למי מברכים</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · רמב"ם · שו"ע</span><span class="fc-view">מצטרף</span><span class="fc-why">גם בן שבע-שמונה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות · רמ"א</span><span class="fc-view">רק מבן י"ג</span><span class="fc-why">קטן "פורח"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧒 שני מבוגרים וילד בן 9</span></div>
+<div class="fc-res ca"><b>מזמנים</b> (ילקוט יוסף: מגיל 6, קטן אחד)</div>
+<div class="fc-res cb"><b>אין זימון</b></div>
+</div>
+<div class="fc-hal"><b>נשים לעצמן</b>: שו"ע – רשות; רא"ש, גר"א – חובה; מ"ב: היום ראוי שיזמנו.</div>
+</figure></details></section><h2 class="g-grp">ברכות השבח</h2><section class="g-unit" id="u18"><h2><span class="num">יחידה 18</span>ברכת שהחיינו והטוב והמטיב<a href="berachot.html#s18">לשיעור ←</a></h2><details class="fcd" id="c18-1"><summary><span class="fcd-n">תרשים 1</span><span class="fcd-t">על מה "שהחיינו"?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">הזמן החוזר או שמחת הלב?</span></summary><figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>על מה "שהחיינו"?</span></figcaption>
+<div class="fc-q">הזמן החוזר או שמחת הלב?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רב שרירא גאון</span><span class="fc-view">מזמן לזמן</span><span class="fc-why">לכן אין סומכים על הברכה על כלים</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · ב"ח</span><span class="fc-view">שמחת הלב</span><span class="fc-why">מברכים בשעת הקנייה, לפני השימוש</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 רשב"א</span><span class="fc-view">שניהם</span><span class="fc-why">זמן – חובה; שמחה – רשות</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>👔 קנה חליפה חדשה</span></div>
+<div class="fc-res ca"><b>לא מברך</b></div>
+<div class="fc-res cb"><b>שהחיינו</b></div>
+<div class="fc-res cc"><b>רשות</b></div>
+<div class="fc-case"><span>🤔 ספק אם צריך לברך – והוא שמח</span></div>
+<div class="fc-res ca"><b>לא יברך</b></div>
+<div class="fc-res cb"><b>מברך</b> – אין ברכה לבטלה</div>
+<div class="fc-res cc"><b>על השמחה – מברך</b></div>
+<div class="fc-case"><span>🕯️ חג</span></div>
+<div class="fc-res cc all"><b>שהחיינו</b> – חובה</div>
+</div>
+</figure></details><details class="fcd" id="c18-2"><summary><span class="fcd-n">תרשים 2</span><span class="fcd-t">מתנה – "שהחיינו" או "הטוב והמטיב"?</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">קיבל מתנה חשובה</span></summary><figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>מתנה – "שהחיינו" או "הטוב והמטיב"?</span></figcaption>
+<div class="fc-q">קיבל מתנה חשובה</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · שו"ע</span><span class="fc-view">הטוב והמטיב</span><span class="fc-why">גם הנותן נהנה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ראב"ד · רשב"א</span><span class="fc-view">שהחיינו</span><span class="fc-why">בבבלי אין הטוב והמטיב בלי שותף</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 גר"א</span><span class="fc-view">הטוב והמטיב – כל דבר בחינם</span><span class="fc-why">כירושלמי – מציאה, ירושה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🎁 מתנה</span></div>
+<div class="fc-res ca"><b>הטוב והמטיב</b></div>
+<div class="fc-res cb"><b>שהחיינו</b></div>
+<div class="fc-res cc"><b>הטוב והמטיב</b></div>
+<div class="fc-case"><span>💰 מציאה / ירושה</span></div>
+<div class="fc-res ca"><b>שהחיינו</b></div>
+<div class="fc-res cb"><b>שהחיינו</b></div>
+<div class="fc-res cc"><b>הטוב והמטיב</b></div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: במתנה – <b>שהחיינו</b>: כלול בהטוב והמטיב, ובספק מברכים את המינימלית.</div>
+</figure></details><details class="fcd" id="c18-3"><summary><span class="fcd-n">תרשים 3</span><span class="fcd-t">לידת ילד</span><span class="fcd-a" aria-hidden="true">‹</span><span class="fcd-q">"ילדה אשתו זכר – הטוב והמטיב"</span></summary><figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>לידת ילד</span></figcaption>
+<div class="fc-q">"ילדה אשתו זכר – הטוב והמטיב"</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רשב"א</span><span class="fc-view">הטוב והמטיב להורים</span><span class="fc-why">תועלת משותפת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רי"ף · רמב"ם · ערוה"ש</span><span class="fc-view">רק בנסיבות מיוחדות</span><span class="fc-why">מי שהשתוקק לבן</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 ציץ אליעזר</span><span class="fc-view">תמיד – בשורה טובה</span><span class="fc-why">גם על בת</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>👶 נולד בן</span></div>
+<div class="fc-res ca"><b>הטוב והמטיב</b></div>
+<div class="fc-res cb"><b>בדרך כלל לא</b></div>
+<div class="fc-res cc"><b>הטוב והמטיב</b></div>
+<div class="fc-case"><span>👧 נולדה בת</span></div>
+<div class="fc-res ca"><b>כבן</b> (כיום אין הבדל)</div>
+<div class="fc-res cb"><b>בדרך כלל לא</b></div>
+<div class="fc-res cc"><b>הטוב והמטיב</b></div>
+<div class="fc-case"><span>👀 סבא רואה את התינוק לראשונה</span></div>
+<div class="fc-res ca"><b>שהחיינו</b> (מ"ב)</div>
+<div class="fc-res cb"><b>שהחיינו</b> (מ"ב)</div>
+<div class="fc-res cc"><b>שהחיינו</b><span class="fc-s">גרש"ז מפקפק</span></div>
+</div>
+</figure></details></section>
+</main>
+</div>
+<script>
+if(matchMedia('(max-width:860px)').matches)document.getElementById('gl').open=false;
+document.querySelectorAll('.g-idx li a').forEach(a=>a.addEventListener('click',()=>{if(matchMedia('(max-width:860px)').matches)document.getElementById('gl').open=false;}));
+const all=[...document.querySelectorAll('details.fcd')];
+document.getElementById('openall').onclick=()=>all.forEach(d=>{if(!d.hidden)d.open=true});
+document.getElementById('closeall').onclick=()=>all.forEach(d=>d.open=false);
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),empty=document.getElementById('empty');
+const norm=t=>t.replace(/[֑-ׇ"'״׳]/g,'').toLowerCase();
+const txt=new Map(all.map(d=>[d,norm(d.closest('.g-unit').querySelector('h2').textContent+' '+d.textContent)]));
+q.addEventListener('input',()=>{const v=norm(q.value.trim());let k=0;
+ all.forEach(d=>{const hit=!v||txt.get(d).includes(v);d.hidden=!hit;if(hit)k++;});
+ document.querySelectorAll('.g-unit').forEach(u=>u.hidden=![...u.querySelectorAll('details.fcd')].some(d=>!d.hidden));
+ document.querySelectorAll('.g-grp').forEach(h=>{let e=h.nextElementSibling,any=false;while(e&&!e.classList.contains('g-grp')){if(!e.hidden)any=true;e=e.nextElementSibling;}h.hidden=!any;});
+ document.querySelectorAll('.g-idx li').forEach(li=>{const u=document.querySelector(li.firstElementChild.getAttribute('href'));li.hidden=u.hidden;});
+ document.querySelectorAll('.g-idx h3').forEach(h=>h.hidden=![...h.nextElementSibling.children].some(li=>!li.hidden));
+ cnt.textContent=v?'נמצאו: '+k:'61 תרשימים';empty.hidden=k>0;});
+function fromHash(){const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);
+ if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView({block:'start'});}}
+addEventListener('hashchange',fromHash);fromHash();
+all.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)history.replaceState(null,'','#'+d.id)}));
+</script>
+</body>
+</html>

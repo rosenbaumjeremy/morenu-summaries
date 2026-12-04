@@ -156,6 +156,46 @@ article{margin-inline:auto}
 .wrap.home .idx{position:static!important;max-height:none!important;height:auto!important;width:auto!important;overflow:visible!important;box-shadow:none!important;padding:0!important;border:0!important;background:none!important}
 .wrap.home .idx-in{display:block!important}
 .pn{flex-wrap:wrap}.pn .home-l{font-size:14px}@media(max-width:700px){.pn{gap:6px}.pn a{padding:8px 9px;font-size:14px}}
+
+/*FC-START flowcharts: question -> opinions -> נפקא מינה rows -> למעשה */
+:root{--oa:light-dark(#1d3f8f,#8fb0ff);--oa-bg:light-dark(#eaf0fc,#17244a);--ob:light-dark(#c2334d,#ff7d93);--ob-bg:light-dark(#fdecef,#3a1a24);--oc:light-dark(#0f7a5c,#5fd6ae);--oc-bg:light-dark(#e6f5ef,#12322a);--rule:light-dark(#8a96b3,#4d5a7d)}
+.fc{margin:20px 0 10px;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:18px clamp(10px,2.4vw,22px) 20px;line-height:1.5}
+.fc-cap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 14px}
+.fc-cap b{font:700 13px Heebo,sans-serif;color:#fff;background:var(--acc);border-radius:99px;padding:2px 10px}
+.fc-cap span{font:700 19px/1.3 "Frank Ruhl Libre",serif}
+.fc-q{margin:0 auto;max-width:540px;text-align:center;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:700;line-height:1.45}
+.fc-q small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.fc-fork{position:relative;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px;padding-top:30px}
+.fc-fork::before{content:"";position:absolute;top:0;left:50%;height:15px;border-left:2px solid var(--rule)}
+.fc-br{position:relative;display:flex;flex-direction:column}.fc-br>.fc-op{flex:1}
+.fc-br::before{content:"";position:absolute;top:-15px;left:50%;height:15px;border-left:2px solid var(--rule)}
+.fc-br::after{content:"";position:absolute;top:-15px;border-top:2px solid var(--rule);left:-6px;right:-6px}
+.fc-br:first-child::after{right:50%}.fc-br:last-child::after{left:50%}.fc-br:only-child::after{display:none}
+.fc-op{border-radius:12px;padding:10px 12px;border:2px solid var(--c);background:var(--cb);text-align:center;line-height:1.45}
+.fc-who{display:block;font:700 17px/1.25 "Frank Ruhl Libre",serif;color:var(--c)}
+.fc-view{display:block;font-weight:700;margin-top:3px}
+.fc-why{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.fc .ca{--c:var(--oa);--cb:var(--oa-bg)}.fc .cb{--c:var(--ob);--cb:var(--ob-bg)}.fc .cc{--c:var(--oc);--cb:var(--oc-bg)}
+.fc-tag{display:inline-block;font:700 12.5px Heebo,sans-serif;color:#fff;background:var(--c);border-radius:99px;padding:1px 10px;margin-bottom:4px}
+.fc-nm{margin-top:16px;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));column-gap:12px}
+.fc-nmh{grid-column:1/-1;text-align:center;font:700 14px Heebo,sans-serif;color:var(--acc);margin:2px 0 4px}
+.fc-case{grid-column:1/-1;display:flex;justify-content:center;margin:10px 0 0}
+.fc-case span{background:var(--bg);border:1px dashed var(--rule);border-radius:99px;padding:3px 14px;font-weight:700;font-size:14.5px;text-align:center}
+.fc-res{position:relative;margin-top:22px;border-radius:10px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--c);font-size:14.5px;line-height:1.5;text-align:center}
+.fc-res::before{content:"";position:absolute;top:-20px;left:50%;height:15px;border-left:2px solid var(--c)}
+.fc-res::after{content:"";position:absolute;top:-9px;left:calc(50% - 5px);border:5px solid transparent;border-top:6px solid var(--c)}
+.fc-res b{color:var(--c)}
+.fc-res.all{grid-column:1/-1}
+.fc-s{display:block;color:var(--mute);font-size:12.5px}
+.fc-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fc-mini div{border-radius:8px;background:var(--paper);padding:4px 6px}
+.fc-hal{margin:20px auto 0;max-width:640px;border:2px solid var(--noteb);background:var(--note);border-radius:12px;padding:9px 14px;text-align:center;line-height:1.55}
+.fc-hal::before{content:"⚖️ למעשה";display:block;font:700 13px Heebo,sans-serif;color:light-dark(#8a6512,#e9c77a)}
+.fc-link{display:block;text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+.fc-gate .fc-res{margin-top:22px}.fc-gate+.fc-fork,.fc-q2{margin-top:22px}
+@media(max-width:560px){.fc{padding:14px 8px 16px}.fc-who{font-size:15.5px}.fc-why{display:none}.fc-res,.fc-case span{font-size:13.5px}.fc-fork,.fc-nm{column-gap:7px}.fc-mini{grid-template-columns:1fr}}
+@media print{.fc{break-inside:avoid}}
+/*FC-END*/
 </style>
 </head>
 <body>
@@ -164,6 +204,7 @@ article{margin-inline:auto}
 <a class="home-top" href="index.html">→ כל הנושאים</a>
 <h1>סיכומי מורנו הלכות ברכות</h1>
 <p>סיכומי מקורות בסגנון מחברת לימוד. מבוסס על דפי המקורות של ארץ חמדה.</p>
+<a class="ask" href="berachot-charts.html">🗺️ כל תרשימי המחלוקת</a>
 </div></div>
 </header>
 <div class="wrap">
@@ -262,6 +303,20 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהי ברכת המצוות?</span></figcaption>
+<div class="fc-q">"אשר קדשנו במצוותיו וציוונו" – מה תפקידה?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ריטב"א · חת"ס</span><span class="fc-view">מגדירה את המעשה כמצווה</span><span class="fc-why">עבודת הנפש קודמת לעבודת הגוף</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 החינוך</span><span class="fc-view">שבח / בקשת רשות</span><span class="fc-why">שקידשנו ונתן לנו תורתו</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 רמב"ם · רמב"ן</span><span class="fc-view">כברכת הנהנין</span><span class="fc-why">הנפש נהנית ממצוות</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧘 לומר "לשם ייחוד" לפני הברכה</span></div>
+<div class="fc-res ca"><b>אין צורך</b> – הברכה עצמה ההכנה (נו"ב)</div>
+<div class="fc-res cb">—</div>
+<div class="fc-res cc">—</div>
+<div class="fc-case"><span>🔚 ברכה גם אחרי המצווה?</span></div>
+<div class="fc-res ca"><b>לא</b></div>
+<div class="fc-res cb"><b>לא</b></div>
+<div class="fc-res cc"><b>שייכת</b> – כבאכילה (רמב"ן)</div>
+</div>
+</figure>
 <h2>❓ ד. ספק אם יצא ידי ברכה</h2>
 <ul>
 <li>📜 <b>תוספות (ברכות יב ע"א):</b> ספק אם טעה בברכת הנהנין – <b>רי"ף:</b> ספק ברכות להקל, אינו חוזר; <b>ר"י:</b> מברך שנית.</li>
@@ -269,6 +324,17 @@ article{margin-inline:auto}
 <li>💡 שיטה זו מבחינה: ברכת הנהנין <b>מתירה</b>; ברכת המצוות <b>אינה</b> מתירה – היא שבח או הגדרה.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>ספק אם בירך – חוזר?</span></figcaption>
+<div class="fc-q">ספק אם בירך ברכה לפני אכילה<small>"ספק ברכות להקל"</small></div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · מג"א</span><span class="fc-view">אינו חוזר</span><span class="fc-why">ספק ברכות להקל</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ר"י · מהרש"א · רעק"א</span><span class="fc-view">חוזר ומברך</span><span class="fc-why">ברכת הנהנין מתירה – אסור לאכול בלי</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍎 ספק אם בירך על התפוח</span></div>
+<div class="fc-res ca"><b>לא יברך</b></div>
+<div class="fc-res cb"><b>יברך</b></div>
+<div class="fc-case"><span>📿 ספק אם בירך על מצווה</span></div>
+<div class="fc-res cc all"><b>לא יברך</b> – ברכת המצוות אינה מעכבת</div>
+</div>
+</figure>
 <h2>📖 ה. מהות ברכת התורה</h2>
 <ul>
 <li>📜 <b>ברכות (יא ע"ב)</b>, <b>רמב"ם (תפילה ז, י–יא):</b> המשכים לקרוא בתורה מברך שלוש ברכות; "בכל יום חייב אדם לברך… ואחר כך קורא מעט".</li>
@@ -297,6 +363,16 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>נשים וברכת התורה</span></figcaption>
+<div class="fc-q">נשים פטורות מת"ת – ובכל זאת מברכות ברכת התורה (שו"ע מז, יד). למה?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 ב"י</span><span class="fc-view">חייבות ללמוד הלכותיהן</span><span class="fc-why">הר צבי: הכשר מצווה – אין מברכים!</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 גר"ח – ציץ אליעזר</span><span class="fc-view">"תורה בעי ברכה" – מתירה</span><span class="fc-why">אסור ללמוד בלי ברכה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 גר"ח – הר צבי</span><span class="fc-view">שבח על החיבור</span><span class="fc-why">קדושת ישראל דרך התורה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>👩 אשה לומדת גמרא לשמה</span></div>
+<div class="fc-res ca"><b>ספק</b> ברכה</div>
+<div class="fc-res cb"><b>מברכת</b></div>
+<div class="fc-res cc"><b>מברכת</b></div>
+</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>✨ הברכה מעוררת אותנו שהקב"ה מקור הטובה (חינוך).</li>
@@ -348,6 +424,21 @@ article{margin-inline:auto}
 </table>
 <div class="note">💡 אולי אין כאן מחלוקת אלא <b>מציאות</b>: כולם מודים שעל קמח – שהכל, ועל פלפל יבש – כלום; השאלה היא רק היכן נמצא הגרעין בזמן ובמקום מסוים.</div>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>גרעין וקמח – מה מברכים?</span></figcaption>
+<div class="fc-q">גרעין חיטה, שעורים, קמח – כל שלב והברכה שלו</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 שו"ע · רמ"א</span><span class="fc-view">לפי הרגל האכילה</span><span class="fc-why">חיטה – האדמה; שעורים, קמח – שהכל</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ערוה"ש · פסקי תשובות</span><span class="fc-view">אין לברך</span><span class="fc-why">אין דרך לאכלם היום</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 אבודרהם</span><span class="fc-view">שעורים – כלום</span><span class="fc-why">מאכל בהמה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌾 גרעין חיטה קלוי</span></div>
+<div class="fc-res ca"><b>האדמה</b></div>
+<div class="fc-res cb"><b>צ"ע / אין לברך</b></div>
+<div class="fc-res cc"><b>האדמה</b></div>
+<div class="fc-case"><span>🥄 קמח לבן</span></div>
+<div class="fc-res ca"><b>שהכל</b></div>
+<div class="fc-res cb"><b>אין לברך</b></div>
+<div class="fc-res cc"><b>שהכל</b></div>
+</div>
+<span class="fc-link">אולי זו שאלת מציאות – היכן נמצא הגרעין בזמן ובמקום מסוים</span>
+</figure>
 <h2>🥣 ג. שתיתא – קמח שלא נאפה</h2>
 <ul>
 <li>📜 <b>ברכות (לח ע"א):</b> שתיתא – רב: שהכל; שמואל: מזונות. <b>רב חסדא:</b> "הא בעבה הא ברכה" – עבה לאכילה, רכה לרפואה. ומכל מקום "כיון דאית ליה הנאה – בעי ברוכי".</li>
@@ -364,6 +455,15 @@ article{margin-inline:auto}
 <li>📗 <b>מ"ב (רח, כג):</b> כתוספות – ראוי רק לשתייה ⇐ שהכל. <b>שו"ע הרב (קנח, ח):</b> "ראוי לאכילה" – עבה שאין בולעים בבת אחת בלי היפוך בלשון.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>שתיתא רכה – למה שהכל?</span></figcaption>
+<div class="fc-q">קמח במים: עבה – מזונות; רכה – שהכל. למה?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 שטמ"ק · מאירי · רשב"א</span><span class="fc-view">לרפואה</span><span class="fc-why">"לא אוכל ולא משקה אלא רפואה"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות · מ"ב</span><span class="fc-view">משקה</span><span class="fc-why">עשויה לשתות ולא לסעוד</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥣 דייסה נוזלית (לא לרפואה)</span></div>
+<div class="fc-res ca"><b>מזונות</b></div>
+<div class="fc-res cb"><b>שהכל</b></div>
+</div>
+</figure>
 <h2>🍲 ד. דגן מבושל – מהי "דייסה"?</h2>
 <ul>
 <li>📜 <b>ברכות (לו ע"ב):</b> חביץ קדרה ודייסא – מחלוקת רק כשיש <b>דבש</b>; דייסה גרידא – מזונות לכו"ע. <b>רב ושמואל:</b> "כל שיש בו מחמשת המינין – מזונות".</li>
@@ -384,6 +484,20 @@ article{margin-inline:auto}
 <li>📗 <b>מ"ב (רח, טו):</b> גריסים (פערי"ל גרויפי"ן) שהוסרה קליפתם ולא נתמעכו – יש אומרים מזונות ויש האדמה; נכון לאכלם בסעודה, ו"הנוהגין לברך מזונות… אין למחות".</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>דגן מבושל – מזונות או האדמה?</span></figcaption>
+<div class="fc-q">גרעינים מבושלים – מתי נעשו "דייסה"?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תר"י · רי"ד</span><span class="fc-view">נתבקעו ונדבקו</span><span class="fc-why">מזונות</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם · אג"מ</span><span class="fc-view">רק "מעשה קדרה"</span><span class="fc-why">גרעין שלם – האדמה גם כשנמעך</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 פמ"ג · מ"ב</span><span class="fc-view">די בהסרת הקליפה</span><span class="fc-why">גריסים – ספק</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍚 גרעיני חיטה שלמים שהתבקעו בבישול</span></div>
+<div class="fc-res ca"><b>מזונות</b></div>
+<div class="fc-res cb"><b>האדמה</b></div>
+<div class="fc-res cc"><b>מזונות</b></div>
+<div class="fc-case"><span>🥣 גריסים בלי קליפה שלא נמעכו</span></div>
+<div class="fc-res ca"><b>האדמה</b></div>
+<div class="fc-res cb"><b>מזונות</b> – מעשה קדרה</div>
+<div class="fc-res cc"><b>ספק</b> – בסעודה; המברכים מזונות – אין למחות</div>
+</div>
+</figure>
 <h2>🍪 ה. קמח מעורב שלא בושל</h2>
 <ul>
 <li>📗 <b>שו"ע (רח, ב, ו):</b> מבשל דגן – מזונות; קמח "ששלקו" ועירבו במשקה: עבה – מזונות, רך – שהכל ⇐ מזונות רק על <b>מבושל או אפוי</b>.</li>
@@ -393,6 +507,18 @@ article{margin-inline:auto}
 </ul>
 <div class="note">💡 <b>בצק עוגיות:</b> לפי פשט השו"ע – שהכל; לרוב הראשונים, לגרש"ז ול"וזאת הברכה" – <b>מזונות</b>, כיוון שרגילים לאכלו כך.</div>
 
+<figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>קמח מעורב שלא בושל</span></figcaption>
+<div class="fc-q">בצק עוגיות / פתיתי שיבולת שועל במים קרים</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 פשט השו"ע (רח, ו)</span><span class="fc-view">שהכל</span><span class="fc-why">מזונות רק במבושל או אפוי</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רש"י · רמב"ם · גרש"ז</span><span class="fc-view">מזונות</span><span class="fc-why">שתיתא – קמח קלוי במים, בלי בישול</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍪 בצק עוגיות</span></div>
+<div class="fc-res ca"><b>שהכל</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🥣 שיבולת שועל במים קרים שנדבקו</span></div>
+<div class="fc-res ca"><b>שהכל</b></div>
+<div class="fc-res cb"><b>מזונות</b> ועל המחיה</div>
+</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🌾 יין ופת – ברכה מיוחדת: השתנו לעילויא וסועדים.</li>
@@ -431,6 +557,16 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>ברכה אחרונה על גרעין דגן</span></figcaption>
+<div class="fc-q">כוסס חיטה (האדמה) – מה מברכים אחריה?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · תוספות</span><span class="fc-view">נפשות – בספק</span><span class="fc-why">לא מצינו "על האדמה ועל פרי האדמה"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם · שו"ע</span><span class="fc-view">נפשות</span><span class="fc-why">פשוט (מראה הפנים)</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌾 חיטים שלוקות</span></div>
+<div class="fc-res ca"><b>לאכול בסעודה</b></div>
+<div class="fc-res cb"><b>נפשות</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב (יח)</b>: אם אכל שלא בסעודה – נפשות.</div>
+</figure>
 <h2>🍯 ב. תבשיל שיש בו קמח</h2>
 <ul>
 <li>📜 <b>ברכות (לו ע"ב):</b> דייסה כעין חביץ קדרה (עם דבש) – רב יהודה: שהכל ("דובשא עיקר"); רב כהנא: מזונות ("סמידא עיקר"). <b>רב יוסף:</b> כרב כהנא – רב ושמואל: "<b>כל שיש בו מחמשת המינין</b> – מזונות".</li>
@@ -453,6 +589,22 @@ article{margin-inline:auto}
 <li>📕 <b>מאירי:</b> תנאי נוסף – שהתבשיל <b>קרוי על שם הדגן</b> (דייסה נשארת דייסה גם עם קקאו ואגוזים). 📕 <b>רשב"א:</b> הוספת סולת להטעים – עצמה קובעת.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>קמח בתבשיל – מתי מזונות?</span></figcaption>
+<div class="fc-q">"כל שיש בו מחמשת המינין – מזונות" – אלא אם הקמח לדבק</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">לטעם – עיקר</span><span class="fc-why">לדבק, ריח או צבע – טפל</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ט"ז · אליה רבה · מ"ב</span><span class="fc-view">קמח משמעותי לדבק – ספק</span><span class="fc-why">קשה להתעלם מכמות כזו</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 מאירי</span><span class="fc-view">גם שם התבשיל</span><span class="fc-why">קרוי על שם הדגן</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥣 קמח כדי להסמיך מרק</span></div>
+<div class="fc-res ca"><b>האדמה / שהכל</b></div>
+<div class="fc-res cb"><b>האדמה</b> (מיעוט)</div>
+<div class="fc-res cc"><b>לפי השם</b></div>
+<div class="fc-case"><span>🥜 הרבה קמח בשקדים לחולה – לדבק</span></div>
+<div class="fc-res ca"><b>טפל</b></div>
+<div class="fc-res cb"><b>ספק</b> – לגמעו בסעודה</div>
+<div class="fc-res cc">—</div>
+<div class="fc-case"><span>🍖 שניצל בפירורי לחם</span></div>
+<div class="fc-res cc all"><b>שהכל</b> – הציפוי טפל<span class="fc-s">שבט הלוי, להורות נתן</span></div>
+</div>
+</figure>
 <h2>🍖 ג. קציצות, שניצל וקוקילדה</h2>
 <ul>
 <li>📕 <b>אבני נזר (או"ח לח):</b> לחם בקציצות – לדבק, לרכך ("לויז") – בטל, שהכל. לנפח – ספק: אוכלים גם את הדגן, או שהוא רק נותן תחושת "יותר בשר"?</li>
@@ -482,6 +634,17 @@ article{margin-inline:auto}
 </ul>
 <div class="note">💡 <b>טורטייה:</b> כדאי לבדוק כמה קמח חיטה יש בה – לפעמים אין בכלל, לפעמים פחות משמינית.</div>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>פת מתערובת קמחים</span></figcaption>
+<div class="fc-q">לחם שרק חלק קטן ממנו קמח חיטה – המוציא וברכת המזון?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 אשכול</span><span class="fc-view">תמיד פת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ר' יונה · שו"ע</span><span class="fc-view">רק עם כזית בכדי אכילת פרס</span><span class="fc-why">אחרת – המוציא ועל המחיה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 גר"א</span><span class="fc-view">בלי השיעור – נפשות</span><span class="fc-why">על המחיה – טעות סופר</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🫓 טורטייה עם מעט חיטה – לאחריה</span></div>
+<div class="fc-res ca"><b>ברכת המזון</b></div>
+<div class="fc-res cb"><b>על המחיה</b></div>
+<div class="fc-res cc"><b>נפשות</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: ירא שמיים יאכל בסעודה; העולם מברכים על המחיה – "יש להם על מי לסמוך". <b>אג"מ</b>: לאכול עד שיש כזית דגן.</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🔚 דגן שבירך לפניו האדמה – נפשות (ועדיף בסעודה); קמח – שהכל ונפשות.</li>
@@ -512,6 +675,21 @@ article{margin-inline:auto}
 <li>📗 <b>ריב"ש (כח), רמ"א:</b> מעט שמן למשוח את הכלי שלא תישרף – לא מיקרי משקה.</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהי אפייה? – ר' יוחנן וריש לקיש</span></figcaption>
+<div class="fc-q">מאפה באילפס (מחבת) בלי משקה – לחם?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ר' יוחנן</span><span class="fc-view">מעשה אילפס – לחם</span><span class="fc-why">"כל שהאור מהלך תחתיו"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ריש לקיש</span><span class="fc-view">רק תנור</span><span class="fc-why">"לחמכם בתנור אחד"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍳 הרתיח את המחבת ולבסוף הדביק</span></div>
+<div class="fc-res cc all"><b>לחם לכו"ע</b> – כעין תנור (עולא)</div>
+<div class="fc-case"><span>🔥 הדביק ולבסוף הרתיח</span></div>
+<div class="fc-res ca"><b>לחם</b></div>
+<div class="fc-res cb"><b>פטור</b> – כחמה</div>
+<div class="fc-case"><span>💧 ע"י משקה (בישול / טיגון עמוק)</span></div>
+<div class="fc-res cc all"><b>אינו אפייה לכו"ע</b> (תוספות)<span class="fc-s">מעט שמן למשוח – לא משקה (ריב"ש, רמ"א)</span></div>
+<div class="fc-case"><span>🥯 בייגל – נחלט ואחר כך נאפה</span></div>
+<div class="fc-res cc all"><b>המוציא</b> – חזר ואפאו בתנור (שו"ע קסח, יד)</div>
+</div>
+</figure>
 <h2>🥟 ב. עיסה עבה שבושלה או טוגנה – ר"ת</h2>
 <ul>
 <li>📜 <b>משנה חלה (א, ה):</b> תחילתה עיסה וסופה סופגנין – <b>חייבת</b>.</li>
@@ -531,6 +709,21 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>עיסה עבה שבושלה או טוגנה</span></figcaption>
+<div class="fc-q">לש עיסה עבה ובישל / טיגן אותה – חלה? המוציא?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ר"ת</span><span class="fc-view">עבה – לחם</span><span class="fc-why">חלה משעת גלגול; המנחות המטוגנות – המוציא</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ר"ש משאנץ · רמב"ן · רמב"ם</span><span class="fc-view">הולך אחר דעת הלש</span><span class="fc-why">"שמא תימלך לעשותה עיסה"</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 תלמיד ר' יונה</span><span class="fc-view">חלה – כן; ברכה – לא</span><span class="fc-why">"נתבטל מתורת לחם"</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥟 לש לבשל ובישל</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>פטור מחלה · מזונות</b></div>
+<div class="fc-res cc"><b>חייב בחלה · מזונות</b></div>
+<div class="fc-case"><span>🔄 לש לאפות ונמלך לבשל</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>חייב · המוציא</b> (בגדי ישע, ב"ח)</div>
+<div class="fc-res cc"><b>חייב · מזונות</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע (קסח, יג)</b>: בישל או טיגן – מזונות; <b>ירא שמים יצא ידי שניהם</b> (בסעודה). <b>מג"א</b>: אין מקום לחומרה.</div>
+</figure>
 <h2>⚖️ ג. להלכה</h2>
 <ul>
 <li>📗 <b>מהר"ם (רבנו ירוחם, רא"ש פסחים ב, טז):</b> אפה מעט מהעיסה כדי לחייב את כולה בחלה, ולא אכל מן המבושל אלא אחר המוציא על לחם אחר.</li>
@@ -561,6 +754,21 @@ article{margin-inline:auto}
 <li>📕 <b>אור לציון (ב, יב, ו):</b> אטריות אין בהן תואר לחם – גם אחרי אפייה ⇐ מזונות, אפילו בקביעות סעודה.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>פסטה, בייגל וקוגל</span></figcaption>
+<div class="fc-q">גם לר"ת – צריך "תוריתא דנהמא". מה עם מבושל שחזר ונאפה?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מאירי · רא"ש · יראים · חזו"א</span><span class="fc-view">נאפה – לחם</span><span class="fc-why">אפייה אחר בישול</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רמב"ן</span><span class="fc-view">רק מה שלא היה ראוי לפני כן</span><span class="fc-why">נתבשל כל צרכו – אין לו חיוב</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥯 בייגל</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>המוציא</b> – אינו ראוי אחרי החליטה</div>
+<div class="fc-case"><span>🍝 קוגל אטריות</span></div>
+<div class="fc-res ca"><b>ספק</b> – אין תואר לחם; שמן רב</div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🍝 פסטה</span></div>
+<div class="fc-res cc all"><b>מזונות לכו"ע</b> – אין תואר לחם (רמ"א)</div>
+</div>
+<div class="fc-hal"><b>ברכת הבית</b>: קוגל – ספק ספקא, מזונות. <b>אור לציון</b>: אטריות – מזונות גם בקביעות.</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🔥 אפייה = חום יבש ואחיד; אילפס שחומם קודם – אפייה לכו"ע; בישול בנוזל – לא.</li>
@@ -594,6 +802,25 @@ article{margin-inline:auto}
 <li>📗 <b>שו"ע (קסח, ז):</b> מביא את שלושתם – "<b>והלכה כדברי כולם</b>".</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהי פת הבאה בכיסנין?</span></figcaption>
+<div class="fc-q">"פת ולא פת" – שלושה פירושים, ושו"ע: הלכה כדברי כולם</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רש"י</span><span class="fc-view">מתוקה – לקינוח</span><span class="fc-why">תבלין הרבה, מאכלה מועט</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רב האי גאון</span><span class="fc-view">נכסס – יבש</span><span class="fc-why">"יביש הוה כיסנין"</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 ר"ח</span><span class="fc-view">כיסים ממולאים</span><span class="fc-why">סוכר, שקדים ואגוזים</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍪 עוגייה</span></div>
+<div class="fc-res ca"><b>כיסנין</b></div>
+<div class="fc-res cb">—</div>
+<div class="fc-res cc">—</div>
+<div class="fc-case"><span>🥨 קרקר / בייגלה</span></div>
+<div class="fc-res ca">—</div>
+<div class="fc-res cb"><b>כיסנין</b></div>
+<div class="fc-res cc">—</div>
+<div class="fc-case"><span>🥐 מאפה במילוי מתוק</span></div>
+<div class="fc-res ca">—</div>
+<div class="fc-res cb">—</div>
+<div class="fc-res cc"><b>כיסנין</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע (קסח, ז)</b>: כל אחד מהם – מזונות, ואם קבע – המוציא.</div>
+</figure>
 <h2>🛢️ ב. עיסה בשמן מול טיגון</h2>
 <ul>
 <li>📘 <b>רמב"ם (ג, ט):</b> עיסה שלשה בדבש, בשמן או בחלב, או שעירב בה תבלין – פת הבאה בכיסנין.</li>
@@ -627,6 +854,20 @@ article{margin-inline:auto}
 </table>
 <div class="note">⚠️ <b>"לחמניות מזונות" (מטוסים, אירועים):</b> (1) נאכלות בסעודה – לחם לכו"ע; (2) לרוב אין רוב מי פירות; (3) מנסים שלא יהיה טעם לוואי; (4) עשויות לקבוע עליהן. <b>וזאת הברכה:</b> בשיעור מועט – גרש"ז ובד"ץ: מזונות (אין למחות); גר"נ קרליץ: המוציא – וירא שמים בסעודה. <b>קול קורא בארה"ב</b> (ר' ראובן פיינשטיין ועוד), <b>גריש"א</b>, <b>שבט הלוי:</b> כשהן תחליף לחם – ספק המוציא, "מכשול לרבים".</div>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>כמה תוספת טעם עושה כיסנין?</span></figcaption>
+<div class="fc-q">לחם עם מעט סוכר / מי פירות – "לחמניות מזונות"</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 שו"ע · כה"ח (ספרדים)</span><span class="fc-view">טעם ניכר</span><span class="fc-why">מספק (ב"י)</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רמ"א · ט"ז · מ"ב</span><span class="fc-view">הטעם משתלט – עיקר</span><span class="fc-why">חלות שבת מתובלות – המוציא</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍞 חלה מתוקה של שבת</span></div>
+<div class="fc-res ca"><b>מזונות</b> (ירא שמים יחוש)</div>
+<div class="fc-res cb"><b>המוציא</b></div>
+<div class="fc-case"><span>✈️ "לחמניות מזונות" במטוס</span></div>
+<div class="fc-res ca"><b>מזונות</b> – אם הטעם ניכר</div>
+<div class="fc-res cb"><b>ספק המוציא</b> – "מכשול לרבים"</div>
+<div class="fc-case"><span>🍯 לעקי"ך – רוב דבש ותבלין</span></div>
+<div class="fc-res cc all"><b>כיסנין לכו"ע</b></div>
+</div>
+</figure>
 <h2>🥟 ד. פת ממולאת – סמבוסק ופיצה</h2>
 <ul>
 <li>📗 <b>שו"ע (קסח, יז):</b> פשטיד"א בבשר, בדגים או בגבינה – המוציא.</li>
@@ -645,6 +886,21 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>פת ממולאת – פיצה וסמבוסק</span></figcaption>
+<div class="fc-q">פת עם בשר, דגים או גבינה</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מג"א</span><span class="fc-view">לחם</span><span class="fc-why">בשר ודגים – מזון, לא קינוח</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ט"ז</span><span class="fc-view">כיסנין</span><span class="fc-why">אין חילוק – גם בשר מלפת</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ביה"ל · גרש"ז</span><span class="fc-view">לפי מטרת המאפה</span><span class="fc-why">לשובע – לחם; לנשנוש – כיסנין</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍕 פיצה בארץ ישראל</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-res cc"><b>המוציא</b> – אוכלים לסעודה</div>
+<div class="fc-case"><span>🥟 סמבוסק בקידוש</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-res cc"><b>מזונות</b></div>
+</div>
+<div class="fc-hal"><b>ילקוט יוסף</b>: פיצה – המוציא; סמבוסק – מזונות.</div>
+</figure>
 <h2>🫓 ה. נכסס – מצות</h2>
 <ul>
 <li>נכסס – אפשר לשבור (קרקר, בייגלה), בניגוד ללחם הגמיש. מצה – לכאורה כקרקר.</li>
@@ -663,6 +919,19 @@ article{margin-inline:auto}
 <li>📕 <b>וזאת הברכה (גרש"ז):</b> חביתיות דקיקות וּוופלים – מזונות ועל המחיה אף שקבע; חביתיות עבות, ומלאווח ופנקייקס במעט שמן – דין לחם אם קבע. <b>תנאי ברכה (ב, טז):</b> בלינצ'ס – רק בסעודה.</li>
 </ul>
 
+<figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>בלילה רכה – פנקייק, קרפ, וופל</span></figcaption>
+<div class="fc-q">עיסה נשפכת שנאפתה – לחם?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוס' הרא"ש · שו"ע</span><span class="fc-view">שלוש דרגות</span><span class="fc-why">עבה – לחם; טרוקנין – כיסנין; טריתא – מזונות תמיד</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 מג"א · טור</span><span class="fc-view">גם טריתא – לחם אם קבע</span><span class="fc-why">לאחר אפייה</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥞 קרפ דק – קבע עליו</span></div>
+<div class="fc-res ca"><b>מזונות</b> ועל המחיה</div>
+<div class="fc-res cb"><b>המוציא</b></div>
+<div class="fc-case"><span>🧇 וופל</span></div>
+<div class="fc-res ca"><b>ספק</b> (ר"י – רק בסעודה)</div>
+<div class="fc-res cb"><b>המוציא</b> אם קבע</div>
+</div>
+<div class="fc-hal"><b>ט"ז</b>: אין לקבוע סעודה על בלילה רכה. <b>גרש"ז</b>: חביתיות דקות ווופלים – מזונות אף שקבע.</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🍪 כיסנין = לחם שאין קובעים עליו; מזונות, ואם קבע – המוציא.</li>
@@ -697,6 +966,17 @@ article{margin-inline:auto}
 <li>📗 <b>שו"ע (קסח, ו):</b> מזונות ולאחריו מעין שלוש.</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>ברכה אחרונה על כיסנין בלי קביעות</span></figcaption>
+<div class="fc-q">אכל מעט פת הבאה בכיסנין – מה לאחריו?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף</span><span class="fc-view">לא כלום</span><span class="fc-why">אין אכילה קבועה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רש"י · תר"י</span><span class="fc-view">בורא נפשות</span><span class="fc-why">אין בה הזכרת המאכל</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רשב"א · תוספות</span><span class="fc-view">מעין שלוש</span><span class="fc-why">לא גרע מתאנים וענבים</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍪 שלוש עוגיות</span></div>
+<div class="fc-res ca"><b>כלום</b></div>
+<div class="fc-res cb"><b>נפשות</b></div>
+<div class="fc-res cc"><b>על המחיה</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע (קסח, ו)</b>: מזונות ומעין שלוש.</div>
+</figure>
 <h2>😋 ג. אכל פחות מהשיעור ושבע</h2>
 <ul>
 <li>📜 רב נחמן לרב הונא: "<b>עדי כפנא?</b>" (עד שתשבע?) – לא השביעה האישית קובעת.</li>
@@ -707,6 +987,19 @@ article{margin-inline:auto}
 <li>📕 <b>ביאור הלכה:</b> זקן או נער שאכילתם מועטת בטבע – לפי בני מינם. 📕 <b>פסקי תשובות:</b> חולה, או מי שמסתפק במעט מבחירה (בריאות, הרזיה) – אינו מברך המוציא.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>קביעות – שיעור אחרים או שובע אישי?</span></figcaption>
+<div class="fc-q">"כל שאחרים קובעים עליו סעודה" – ומה אם הוא עצמו שבע?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · שו"ע</span><span class="fc-view">רק שיעור אחרים</span><span class="fc-why">"בטלה דעתו אצל כל אדם"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ראב"ד · רמב"ם</span><span class="fc-view">הנמוך מביניהם</span><span class="fc-why">גם אם הוא קבע – המוציא</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>😋 אכל מעט עוגה ושבע</span></div>
+<div class="fc-res ca"><b>מזונות · מעין שלוש</b></div>
+<div class="fc-res cb"><b>המוציא · ברכת המזון</b></div>
+<div class="fc-case"><span>🍰 אכל שיעור ולא שבע</span></div>
+<div class="fc-res cc all"><b>המוציא · ברכת המזון</b></div>
+<div class="fc-case"><span>👴 זקן שאוכל מעט</span></div>
+<div class="fc-res cc all"><b>לפי בני מינו</b> (ביה"ל)</div>
+</div>
+</figure>
 <h2>⚖️ ד. כמה הוא שיעור קביעת סעודה?</h2>
 <ul>
 <li>📕 <b>שבולי הלקט (קנט):</b> קביעות = <b>סעודת הבוקר והערב</b>. 📕 <b>שו"ע הרב (קסח, ח):</b> חצי עומר לגולגולת (המן) = חצי עשרון ≈ 21.6 ביצים ≈ <b>1,244 סמ"ק</b>.</li>
@@ -728,6 +1021,17 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>כמה הוא שיעור קביעת סעודה?</span></figcaption>
+<div class="fc-q">כמה עוגה צריך לאכול כדי לברך המוציא?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוספת יוה"כ · מ"ב (לכתחילה)</span><span class="fc-view">3–4 ביצים</span><span class="fc-why">כשיעור סעודה לעירוב</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 שו"ע הרב · ערוה"ש</span><span class="fc-view">חצי עשרון</span><span class="fc-why">≈1.2 ליטר – כמן</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 אג"מ · גר"א</span><span class="fc-view">סעודת ערב ובוקר במקום</span><span class="fc-why">"אין אדם אוכל ליטרא וחצי"</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍰 230 גרם עוגה</span></div>
+<div class="fc-res ca"><b>המוציא</b> (לכתחילה ליטול על פת)</div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-res cc"><b>לפי המקום</b></div>
+</div>
+<div class="fc-hal"><b>פסקי תשובות / וזאת הברכה</b>: עד ~230 גרם – מזונות; מעל 280 – המוציא; ביניהם – ספק, לאכול בסעודה.</div>
+</figure>
 <h2>🍗 ה. האם שאר המאכלים מצטרפים?</h2>
 <ul>
 <li>📗 <b>מג"א (יג):</b> קבע סעודתו על כיסנין עם בשר ודברים אחרים – המוציא וג' ברכות (מ"ליל פורים וברית מילה" של <b>רבנו פרץ</b>).</li>
@@ -738,6 +1042,20 @@ article{margin-inline:auto}
 <li>📕 <b>שעה"צ (יט):</b> מכאן שהמג"א לא למד מעירוב – שם משערים תמיד עם לפתן.</li>
 </ul>
 
+<figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>האם שאר המאכלים מצטרפים?</span></figcaption>
+<div class="fc-q">עוגה עם בשר, דגים וסלטים בחתונה / קידוש</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מג"א · אג"מ</span><span class="fc-view">מצטרפים</span><span class="fc-why">"ליל פורים וברית מילה"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 דרך החיים · גרש"ז</span><span class="fc-view">רק מה שמלפת את הפת</span><span class="fc-why">מה שנאכל לעצמו – לא</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ברכי יוסף · ילקוט יוסף</span><span class="fc-view">לא מצטרפים</span><span class="fc-why">משערים בפת בלבד</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>💒 קייקס בחתונה בלי נטילה</span></div>
+<div class="fc-res ca"><b>אסור</b> – ליטול (אג"מ)</div>
+<div class="fc-res cb"><b>תלוי מה אכל עמם</b></div>
+<div class="fc-res cc"><b>מזונות</b></div>
+<div class="fc-case"><span>🍲 קידוש עם קוגל וטשולנט</span></div>
+<div class="fc-res ca"><b>ספק</b> – שש"כ בשם גרש"ז</div>
+<div class="fc-res cb"><b>לא</b> – נאכלים לעצמם</div>
+<div class="fc-res cc"><b>מזונות</b></div>
+</div>
+</figure>
 <h2>🔄 ו. טעות בהערכה</h2>
 <ul>
 <li>📗 <b>רא"ש, שו"ע (קסח, ו):</b> התכוון למעט, בירך מזונות, ואכל שיעור – ברכת המזון.</li>
@@ -786,6 +1104,23 @@ article{margin-inline:auto}
 <li>📗 <b>רא"ש:</b> מפורר דק ושרוי במים, בלי בישול ובלי חיבור – המוציא (נגד ר"ח הדורש צורת הפת).</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>לחם שבושל או הודבק – מה הקריטריון?</span></figcaption>
+<div class="fc-q">פירורי לחם במרק – מתי הם עדיין "פת"?<small>רב יוסף: כזית · רבא: תוריתא דנהמא</small></div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רש"י</span><span class="fc-view">מבושל – רק צורת הפת</span><span class="fc-why">למסקנה כרב ששת ורבא</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות</span><span class="fc-view">צורת הפת בלבד</span><span class="fc-why">כזית – סימן שבדרך כלל שומר צורה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ר"ת · רא"ש · ר' יונה</span><span class="fc-view">מבושל – כזית; מודבק – כזית או צורה</span><span class="fc-why">מפורר בלבד – תמיד לחם</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍲 פרוסה גדולה שבושלה ונמחקה צורתה</span></div>
+<div class="fc-res ca"><b>מזונות</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-res cc"><b>המוציא</b> – יש כזית</div>
+<div class="fc-case"><span>🍯 פירורים קטנים מודבקים בדבש, ניכר שהם פת</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>המוציא</b></div>
+<div class="fc-res cc"><b>המוציא</b></div>
+<div class="fc-case"><span>💧 לחם שרוי במים בלי בישול</span></div>
+<div class="fc-res cc all"><b>המוציא</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע (קסח, י)</b>: כר' יונה. ובניגוד לכיסנין – קביעת סעודה לא משנה.</div>
+</figure>
 <h2>📘 ג. שיטת הרמב"ם – וקושייתה</h2>
 <ul>
 <li>📘 <b>רמב"ם (ג, ח):</b> "הפת שפתת אותה ובשלה בקדרה או לשה במרק – אם יש בפתיתין כזית <b>או</b> שניכר שהן פת… המוציא; ואם אין בהן כזית <b>או</b> שעברה צורת הפת בבישול – מזונות". ⚠️ ברישא – תנאי אחד מספיק להמוציא; בסיפא – חסרון אחד מספיק למזונות!</li>
@@ -827,6 +1162,20 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>לחם מטוגן – כבישול או כהדבקה?</span></figcaption>
+<div class="fc-q">פרנץ' טוסט, קרוטונים, מצה בריי</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מ"ב · ילקוט יוסף</span><span class="fc-view">טיגון כבישול</span><span class="fc-why">פחות מכזית – בסעודה / מזונות</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 חזון איש</span><span class="fc-view">טיגון כהדבקה</span><span class="fc-why">צורת הפת מספיקה</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍞 פרנץ' טוסט מפרוסה שלמה</span></div>
+<div class="fc-res cc all"><b>המוציא</b> – יש כזית</div>
+<div class="fc-case"><span>🥗 קרוטונים קטנים מטוגנים</span></div>
+<div class="fc-res ca"><b>ספק – בסעודה</b> (ילקוט יוסף: מזונות)</div>
+<div class="fc-res cb"><b>המוציא</b></div>
+<div class="fc-case"><span>🍳 מצה בריי מפתיתים</span></div>
+<div class="fc-res ca"><b>בסעודה</b></div>
+<div class="fc-res cb"><b>המוציא</b> – ניכר שהן מצה</div>
+</div>
+</figure>
 <h2>🥟 ז. קמח מצה וקניידלך</h2>
 <ul>
 <li>📜 "בשערסן" – לחם שטחנו, גיבלו וחזרו ואפו – המוציא. מה מקנה את שם הלחם – האפייה <b>המקורית</b> או <b>החדשה</b>?</li>
@@ -835,6 +1184,19 @@ article{margin-inline:auto}
 <li>📗 <b>מ"ב (נט):</b> כרבים – בישלן או טיגנן, אפילו כזית ויותר – <b>מזונות</b>, וכן המנהג; אפאן – רק בסעודה. 📕 <b>וזאת הברכה:</b> קניידלך – מזונות.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>קניידלך – גיבול מחדש של קמח מצה</span></figcaption>
+<div class="fc-q">"בשערסן" – מה מקנה שם לחם: האפייה המקורית או החדשה?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מג"א · שו"ע הרב</span><span class="fc-view">האפייה המקורית</span><span class="fc-why">גיבול לכזית מחזיר שם לחם</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 אבן העוזר · מ"ב</span><span class="fc-view">רק אפייה מחדש</span><span class="fc-why">בבישול שם לחם פקע</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥟 קניידל בגודל כזית ויותר</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🍪 קמח מצה שגובל ונאפה</span></div>
+<div class="fc-res ca"><b>המוציא</b></div>
+<div class="fc-res cb"><b>בסעודה</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב (נט)</b>: קניידלך – מזונות, וכן המנהג. <b>חת"ס</b>: יפרר שיהיה פחות מכזית.</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🍲 לחם שבושל בכלי ראשון: כזית – המוציא; פחות – מזונות.</li>
@@ -860,6 +1222,15 @@ article{margin-inline:auto}
 <li>📕 <b>ב"ח (קסז, ד):</b> "המוציא לחם <b>מן הארץ</b>" – ארץ ישראל, שהקב"ה משקה בעצמו.</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מעין שלוש – מן התורה?</span></figcaption>
+<div class="fc-q">"ואכלת ושבעת וברכת" – רק על לחם, או גם על שבעת המינים?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רש"י · תלמיד ר' יונה</span><span class="fc-view">דרבנן</span><span class="fc-why">"ארץ" הפסיק הענין</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 בה"ג · רשב"א · רמב"ן · תוס' הרא"ש</span><span class="fc-view">דאורייתא</span><span class="fc-why">שתי רמות: מפורטת ללחם, תמציתית לשאר</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍇 ספק אם בירך מעין שלוש על ענבים</span></div>
+<div class="fc-res ca"><b>אינו חוזר</b></div>
+<div class="fc-res cb"><b>חוזר ומברך</b></div>
+</div>
+</figure>
 <h2>🧱 ב. מרכיבי ברכת המזון ומתקניה</h2>
 <ul>
 <li>📜 <b>ברכות (מח ע"ב):</b> "ואכלת ושבעת וברכת" – הזן; "את ה' אלוקיך" – זימון; "על הארץ" – ברכת הארץ; "הטובה" – בונה ירושלים; "אשר נתן לך" – הטוב והמטיב (לר' אליעזר; לרבנן – ביבנה תקנוה).</li>
@@ -876,6 +1247,25 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>מה מחויב בברכת המזון מן התורה?</span></figcaption>
+<div class="fc-q">הזן · הארץ · בונה ירושלים – מה מהם דאורייתא?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רשב"א · טור · חזו"א</span><span class="fc-view">שלוש ברכות</span><span class="fc-why">המטבע הקבוע – ממשה ויהושע</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ה · דגול מרבבה</span><span class="fc-view">שלושה עניינים</span><span class="fc-why">מזון, ארץ, ירושלים – בכל נוסח</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 רמב"ם · רמב"ן</span><span class="fc-view">ברכה "כל אחד כפי דעתו"</span><span class="fc-why">הפסוקים אסמכתא</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧩 יודע רק ברכה אחת</span></div>
+<div class="fc-res ca"><b>לא יברך</b> – מעכבות (מג"א)</div>
+<div class="fc-res cb"><b>לא יברך</b></div>
+<div class="fc-res cc"><b>יברך מה שיודע</b> (אבן העוזר)</div>
+<div class="fc-case"><span>👷 פועלים – שתי ברכות</span></div>
+<div class="fc-res ca"><b>עקירה בשב ואל תעשה</b> (תוספות)</div>
+<div class="fc-res cb"><b>יצאו</b> – הארץ וירושלים כלולות</div>
+<div class="fc-res cc"><b>אין קושיה</b> – אין מניין ברכות</div>
+<div class="fc-case"><span>🔁 בירך על המחיה על לחם</span></div>
+<div class="fc-res ca"><b>לא יצא</b> (ב"ח, דרישה)</div>
+<div class="fc-res cb"><b>יצא</b></div>
+<div class="fc-res cc"><b>יצא</b></div>
+</div>
+<div class="fc-hal"><b>ברכת ה'</b>: בירך על המחיה על לחם – יצא; ואם שבע – נכון ליטול, לאכול כזית ולברך ברכת המזון. <b>יביע אומר</b>: אינו חוזר.</div>
+</figure>
 <h2>👷 ג. מקרה מבחן: ברכת הפועלים</h2>
 <ul>
 <li>📜 <b>ברכות (טז ע"א):</b> פועלים אצל בעה"ב מברכים שתיים – הזן כתיקונה, ו<b>כוללין בונה ירושלים בברכת הארץ</b>.</li>
@@ -908,6 +1298,16 @@ article{margin-inline:auto}
 <li>📗 <b>שו"ע (קפז, ג):</b> לא הזכיר ברית ותורה – מחזירין. <b>נשמת אדם (מז, ג):</b> הלכה למשה מסיני – ספק חוזר. <b>פמ"ג:</b> מה שחז"ל אמרו "לא יצא" – לא יצא גם מן התורה (אבל במעין שלוש לא תיקנו). <b>ביאור הלכה:</b> ספק – אינו חוזר; וממילא אומרים מתוך הרגל. <b>חזו"א (כח, ז):</b> אם מעין שלוש פוטרת – הזכרת ברית ותורה אינה מן התורה.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>ברית ותורה – מעכבים?</span></figcaption>
+<div class="fc-q">"כל שלא אמר ברית ותורה… לא יצא"</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 שו"ע · נשמת אדם · פמ"ג</span><span class="fc-view">מעכב</span><span class="fc-why">"לא יצא" – גם מן התורה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רא"ה · חזו"א</span><span class="fc-view">לכתחילה בלבד</span><span class="fc-why">במעין שלוש לא מזכירים</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🤔 ספק אם הזכיר ברית ותורה</span></div>
+<div class="fc-res ca"><b>חוזר</b> (נשמת אדם)</div>
+<div class="fc-res cb"><b>אינו חוזר</b></div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: ספק – אינו חוזר; ממילא אומרים מתוך הרגל.</div>
+</figure>
 <h2>⚖️ ז. להלכה</h2>
 <ul>
 <li>📕 <b>צל"ח:</b> לרוב הפוסקים, במעין שלוש יוצאים מן התורה. מחלוקת: ב"י, ט"ז, ערוך השולחן, שו"ע הרב, חזו"א – יצא; ב"ח, דרישה – לא.</li>
@@ -947,6 +1347,18 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>שינוי מקום באמצע סעודה</span></figcaption>
+<div class="fc-q">יצא באמצע הסעודה וחזר – צריך לברך?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · רמב"ם (כרב ששת)</span><span class="fc-view">צריך לברך</span><span class="fc-why">"לא סמכינן אשינויא"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · רשב"ם (כרב חסדא)</span><span class="fc-view">תלוי במאכל</span><span class="fc-why">טעון ברכה במקומו – "לקיבעא קמא הדר"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍞 סעודת פת</span></div>
+<div class="fc-res ca"><b>מברך</b></div>
+<div class="fc-res cb"><b>אינו מברך</b> – חוזר לקביעותו</div>
+<div class="fc-case"><span>🍎 אכילת פירות</span></div>
+<div class="fc-res ca"><b>מברך</b></div>
+<div class="fc-res cb"><b>מברך</b></div>
+</div>
+</figure>
 <h2>🔚 ב. ברכה אחרונה על מה שכבר אכל</h2>
 <ul>
 <li>📘 <b>רמב"ם (ד, ג, ה):</b> שינה מקומו – "<b>הרי פסק אכילתו</b>" ⇐ מברך למפרע על מה שאכל, וחוזר ומברך לכתחילה.</li>
@@ -956,6 +1368,19 @@ article{margin-inline:auto}
 <li>📕 <b>כה"ח (קעח, יד):</b> רוב האחרונים, גם הספרדים, נטו לרמ"א – <b>ספק ברכות להקל</b>: לא לצאת באמצע סעודת פת, אבל אם יצא – לא יברך שוב.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>ברכה אחרונה למפרע?</span></figcaption>
+<div class="fc-q">יצא ממקומו – האם בירך על מה שאכל?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם · שו"ע</span><span class="fc-view">"הרי פסק אכילתו"</span><span class="fc-why">ברכה אחרונה למפרע וברכה חדשה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות · רמ"א</span><span class="fc-view">רק היסח הדעת</span><span class="fc-why">"למפרע" בברייתא – עצה בלבד</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍞 יצא באמצע סעודת פת</span></div>
+<div class="fc-res ca"><b>ברכת המזון</b> ושוב <b>המוציא</b></div>
+<div class="fc-res cb"><b>אינו מברך כלל</b></div>
+<div class="fc-case"><span>🍪 יצא באמצע אכילת עוגיות</span></div>
+<div class="fc-res ca"><b>מעין שלוש</b> ושוב <b>מזונות</b></div>
+<div class="fc-res cb"><b>רק ברכה ראשונה</b> על מה שיאכל</div>
+</div>
+<div class="fc-hal"><b>כה"ח</b>: גם הספרדים נוטים לרמ"א – לא לצאת לכתחילה, ואם יצא – לא יברך שוב.</div>
+</figure>
 <h2>🪑 ג. ברכת המזון בישיבה ובמקום שאכל</h2>
 <ul>
 <li>📜 <b>ברכות (נא ע"ב):</b> "בכולהו יושב ומברך". <b>שטמ"ק:</b> כדי שיכוון. <b>תוספות:</b> כי ברכת המזון דאורייתא ("שב עת וברכת").</li>
@@ -977,6 +1402,21 @@ article{margin-inline:auto}
 <li>📗 <b>שו"ע (קפד, ב):</b> אם יש לו עוד פת – יאכל במקום השני מעט ויברך שם.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>מה טעון ברכה במקומו?</span></figcaption>
+<div class="fc-q">מאיזה מאכל ברכה אחרונה "קובעת מקום"?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רשב"א · גר"א</span><span class="fc-view">רק פת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · ב"י</span><span class="fc-view">פת ומיני דגן</span><span class="fc-why">"ברכה שהוא זן"</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 רמב"ם · רשב"ם</span><span class="fc-view">גם שבעת המינים</span><span class="fc-why">מעין שלוש – ברכה חשובה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍰 עוגה – יצא באמצע</span></div>
+<div class="fc-res ca"><b>הפסק</b></div>
+<div class="fc-res cb"><b>לא הפסק</b></div>
+<div class="fc-res cc"><b>לא הפסק</b></div>
+<div class="fc-case"><span>🍇 ענבים – יצא באמצע</span></div>
+<div class="fc-res ca"><b>הפסק</b></div>
+<div class="fc-res cb"><b>הפסק</b></div>
+<div class="fc-res cc"><b>לא הפסק</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: לכתחילה לברך במקומו גם על שבעת המינים.</div>
+</figure>
 <h2>⏱️ ד. כמה יציאה היא "הפליג"?</h2>
 <ul>
 <li>📜 <b>תוספתא (ד, כ):</b> קראו חבירו לדבר עמו – אין צריך לברך; "<b>הפליג</b>" – צריך לברך למפרע.</li>
@@ -986,6 +1426,17 @@ article{margin-inline:auto}
 <li>📗 <b>רמ"א (קעח, ז):</b> הוצרך לנקביו – לא הוי הפסק. 📕 <b>ביאור הלכה:</b> רק בסעודת פת; בפירות ומשקים – הפסק. 📕 <b>אגרות משה (ה, טז):</b> ההליכה המוכרחת לצרכיו – חלק מהצורך; ולדינא – לחוש לשתי השיטות (בפירות – יברך לפני שיצא).</li>
 </ul>
 
+<figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>מהו "הפליג"?</span></figcaption>
+<div class="fc-q">יציאה קצרה מהחדר – הפסק?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 כ"מ · מ"ב</span><span class="fc-view">יציאה מפתח הבית</span><span class="fc-why">הרחיק ממקומו</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 יעב"ץ · שו"ע הרב</span><span class="fc-view">רק שהייה</span><span class="fc-why">"הפליג" – שהה בדברים</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🚪 יצא רגע לחצר לקרוא לחבר</span></div>
+<div class="fc-res ca"><b>הפסק</b> (בפירות)</div>
+<div class="fc-res cb"><b>אינו הפסק</b></div>
+<div class="fc-case"><span>🚻 הלך לבית הכסא</span></div>
+<div class="fc-res cc all"><b>אינו הפסק</b> בסעודת פת (רמ"א)<span class="fc-s">ביה"ל: בפירות – הפסק</span></div>
+</div>
+</figure>
 <h2>👴 ה. השארת אנשים במקום הסעודה</h2>
 <ul>
 <li>📗 <b>רמ"א (קעח, ב):</b> הניח מקצת חברים – אין צריך לברך. <b>ט"ז (ג):</b> בפירות אין שייך קביעות – גם אם הניח, מברך. <b>מג"א (ג), מ"ב (כז):</b> השארת חברים מועילה גם בדברים שאינם טעונים ברכה במקומם.</li>
@@ -1028,6 +1479,20 @@ article{margin-inline:auto}
 <li>📗 <b>ביאור הלכה:</b> קשה להיזהר בזה ואין העולם נוהגים כן; ראוי לכתחילה לא לעבור באמצע פירות ומשקים, אבל המקל יש לו על מי לסמוך, ו<b>בדיעבד – אין לברך</b> (ספק ברכות להקל).</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מחדר לחדר – שינוי מקום?</span></figcaption>
+<div class="fc-q">"מבית לבית" – ומה עם חדר אחר באותו בית?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · ר"ח · רא"ש · חיי אדם</span><span class="fc-view">שינוי מקום</span><span class="fc-why">"מבית לבית" = מחדר לחדר</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רש"י · רי"ץ גיאת · מגיד משנה</span><span class="fc-view">אינו שינוי</span><span class="fc-why">רק בקידוש חמור יותר</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍎 אוכל פירות ועבר לסלון</span></div>
+<div class="fc-res ca"><b>מברך שוב</b></div>
+<div class="fc-res cb"><b>אינו מברך</b></div>
+<div class="fc-case"><span>🍷 קידוש בחדר אחד וסעודה בחדר אחר</span></div>
+<div class="fc-res cc all"><b>אינו במקום סעודה</b> – "מאיגרא לארעא"</div>
+<div class="fc-case"><span>🛋️ בתוך טרקלין גדול</span></div>
+<div class="fc-res cc all"><b>אינו שינוי מקום</b></div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: לכתחילה להימנע; בדיעבד – אינו מברך (ספק ברכות להקל).</div>
+</figure>
 <h2>🌳 ב. מחיצות, דעת וראייה</h2>
 <ul>
 <li>📜 <b>ירושלמי (ו, ח), רמב"ם (ד, ה):</b> אכל ב<b>מזרחה של תאנה</b> ובא לאכול במערבה – צריך לברך.</li>
@@ -1047,6 +1512,20 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>מה מגדיר "מקום"? – מחיצות או דעת</span></figcaption>
+<div class="fc-q">עבר למקום אחר כשהיה בדעתו מתחילה</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רמ"א · מ"ב</span><span class="fc-view">דעת – רק תחת גג אחד</span><span class="fc-why">"והוא שיהיו שני המקומות בבית אחד"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ראב"ד · ט"ז · אבן העוזר</span><span class="fc-view">דעת מועילה גם לבית אחר</span><span class="fc-why">הכל תלוי בדעת</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🏠 תכנן לעבור לחדר אחר</span></div>
+<div class="fc-res cc all"><b>אינו מברך</b></div>
+<div class="fc-case"><span>🏡 תכנן להמשיך אצל השכן</span></div>
+<div class="fc-res ca"><b>מברך</b> (גרש"ז: דירה אחרת – כבית אחר)</div>
+<div class="fc-res cb"><b>אינו מברך</b></div>
+<div class="fc-case"><span>🌳 מגן לגן</span></div>
+<div class="fc-res cc all"><b>מברך</b> – אף שהיה דעתו (שו"ע קעח, ג)</div>
+</div>
+<div class="fc-hal"><b>שבט הלוי</b>: יציאה למטבח לצורך הסעודה – אינה הפסק.</div>
+</figure>
 <h2>🚶 ג. אכילה מתמשכת</h2>
 <ul>
 <li>📗 <b>שו"ע (קעח, ד):</b> אכל במקום אחד והמשיך במקום אחר – מברך ברכת המזון במקום השני, "כמו שנהגו <b>הולכי דרכים</b>".</li>
@@ -1056,6 +1535,17 @@ article{margin-inline:auto}
 <li>📕 <b>אגרות משה (או"ח ב, נז)</b> – ממתקים ומסטיק בדרך: (א) בלי הפסק של <b>תוך כדי דיבור</b> בין נגיסות – אכילה אחת, ולא יברך; (ב) בירך כשהכין עצמו לצאת – כהולכי דרכים, אף שעדיין בביתו (ההבחנה: <b>קבע מקום</b> או לא).</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>אכילה מתמשכת – הולכי דרכים</span></figcaption>
+<div class="fc-q">אוכל תוך כדי הליכה ממקום למקום</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 ט"ז · חיי אדם</span><span class="fc-view">פטור – היה דעתו לכך</span><span class="fc-why">כראב"ד</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 מג"א · אג"מ</span><span class="fc-view">פטור – לא קבע מקום</span><span class="fc-why">אכילה אחת</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍬 מסטיק / ממתק ברחוב</span></div>
+<div class="fc-res cc all"><b>ברכה אחת</b> – כל עוד אין הפסק</div>
+<div class="fc-case"><span>🍪 אחז עוגייה בבית ויצא איתה</span></div>
+<div class="fc-res ca"><b>מברך שוב</b> – כל פתיתה דבר אחר (חיי אדם)</div>
+<div class="fc-res cb"><b>אינו מברך</b> – בירך כשהתכונן לצאת (אג"מ)</div>
+</div>
+</figure>
 <h2>👀 ד. ראיית מקומו הראשון</h2>
 <ul>
 <li>📜 <b>משנה (ז, ה):</b> שתי חבורות בבית אחד – מקצתן רואין אלו את אלו – מצטרפות לזימון.</li>
@@ -1104,6 +1594,23 @@ article{margin-inline:auto}
 <li>📗 <b>שו"ע (קעז, א):</b> מחמת הסעודה – "שדרך לקבוע סעודה עליהם ללפת בהם את הפת" (בשר, דגים, ביצים, ירקות, גבינה, <b>דייסא</b>, מלוחים) – אפילו בלא פת, אין טעונים ברכה; פירות – לפניהם. <b>ביאור הלכה:</b> המחבר קיצר – גם מה שבא למזון ולשובע (כרא"ש ותר"י).</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מה פוטרת ברכת המוציא?</span></figcaption>
+<div class="fc-q">"דברים הבאים מחמת הסעודה" – מה הם?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רש"י · בה"ג</span><span class="fc-view">מה שמלפת את הפת</span><span class="fc-why">טפל ללחם</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש</span><span class="fc-view">מה שקובעים עליו סעודה</span><span class="fc-why">מסגרת הסעודה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רשב"א</span><span class="fc-view">כל מה שבא להזין</span><span class="fc-why">"להשביע הם באין"</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥣 דייסה בסעודה</span></div>
+<div class="fc-res ca"><b>מברך לפניה</b></div>
+<div class="fc-res cb"><b>פטורה</b></div>
+<div class="fc-res cc"><b>פטורה</b></div>
+<div class="fc-case"><span>🍗 עוף ואורז בלי לחם</span></div>
+<div class="fc-res ca"><b>פטור</b> – רגיל ללפת</div>
+<div class="fc-res cb"><b>פטור</b></div>
+<div class="fc-res cc"><b>פטור</b></div>
+<div class="fc-case"><span>🍇 פירות באמצע הסעודה</span></div>
+<div class="fc-res cc all"><b>ברכה ראשונה בלבד</b> – ברכת המזון פוטרת אחריהם</div>
+</div>
+<div class="fc-hal"><b>שו"ע (קעז, א)</b>: מחמת הסעודה – שדרך ללפת בהם את הפת, אפילו בלא פת. <b>ביה"ל</b>: גם מה שבא למזון ולשובע.</div>
+</figure>
 <h2>🥩 ג. נפקא מינה: בשר או דייסה לקינוח</h2>
 <ul>
 <li>📗 <b>רא"ש:</b> משמשכו ידיהם מן הפת – כל מה שמביאים טעון ברכה לפניו ולאחריו. 📗 <b>רשב"א:</b> בשר ודגים, גם לאחר הסעודה – לא, "דהן בעצמן מזון".</li>
@@ -1111,6 +1618,16 @@ article{margin-inline:auto}
 <li>📕 <b>ביאור הלכה:</b> בשר ודגים – פטורם כי מלפתים את הפת ⇐ אחרי שמשך ידיו – יברך; <b>דייסה</b> – פטורה כמזון גם אחרי הסעודה; מחלוקת – ספק ברכות להקל. 📕 <b>חזו"א (כז, ד):</b> החילוק צ"ע.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>בשר או דייסה אחרי שמשך ידו מהפת</span></figcaption>
+<div class="fc-q">משך ידיו מן הפת – ואז הגיע עוד מנה</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · שו"ע</span><span class="fc-view">ברכה לפני ואחרי</span><span class="fc-why">נגמרה מסגרת הסעודה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רשב"א</span><span class="fc-view">פטור</span><span class="fc-why">"הן בעצמן מזון"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥩 בשר אחרי שסיים לאכול פת</span></div>
+<div class="fc-res ca"><b>ברכה לפני ואחרי</b></div>
+<div class="fc-res cb"><b>פטור</b></div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: בשר – יברך; דייסה – פטורה כמזון; ספק ברכות להקל.</div>
+</figure>
 <h2>🍞 ד. נפקא מינה: "לא באמת רוצה לחם"</h2>
 <ul>
 <li>היום רבים אוכלים כזית חלה רק לחובת הסעודה, ואחר כך עוף ואורז בלי לחם. לרש"י – לברך על כל מאכל; לרשב"א – המזון נכלל; לרא"ש – תלוי אם הכזית יוצר "סעודה".</li>
@@ -1119,6 +1636,20 @@ article{margin-inline:auto}
 <li>📕 <b>אגרות משה (או"ח ד, מא):</b> אכל <b>כזית</b> פת בכדי אכילת פרס – חייב בברכת המזון, והפת עיקר ופוטרת; <b>פחות מכזית</b> – אין זו סעודה ⇐ יברך על כל דבר; יחליט מראש.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>אכל רק כזית חלה "לחובה"</span></figcaption>
+<div class="fc-q">אוכל מעט פת רק כדי לפטור, ובאמת אינו רוצה לחם</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מג"א · מחצית השקל · מ"ב</span><span class="fc-view">אינו פוטר – חוץ משבת</span><span class="fc-why">בשבת ויו"ט – הפת עיקר</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ערוה"ש</span><span class="fc-view">פוטר</span><span class="fc-why">המוציא קובע מסגרת</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 אגרות משה</span><span class="fc-view">תלוי בכזית בכדי אכילת פרס</span><span class="fc-why">פחות – אין זו סעודה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍞 בחול: חצי פרוסה ואחר כך ארוחה שלמה</span></div>
+<div class="fc-res ca"><b>יברך על כל מאכל</b> (או שלא יאכל פת)</div>
+<div class="fc-res cb"><b>פטור</b></div>
+<div class="fc-res cc"><b>כזית – פטור; פחות – יברך</b></div>
+<div class="fc-case"><span>🕯️ בשבת: כזית חלה ושאר המאכלים</span></div>
+<div class="fc-res ca"><b>פטור</b></div>
+<div class="fc-res cb"><b>פטור</b></div>
+<div class="fc-res cc"><b>פטור</b></div>
+</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🍞 מה שבא לסעודה (בשר, דגים, ירקות, דייסה) – נפטר בהמוציא ובברכת המזון.</li>
@@ -1155,6 +1686,18 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>קינוח – "לאחר הסעודה" בימינו</span></figcaption>
+<div class="fc-q">קינוח מתוק בסוף הסעודה, לפני ברכת המזון</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · שו"ע · אור זרוע</span><span class="fc-view">"אינו מצוי בינינו"</span><span class="fc-why">לא מושכים ידינו מן הפת – ברכה ראשונה בלבד</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 טור · שבט הלוי · אור לציון</span><span class="fc-view">מצוי כשמסלקים שולחן</span><span class="fc-why">קבע עצמו מחדש</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍨 גלידה בסוף ארוחה רגילה</span></div>
+<div class="fc-res cc all"><b>ברכה ראשונה</b> – ברכת המזון פוטרת אחריה</div>
+<div class="fc-case"><span>💒 חתונה – פינו שולחנות ומביאים קינוח</span></div>
+<div class="fc-res ca"><b>ברכה ראשונה בלבד</b></div>
+<div class="fc-res cb"><b>ברכה לפני ואחרי</b></div>
+</div>
+<div class="fc-hal"><b>גרש"ז</b>: מפנים לריקודים ויודעים שתבוא מנה אחרונה – אין היסח הדעת.</div>
+</figure>
 <h2>🧺 ב. סילוק השלחן, "הב לן ונברך", מים אחרונים</h2>
 <ul>
 <li>📜 <b>ברכות (מב ע"א):</b> רב פפא אכל אחרי "גמר"; רבא אכל אחרי "סלק" ("אתכא דריש גלותא סמכינן"); <b>מסקנה:</b> "לית הלכתא ככל הני שמעתתא" – רק "<b>תכף לנטילת ידים ברכה</b>".</li>
@@ -1176,6 +1719,21 @@ article{margin-inline:auto}
 <li>📗 <b>סומך על שלחן אחרים (שו"ע קעט, ב):</b> אפילו אמר "הב לן" – אין היסח הדעת עד שיאמר בעה"ב (רש"י: אם ישא משאות – נאכל). <b>מ"ב (יא):</b> בעה"ב אמר והאורח עוד רוצה – רשאי (טוב שיגלה דעתו).</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>אחרי "הב לן ונברך" – מותר לאכול?</span></figcaption>
+<div class="fc-q">הסיח דעתו מהאכילה לפני ברכת המזון</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · תוספות</span><span class="fc-view">מותר – בברכה חדשה</span><span class="fc-why">היסח הדעת מחייב רק ברכה ראשונה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ר' יונה · ר"ן</span><span class="fc-view">בפת – בלי ברכה; בשתייה – מברך</span><span class="fc-why">האכילה נמשכת</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רשב"א · ראב"ד</span><span class="fc-view">אסור</span><span class="fc-why">כמים אחרונים</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍰 אמר "הב לן" ורוצה עוד עוגה</span></div>
+<div class="fc-res ca"><b>מזונות</b> ואוכל</div>
+<div class="fc-res cb"><b>אוכל בלי ברכה</b></div>
+<div class="fc-res cc"><b>לא יאכל</b></div>
+<div class="fc-case"><span>💧 אחרי מים אחרונים</span></div>
+<div class="fc-res cc all"><b>לא יאכל</b> עד שיברך (שו"ע קעט, א)</div>
+<div class="fc-case"><span>🧑‍🤝‍🧑 אורח אמר "הב לן"</span></div>
+<div class="fc-res cc all"><b>אין היסח הדעת</b> עד שיאמר בעה"ב</div>
+</div>
+<div class="fc-hal"><b>ביה"ל, וזאת הברכה</b>: אין הכרעה – לא לאכול אחרי "הב לן".</div>
+</figure>
 <h2>🧁 ג. עוגות ופת הבאה בכיסנין בסעודה</h2>
 <ul>
 <li>📗 <b>רשב"א:</b> כיסנין בתוך הסעודה – לא כלום; הרי ראויה לקביעות ולהמוציא. 📗 <b>הגהות מיימוניות, שו"ע (קסח, ח):</b> ניבלא"ש בתוך הסעודה שלא מחמתה – ברכה לפניהם.</li>
@@ -1183,6 +1741,19 @@ article{margin-inline:auto}
 <li>⚠️ <b>ספק הפוך:</b> כיסנין היא ספק פת ⇐ אולי נפטרה בהמוציא. <b>אור לציון:</b> מספק – לא לברך, אלא אם ודאי כיסנין (כל התנאים). <b>ביאור הלכה (קסח, ח):</b> לעק"ך, קיכלי"ך, כעכים – לא יברך בסעודה; ממולא בפירות (רוגלך) – "המברך לא הפסיד". <b>חיי אדם:</b> הטוב ביותר – <b>לכוון בהמוציא לפטור את הקינוחים</b>.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>עוגות בתוך הסעודה</span></figcaption>
+<div class="fc-q">פת הבאה בכיסנין לקינוח – נפטרה בהמוציא?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רשב"א</span><span class="fc-view">נפטרה</span><span class="fc-why">ראויה להמוציא</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 שו"ע · מג"א</span><span class="fc-view">מברך</span><span class="fc-why">לקינוח, שלא מחמת הסעודה</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍪 עוגיות יבשות בסוף הסעודה</span></div>
+<div class="fc-res ca"><b>לא מברך</b></div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🥐 רוגלך ממולא</span></div>
+<div class="fc-res ca"><b>לא מברך</b></div>
+<div class="fc-res cb"><b>מזונות</b> – "המברך לא הפסיד" (ביה"ל)</div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: לעק"ך וכעכים – לא יברך. <b>חיי אדם</b>: הטוב ביותר – לכוון בהמוציא לפטור את הקינוחים.</div>
+</figure>
 <h2>🔁 ד. ברכת המזון במקום מעין שלוש</h2>
 <ul>
 <li>📕 <b>ריטב"א:</b> אכל דייסה ובירך ג' ברכות – יצא, "שאף הוא זן". 📕 <b>גאונים (מאור):</b> ברכת המזון פוטרת גם יין. 📕 <b>ר"ן:</b> רק מזון (דייסה, תמרים – "תמרי נמי מיזן זייני"); לא תאנים וענבים – הרי מברכים עליהם אחר הסעודה.</li>
@@ -1215,6 +1786,18 @@ article{margin-inline:auto}
 <li>📕 <b>מג"א, שו"ע הרב:</b> יי"ש עם מעט פחמימה לעדן – אפשר, אם ברור שהפת רק לעידון; <b>של"ה, ערוך השולחן:</b> עדיף להימנע מהספק.</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מתי הלחם טפל?</span></figcaption>
+<div class="fc-q">"מליח ופת עמו – מברך על המליח ופוטר את הפת"</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 תר"י · רש"י</span><span class="fc-view">דין מיוחד – פירות גינוסר</span><span class="fc-why">בכל מאכל אחר הלחם אינו טפל</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות · רמב"ם</span><span class="fc-view">כשהלחם רק מאזן</span><span class="fc-why">נאכל מכורח מאכל אחר</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥃 יי"ש עם מעט עוגה לעדן</span></div>
+<div class="fc-res ca"><b>מברך על העוגה</b></div>
+<div class="fc-res cb"><b>שהכל בלבד</b> – אם ברור שהעוגה לעידון (מג"א)</div>
+<div class="fc-case"><span>🐟 מליח להנאתו ולחם לאזן</span></div>
+<div class="fc-res cc all"><b>מברך על הלחם</b> – אינו אוכל את המליח מכורח</div>
+</div>
+<div class="fc-hal"><b>של"ה, ערוה"ש</b>: עדיף להימנע מהספק – לברך על כל אחד בנפרד.</div>
+</figure>
 <h2>⚙️ ב. איך העיקר פוטר את הטפלה?</h2>
 <table class="stack">
 <thead><tr><th>מודל</th><th>מקור</th><th>נפקא מינה</th></tr></thead>
@@ -1239,6 +1822,19 @@ article{margin-inline:auto}
 <li>🔄 <b>ממשיך לאכול את הטפל לבד</b> אחרי התערובת: <b>שו"ע הרב</b> – כבר בירך עליו; <b>ט"ז, ערוך השולחן</b> – לא בירך עליו מעולם ⇐ מברך; עצת הגר"ז – לברך על הטפל לפני העיקר.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>איך העיקר פוטר את הטפל?</span></figcaption>
+<div class="fc-q">דג מלוח על קרקר – "מה אתה אוכל?"</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 בעל המאור · אבני נזר · אג"מ</span><span class="fc-view">הטפל פטור מברכה</span><span class="fc-why">"דג מלוח" – הקרקר רק עוזר</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 חזו"א</span><span class="fc-view">ברכת העיקר חלה על הטפל</span><span class="fc-why">"דג וקרקר" – מאכל אחד</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍪 אוכל עוגה לפני היין (שלא על בטן ריקה)</span></div>
+<div class="fc-res ca"><b>אין מה לברך</b></div>
+<div class="fc-res cb"><b>חייב לברך</b> – עוד לא בירך על העיקר</div>
+<div class="fc-case"><span>🐟 פחות מכזית דג ויותר מכזית לחם</span></div>
+<div class="fc-res ca"><b>אין ברכה אחרונה</b> (אג"מ) / נפשות (אבני נזר)</div>
+<div class="fc-res cb"><b>לפי העיקר</b></div>
+</div>
+<div class="fc-hal"><b>ט"ז</b>: טפל לפני יין – <b>שהכל</b>. <b>פמ"ג</b>: עדיף לא לאכול רק כהכנה.</div>
+</figure>
 <h2>⚖️ ג. מי העיקר?</h2>
 <ul>
 <li>יש בתערובת <b>מין דגן</b> (לתזונה, טעם) – מברכים עליו (יחידה 3).</li>
@@ -1247,6 +1843,18 @@ article{margin-inline:auto}
 <li>שניהם משמעותיים, אחד עיקר: <b>רמב"ם, ט"ז</b> – החשוב; <b>רא"ש</b> – הרוב (<b>גר"א, פמ"ג</b> בשו"ע; <b>בן איש חי</b>). <b>מ"ב:</b> אולי הרמב"ם מודה לרא"ש.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>מי העיקר – החשוב או הרוב?</span></figcaption>
+<div class="fc-q">תערובת בלי דגן, ששני רכיביה משמעותיים</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם · ט"ז</span><span class="fc-view">החשוב</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · גר"א · בא"ח</span><span class="fc-view">הרוב</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥗 סלט – רוב חסה, מעט אגוזים יקרים</span></div>
+<div class="fc-res ca"><b>העץ</b></div>
+<div class="fc-res cb"><b>האדמה</b></div>
+<div class="fc-case"><span>🌾 יש דגן בתערובת</span></div>
+<div class="fc-res cc all"><b>מזונות</b> – הדגן עיקר</div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: אם ברור לו מה העיקר בעיניו – לפיו.</div>
+</figure>
 <h2>🥗 ד. האם תמיד מחפשים עיקר?</h2>
 <ul>
 <li>📕 <b>ט"ז:</b> אכל פשטידה ואחר כך את המילוי לבד – מברך על המילוי. <b>ערוך השולחן:</b> בכל נגיסה שניהם – ברכה אחת; אפשר ומתכוון לאכול בנפרד – על כל אחד. <b>חיי אדם:</b> כל אחד חשוב וניכר לעצמו – ברכה לכל אחד. <b>באר משה (בשם רב פעלים):</b> תלוי אם התבשלו יחד.</li>
@@ -1261,6 +1869,22 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>מתי מחפשים עיקר בכלל?</span></figcaption>
+<div class="fc-q">מאכל מורכב – ברכה אחת או לכל רכיב?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ערוה"ש · ר' משה לוי</span><span class="fc-view">ניכר ומשמעותי – לכל אחד</span><span class="fc-why">בכל נגיסה שניהם – ברכה אחת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 גר"ז · ר' עובדיה</span><span class="fc-view">דגן פוטר הכל</span><span class="fc-why">"כל שמברכים על הדגן"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍫 קרמבו / וופל שוקולד</span></div>
+<div class="fc-res ca"><b>שהכל</b> (העלים טפלים) / שתי ברכות</div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🍦 גביע גלידה</span></div>
+<div class="fc-res ca"><b>שהכל</b> – הגביע לנוחות</div>
+<div class="fc-res cb"><b>מזונות</b></div>
+<div class="fc-case"><span>🍲 חמין</span></div>
+<div class="fc-res ca"><b>ברכה לכל סוג ניכר</b></div>
+<div class="fc-res cb"><b>מזונות</b> – ביה"ל: למעוך יחד</div>
+</div>
+<div class="fc-hal"><b>עצה</b>: לאכול קצת מהגביע לבד קודם ולברך עליו.</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🐟 הלחם טפל רק כשנועד לאזן מאכל אחר שאוכלים מכורח.</li>
@@ -1297,6 +1921,25 @@ article{margin-inline:auto}
 <li>🧄 <b>שום:</b> ב"ח (כרי"ף) – חי "שהכל", מבושל "האדמה". <b>שו"ע ורמ"א</b> (כרא"ש) – חי "האדמה", מבושל "שהכל"; שבח מהבשר אינו שבח השום. אגוזים מטוגנים בדבש – "העץ" (מג"א: שם הדבש בא לשפר את האגוז). <b>בצל:</b> סגול נאכל חי בסלט; מטוגן – "האדמה", ובדרך כלל בטל לתבשיל.</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>ירקות מבושלים – שלקות</span></figcaption>
+<div class="fc-q">ירק שבישלו – האדמה או שהכל?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רי"ף · שו"ע הרב</span><span class="fc-view">תמיד האדמה</span><span class="fc-why">כפת – נשתנה ע"י האור ונשאר</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · רשב"א · שו"ע</span><span class="fc-view">לפי המצב המעולה</span><span class="fc-why">יש יתרון למצב אחד – רק בו האדמה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ראב"ד</span><span class="fc-view">רק המצב האולטימטיבי</span><span class="fc-why">אין יתרון – המצב הטבעי</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧄 שום מבושל</span></div>
+<div class="fc-res ca"><b>האדמה</b></div>
+<div class="fc-res cb"><b>שהכל</b></div>
+<div class="fc-res cc"><b>שהכל</b></div>
+<div class="fc-case"><span>🥔 תפוח אדמה חי</span></div>
+<div class="fc-res ca"><b>שהכל</b></div>
+<div class="fc-res cb"><b>שהכל</b></div>
+<div class="fc-res cc"><b>שהכל</b></div>
+<div class="fc-case"><span>🥕 גזר מבושל (טעים גם חי)</span></div>
+<div class="fc-res ca"><b>האדמה</b></div>
+<div class="fc-res cb"><b>האדמה</b></div>
+<div class="fc-res cc"><b>לפי המעולה</b></div>
+</div>
+<div class="fc-hal"><b>מג"א</b>: טעים חי – האדמה גם אם מבושל עדיף. <b>חיי אדם</b>: לפי מטרת הנטיעה.</div>
+</figure>
 <h2>🧃 ב. מים, מיץ ובירה</h2>
 <ul>
 <li>📜 <b>הגמרא:</b> דבש תמרים – "שהכל", "זיעה" ולא פרי; טרימא (פרי כתוש) – "במילתייהו קיימי"; <b>רב פפא:</b> "מיא דסלקא כסלקא" – מי שלקות כשלקות.</li>
@@ -1305,6 +1948,21 @@ article{margin-inline:auto}
 <li>☕ <b>קפה:</b> פרח מטה אהרן, שבות יעקב – "שהכל"; להלכה "שהכל" – כרא"ש, ובספק "שהכל" עדיף.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>מי בישול ומיץ</span></figcaption>
+<div class="fc-q">"מיא דסלקא כסלקא" – ומה עם בירה וקפה?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוספות · רא"ש</span><span class="fc-view">רק מי בישול – וכשהבישול גם לאכילה</span><span class="fc-why">מיץ – אינו קולט טעם</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רשב"א</span><span class="fc-view">לפי הדרך הרגילה להפיק טעם</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 בה"ג</span><span class="fc-view">כל מיץ כמי בישול</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍺 בירה</span></div>
+<div class="fc-res ca"><b>שהכל</b> – מבשלים בשביל הנוזל</div>
+<div class="fc-res cb"><b>שהכל</b></div>
+<div class="fc-res cc"><b>האדמה?</b></div>
+<div class="fc-case"><span>🍲 מרק ירקות</span></div>
+<div class="fc-res ca"><b>האדמה</b> (בתנאים)</div>
+<div class="fc-res cb"><b>האדמה</b> – בירקות לבישול</div>
+<div class="fc-res cc"><b>האדמה</b></div>
+</div>
+<div class="fc-hal"><b>כה"ח, ברכת ה'</b>: ספרדים – אין לברך האדמה על מרק ירקות.</div>
+</figure>
 <h2>🍲 ג. ברכת המרק</h2>
 <ul>
 <li>📘 <b>שו"ע (רה, ב):</b> מרק ירקות – "האדמה" גם בלי הירקות; <b>(רב, י)</b> לאור הרשב"א – בירקות שעיקרם לבישול.</li>
@@ -1328,6 +1986,17 @@ article{margin-inline:auto}
 <li>📘 <b>פמ"ג</b> מתלבט בדעת השו"ע; <b>מ"ב:</b> משמע "שהכל" על כל מיץ פירות, אולי מספק – ולכן בירך "העץ" לא יחזור. וכן בכל הדינים כאן: בירך "האדמה" על ירק סביר – לא יחזור.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>מיץ פירות – העץ?</span></figcaption>
+<div class="fc-q">מיץ תפוזים / תפוחים</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · מ"ב</span><span class="fc-view">שהכל</span><span class="fc-why">מה שנועד לשתייה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רשב"א</span><span class="fc-view">העץ – אם רגילים לסחוט</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 חזו"א</span><span class="fc-view">זנים שמגדלים למיץ – העץ</span><span class="fc-why">גם לרא"ש</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍊 מיץ תפוזים טבעי</span></div>
+<div class="fc-res ca"><b>שהכל</b></div>
+<div class="fc-res cb"><b>העץ</b></div>
+<div class="fc-res cc"><b>העץ</b> – אם זן למיץ</div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: שהכל; ואם בירך העץ – לא יחזור.</div>
+</figure>
 <h2>🍓 ה. מרוסקים, ריבה, טחינה ושוקולד</h2>
 <ul>
 <li>📜 <b>טרימא – "העץ":</b> רש"י – כתוש קצת; שיטה מקובצת – מרוסק כליל "שהכל", וכן הטור. <b>רמב"ם:</b> תמרים שמיעכן ביד – "העץ" (נהר שלום: אילו נמעכו עד תום – "שהכל"; אור שמח, ב"י: תמיד "העץ").</li>
@@ -1336,6 +2005,21 @@ article{margin-inline:auto}
 <li>🍫 <b>שוקולד:</b> נהוג "שהכל"; גרש"ז לא הבין מדוע; <b>ר' שטרנבוך:</b> מלא חומרים אחרים – אך באחוז קקאו גבוה "העץ".</li>
 </ul>
 
+<figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>פרי מרוסק – ריבה וטחינה</span></figcaption>
+<div class="fc-q">פרי שנמעך – עדיין "העץ"?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם · שו"ע · ספרדים</span><span class="fc-view">תמיד העץ</span><span class="fc-why">טרימא</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תרוה"ד · רמ"א · מ"ב</span><span class="fc-view">מעוך כליל – שהכל</span><span class="fc-why">רש"י, טור; בספק – שהכל</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍓 ריבה שהפרי אינו ניכר</span></div>
+<div class="fc-res ca"><b>העץ</b></div>
+<div class="fc-res cb"><b>שהכל</b></div>
+<div class="fc-case"><span>🍎 רסק תפוחים</span></div>
+<div class="fc-res ca"><b>העץ</b></div>
+<div class="fc-res cb"><b>שהכל</b></div>
+<div class="fc-case"><span>🫘 טחינה</span></div>
+<div class="fc-res ca"><b>האדמה</b> (אבן העוזר)</div>
+<div class="fc-res cb"><b>שהכל</b></div>
+</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🥕 שלקות: רי"ף – תמיד "האדמה"; רא"ש – לפי המצב המעולה.</li>
@@ -1360,6 +2044,23 @@ article{margin-inline:auto}
 <li>🎋 <b>קני סוכר:</b> רמב"ם מביא מחלוקת (רוב הגאונים "האדמה", מקצתם "העץ"), ופוסק <b>"שהכל"</b> – הסוכר אינו פרי. כפתור ופרח: גם הם כבננה – עלים משרשם.</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהו עץ? – שתי הגדרות</span></figcaption>
+<div class="fc-q">שתי הגדרות יסוד לאילן</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם · תוספתא</span><span class="fc-view">גזע שאינו מוציא עלים מעיקרו</span><span class="fc-why">עלים מהבסיס – ירק</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רש"י · גאונים</span><span class="fc-view">אותו ענף מניב שוב</span><span class="fc-why">"איתיה לגווזא והדר מפיק"</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רא"ש · ריטב"א</span><span class="fc-view">נותן פרי שנה אחר שנה</span><span class="fc-why">אין צורך לזרוע</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍌 בננה</span></div>
+<div class="fc-res cc all"><b>האדמה</b> – עלים מתלבשים מהעיקר (שו"ע רג, ג)</div>
+<div class="fc-case"><span>🍓 תות שדה – שיח שמתייבש ופורח משרשיו</span></div>
+<div class="fc-res ca"><b>האדמה</b></div>
+<div class="fc-res cb"><b>האדמה</b></div>
+<div class="fc-res cc"><b>העץ</b></div>
+<div class="fc-case"><span>🌹 ורדים קטנים – ענפים חדשים כל שנה</span></div>
+<div class="fc-res ca">—</div>
+<div class="fc-res cb"><b>האדמה</b></div>
+<div class="fc-res cc"><b>עץ</b> – חייבים בערלה</div>
+</div>
+<div class="fc-hal"><b>שו"ע (רג, ב)</b>: תותים – האדמה. <b>עולת תמיד</b>: בספק – האדמה (ולערלה – לחומרה).</div>
+</figure>
 <h2>🌳 ב. הגדרה שנייה: הצמחת פירות נוספת</h2>
 <ul>
 <li>📜 <b>ברכות (מ ע"א):</b> "היכא דכי שקלת ליה לפירי איתיה לגווזא והדר מפיק" – "העץ"; ואם לא – "האדמה".</li>
@@ -1384,6 +2085,22 @@ article{margin-inline:auto}
 <li>📕 <b>ר' עובדיה (יחוה דעת):</b> לפי זה גם <b>פפאיה</b> – ירק, "האדמה", ואין בה ערלה.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>פרי בשנתו הראשונה – חציל ופפאיה</span></figcaption>
+<div class="fc-q">שיח עם גזע שנותן פרי כבר בשנה הראשונה</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 כפתור ופרח · שבט הלוי · גרי"ש</span><span class="fc-view">אילן</span><span class="fc-why">גזע שאינו מוציא עלים מעיקרו</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רדב"ז · ר' עובדיה · חזו"א</span><span class="fc-view">ירק</span><span class="fc-why">אין אילן שעושה פרי בתוך שנתו</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍆 חציל</span></div>
+<div class="fc-res ca"><b>ערלה – אסור</b></div>
+<div class="fc-res cb"><b>האדמה</b> · אין ערלה</div>
+<div class="fc-case"><span>🥭 פפאיה</span></div>
+<div class="fc-res ca"><b>ערלה</b> (שבט הלוי: אינו מוחה במקילים)</div>
+<div class="fc-res cb"><b>האדמה</b> · אין ערלה</div>
+<div class="fc-case"><span>🌺 פסיפלורה</span></div>
+<div class="fc-res ca"><b>להחמיר בערלה</b> (גרי"ש)</div>
+<div class="fc-res cb"><b>ירק</b> (ר' מרדכי אליהו, ילקוט יוסף)</div>
+</div>
+<div class="fc-hal"><b>ר' משה לוי</b>: פפאיה – לערלה כאילן, לברכה האדמה.</div>
+</figure>
 <h2>📅 ה. אין לו רבעי – אין לו ערלה?</h2>
 <ul>
 <li>📕 <b>רדב"ז</b> מציע ודוחה: צמח שאינו מגיע לשנה הרביעית – פטור מערלה; אך התלמוד לא דרש כך, ואין לנו לדרוש להקל.</li>
@@ -1441,6 +2158,16 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהו "חביב"?</span></figcaption>
+<div class="fc-q">החביב קודם – אבל לפי מה?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">מה שרוצה עכשיו</span><span class="fc-why">הודאה – חוויה סובייקטיבית</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · ר' יונה · שו"ע</span><span class="fc-view">מה שבדרך כלל ערב לו</span><span class="fc-why">מדד אישי וקבוע</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍎 בדרך כלל אוהב תפוח, עכשיו מתחשק לו אגס</span></div>
+<div class="fc-res ca"><b>אגס</b></div>
+<div class="fc-res cb"><b>תפוח</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: אשכנזים – כרא"ש; שניהם חביבים – מה שרוצה עכשיו.</div>
+</figure>
 <h2>🍇 ב. שבעת המינים מול החביב</h2>
 <ul>
 <li>📜 <b>משנה (ו, ד):</b> ר' יהודה – מקדים משבעת המינים (כאמן שמצביע על יצירותיו – ראוי להביע הערכה דווקא עליהן); חכמים – על איזה שירצה. <b>גמרא:</b> ברכות שוות – ודאי משבעת המינים לר' יהודה; שונות – עולא: העיקר שתהיה ברכה ישירה על שבעת המינים, אין הקדמה; אחר: גם אז להקדים.</li>
@@ -1461,6 +2188,21 @@ article{margin-inline:auto}
 <li>🌳 <b>"העץ" לפני "האדמה"?</b> בה"ג, סמ"ק – כן, מסוימת יותר; <b>רא"ש</b> – הפער קטן. <b>מג"א, ב"ח:</b> החביב; <b>אליה רבה:</b> העץ; <b>ט"ז:</b> יתרון משמעותי לחביב – יקדימו. <b>ביה"ל:</b> אם "האדמה" חביב לו בדרך כלל ו"העץ" חביב עכשיו – יקדים "העץ" משני הטעמים.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>שבעת המינים מול החביב</span></figcaption>
+<div class="fc-q">תמר (שבעת המינים) ותפוח החביב עליו</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם (כחכמים)</span><span class="fc-view">החביב קודם</span><span class="fc-why">שבעת המינים – רק כשאין חביב</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 סמ"ק · אליה רבה</span><span class="fc-view">שבעת המינים תמיד</span><span class="fc-why">כר' יהודה – גם בברכות שונות</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רא"ש · שו"ע</span><span class="fc-view">שוות – שבעת המינים; שונות – כרצונו</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌴 תמר ותפוח (העץ – שוות)</span></div>
+<div class="fc-res ca"><b>תפוח</b></div>
+<div class="fc-res cb"><b>תמר</b></div>
+<div class="fc-res cc"><b>תמר</b></div>
+<div class="fc-case"><span>🍇 ענבים ומלפפון (שונות)</span></div>
+<div class="fc-res ca"><b>החביב</b></div>
+<div class="fc-res cb"><b>ענבים</b></div>
+<div class="fc-res cc"><b>כרצונו</b></div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: בשונות – החביב; ואם פרי משבעת המינים חביב בדרך כלל – ודאי יקדימו.</div>
+</figure>
 <h2>📖 ג. הסדר בפסוק</h2>
 <ul>
 <li>📜 <b>ברכות (מא):</b> כל המוקדם בפסוק – מוקדם לברכה; <b>רב המנונא:</b> הקרוב למילה "ארץ" ("ארץ חיטה ושעורה וגפן ותאנה ורימון, ארץ זית שמן ודבש").</li>
@@ -1473,6 +2215,15 @@ article{margin-inline:auto}
 <li>📘 <b>רמ"א (ריא, ד)</b> – כרבינו פרץ; <b>שו"ע</b> – לא הביאו. <b>בן איש חי</b> – כרבינו פרץ; <b>ר' עובדיה</b> (הליכות עולם, ילקוט יוסף) – אין לבטל מנהג קדום בגלל למדנותנו.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>יין לפני פירות?</span></figcaption>
+<div class="fc-q">"הגפן" מסוימת – אבל ענב שלישי בפסוק ותמר שני</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רבינו פרץ · רמ"א · בא"ח</span><span class="fc-view">יין קודם</span><span class="fc-why">ברכה מסוימת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ר' עובדיה · מנהג העולם</span><span class="fc-view">פירות קודם</span><span class="fc-why">אין לבטל מנהג קדום</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍷 יין ותמרים בקידוש</span></div>
+<div class="fc-res ca"><b>הגפן</b> ואחר כך <b>העץ</b></div>
+<div class="fc-res cb"><b>העץ</b> ואחר כך <b>הגפן</b></div>
+</div>
+</figure>
 <h2>🌾 ה. ברכת מזונות ומיני דגן</h2>
 <ul>
 <li>📕 <b>תר"י:</b> חיטה ושעורה בצורתן הטבעית ("האדמה") – עדיין לפי הפסוק; אבל ב"מזונות" – קודמות לגפן ותאנה ולכל ברכות הנהנין: "העץ" ו"האדמה" מודים על היצירה, "מזונות" על <b>קבלת התזונה</b> מה'.</li>
@@ -1483,6 +2234,18 @@ article{margin-inline:auto}
 <li>📘 <b>למעשה – מ"ב, ר' משה לוי:</b> "מזונות" קודמת מצד עצמה ⇐ אורז ותבשיל דגן לפני כל מאכל.</li>
 </ul>
 
+<figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>מזונות – קודמת לכל?</span></figcaption>
+<div class="fc-q">אורז ותבשיל דגן מול שבעת המינים</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ט"ז · לבוש · טור</span><span class="fc-view">"חשבון" – מקום בפסוק + מזונות</span><span class="fc-why">דגן במזונות קודם להגפן</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 אבן העוזר · מ"ב · ר' משה לוי</span><span class="fc-view">מזונות קודמת מצד עצמה</span><span class="fc-why">הודאה על התזונה</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🍚 אורז וזיתים</span></div>
+<div class="fc-res ca"><b>זית קודם</b></div>
+<div class="fc-res cb"><b>אורז קודם</b></div>
+<div class="fc-case"><span>🥣 דייסת שעורים ויין</span></div>
+<div class="fc-res cc all"><b>מזונות</b> ואחר כך <b>הגפן</b></div>
+</div>
+<div class="fc-hal"><b>מ"ב (ריא, לה)</b>: המוציא → מזונות → הגפן → שבעת המינים → העץ/האדמה (לפי החביב) → שהכל.</div>
+</figure>
 <h2>📋 ו. סדר המעלות – מ"ב (ריא, לה)</h2>
 <table class="stack">
 <thead><tr><th>#</th><th>ברכה</th></tr></thead>
@@ -1534,6 +2297,21 @@ article{margin-inline:auto}
 <li>🔄 <b>רבה תוספאה (נ ע"א):</b> אחד בירך לבד – השניים מזמנים עמו; הוא עונה אך הפסיד זימון. <b>רשב"א:</b> מי שזימן ולא בירך – לא יזמן שוב; מי שבירך בלי זימון – משלים לחבריו.</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מהו הזימון?</span></figcaption>
+<div class="fc-q">הכנה לברכת המזון – או הודאה עצמאית על האכילה המשותפת?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם · גאונים</span><span class="fc-view">הזמנה והכנה לברכה</span><span class="fc-why">ת"ק – "את ה' אלוקיך"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רש"י · רבי</span><span class="fc-view">הודאה עצמאית</span><span class="fc-why">"ברוך שאכלנו משלו" – "גדלו לה' אתי"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🔄 ענה לזימון ורוצה להמשיך לאכול</span></div>
+<div class="fc-res ca"><b>חייב לברך מיד</b> – אכילה = סעודה חדשה</div>
+<div class="fc-res cb"><b>ממשיך ומברך בסוף</b></div>
+<div class="fc-case"><span>🚪 אחד ממהר – והאחרים עוד לא מברכים</span></div>
+<div class="fc-res ca"><b>אין זימון</b> (ב"ח)</div>
+<div class="fc-res cb"><b>מזמנים</b> – ואחר כך ממשיכים</div>
+<div class="fc-case"><span>⏪ שכחו לזמן ובירכו</span></div>
+<div class="fc-res cc all"><b>אין זימון למפרע</b> – ההודאה סמוכה לאכילה</div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: לשכנע את האחרים לברך; במקום הפסד – יברך לבד.</div>
+</figure>
 <h2>👥 ב. מי מצטרף?</h2>
 <ul>
 <li>🍽️ <b>שאיחר לסעודה (מז ע"א):</b> רב אחא – הנוכחים יזמנו; הלכה: הגדול מברך גם אם הגיע בסוף. <b>רב שימי:</b> שמואל – "אילו הביאו לנו קינוח היינו אוכלים" ⇐ מצטרף. <b>רמב"ם:</b> יכולים לאכול עמו – מצטרף; <b>שו"ע (קצז, א):</b> אמרו "נברך" או נטלו מים אחרונים – לא.</li>
@@ -1542,6 +2320,21 @@ article{margin-inline:auto}
 <li>🔁 <b>לענות פעם שנייה:</b> ר' יחיאל בן הרא"ש – אפשר. <b>ב"ח:</b> אחד מהשלושה ענה, וחברו לשניים חדשים – מזמנים עמו. <b>מג"א:</b> חמישה וזימנו שלושה – פקע הזימון מהשניים; שבעה או שמונה – יכולים. <b>אבן העוזר:</b> כל עוד חייב בברכה ויכול לאכול – מצטרף. <b>מ"ב (ר, ט)</b> – כמג"א.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>מי מצטרף לזימון בשלושה?</span></figcaption>
+<div class="fc-q">השלישי לא אכל לחם</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · רמב"ם</span><span class="fc-view">כזית פת</span><span class="fc-why">בשלושה חייבים בסיס של פת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 י"א בשו"ע</span><span class="fc-view">כזית דגן</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רבנו יונה</span><span class="fc-view">כל מאכל או משקה</span><span class="fc-why">די ברוב שאכלו פת</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🥤 שניים אכלו פת והשלישי שתה קולה</span></div>
+<div class="fc-res ca"><b>אין זימון</b></div>
+<div class="fc-res cb"><b>אין זימון</b></div>
+<div class="fc-res cc"><b>מזמנים</b></div>
+<div class="fc-case"><span>🍰 השלישי אכל עוגה</span></div>
+<div class="fc-res ca"><b>אין זימון</b></div>
+<div class="fc-res cb"><b>מזמנים</b></div>
+<div class="fc-res cc"><b>מזמנים</b></div>
+</div>
+<div class="fc-hal"><b>למעשה</b>: מצרפים מי שאכל או שתה כל דבר (חוץ ממים).</div>
+</figure>
 <h2>⏸️ ג. זימון כשלא כולם מברכים</h2>
 <ul>
 <li>📜 <b>רבא (מה ע"ב):</b> אחד מפסיק לשניים, ולא שניים לאחד; לפנים משורת הדין – גם האחד לשניים (רב פפא).</li>
@@ -1569,6 +2362,15 @@ article{margin-inline:auto}
 <li>📘 <b>רי"ף, שו"ע</b> – עד "נברך"; <b>תוספות, רא"ש, רמ"א</b> – כרב ששת. למעשה (אשכנזים): לשמוע "הזן" מפי המזמן ואחר כך להתחיל.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>עד היכן הזימון?</span></figcaption>
+<div class="fc-q">מי שעצר את אכילתו לענות – עד מתי ימתין?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רב נחמן · רי"ף · שו"ע</span><span class="fc-view">עד "נברך"</span><span class="fc-why">הקריאה המשותפת היא ההודאה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רב ששת · תוספות · רא"ש · רמ"א</span><span class="fc-view">עד "הזן"</span><span class="fc-why">הזימון מתייחס לברכה ממשית</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🎤 המזמן התחיל ברכת הזן</span></div>
+<div class="fc-res ca"><b>יכול לחזור לאכילתו / להתחיל לבד</b></div>
+<div class="fc-res cb"><b>ישמע "הזן" מפי המזמן</b></div>
+</div>
+</figure>
 <h2>👩‍👧 ה. נשים וקטנים</h2>
 <ul>
 <li>📜 <b>ברכות (מה ע"ב):</b> נשים מזמנות לעצמן, עבדים לעצמם; נשים ועבדים יחד – לא, "משום פריצותא". <b>רבנו שמחה:</b> צירף אישה לעשרה; <b>אגור:</b> לא ראה נוהגים כך.</li>
@@ -1578,6 +2380,16 @@ article{margin-inline:auto}
 <li>👩 <b>זימון נשים לעצמן:</b> תוספות – רשות (בנות ר' אברהם זימנו); <b>רא"ש, גר"א</b> – חובה; <b>סמ"ג, שו"ע (קצט, ז)</b> – לעצמן רשות, עם גברים חייבות ויוצאות בזימונם. <b>רמ"א/מ"ב:</b> לא חייבו כי לא היו בקיאות – והיום ראוי שיזמנו. <b>גר"ז:</b> שלוש נשים עם גברים – רשאיות לזמן לעצמן.</li>
 </ul>
 
+<figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>קטן מצטרף לזימון?</span></figcaption>
+<div class="fc-q">קטן היודע למי מברכים</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · רמב"ם · שו"ע</span><span class="fc-view">מצטרף</span><span class="fc-why">גם בן שבע-שמונה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות · רמ"א</span><span class="fc-view">רק מבן י"ג</span><span class="fc-why">קטן "פורח"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧒 שני מבוגרים וילד בן 9</span></div>
+<div class="fc-res ca"><b>מזמנים</b> (ילקוט יוסף: מגיל 6, קטן אחד)</div>
+<div class="fc-res cb"><b>אין זימון</b></div>
+</div>
+<div class="fc-hal"><b>נשים לעצמן</b>: שו"ע – רשות; רא"ש, גר"א – חובה; מ"ב: היום ראוי שיזמנו.</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>📜 זימון: מן התורה (חזו"א) או מדרבנן (פמ"ג, מ"ב).</li>
@@ -1618,6 +2430,22 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>על מה "שהחיינו"?</span></figcaption>
+<div class="fc-q">הזמן החוזר או שמחת הלב?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רב שרירא גאון</span><span class="fc-view">מזמן לזמן</span><span class="fc-why">לכן אין סומכים על הברכה על כלים</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · ב"ח</span><span class="fc-view">שמחת הלב</span><span class="fc-why">מברכים בשעת הקנייה, לפני השימוש</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 רשב"א</span><span class="fc-view">שניהם</span><span class="fc-why">זמן – חובה; שמחה – רשות</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>👔 קנה חליפה חדשה</span></div>
+<div class="fc-res ca"><b>לא מברך</b></div>
+<div class="fc-res cb"><b>שהחיינו</b></div>
+<div class="fc-res cc"><b>רשות</b></div>
+<div class="fc-case"><span>🤔 ספק אם צריך לברך – והוא שמח</span></div>
+<div class="fc-res ca"><b>לא יברך</b></div>
+<div class="fc-res cb"><b>מברך</b> – אין ברכה לבטלה</div>
+<div class="fc-res cc"><b>על השמחה – מברך</b></div>
+<div class="fc-case"><span>🕯️ חג</span></div>
+<div class="fc-res cc all"><b>שהחיינו</b> – חובה</div>
+</div>
+</figure>
 <h2>🎁 ב. "שהחיינו" או "הטוב והמטיב"</h2>
 <ul>
 <li>📜 <b>משנה (ט, ב–ג):</b> גשמים ובשורות טובות – "הטוב והמטיב"; בית חדש וכלים – "שהחיינו". <b>גמרא (נט ע"ב):</b> שלו בלבד – "שהחיינו"; שלו ושל אחרים – "הטוב והמטיב". <b>רמב"ם (י, ז)</b> – כך.</li>
@@ -1636,6 +2464,21 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>מתנה – "שהחיינו" או "הטוב והמטיב"?</span></figcaption>
+<div class="fc-q">קיבל מתנה חשובה</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · שו"ע</span><span class="fc-view">הטוב והמטיב</span><span class="fc-why">גם הנותן נהנה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ראב"ד · רשב"א</span><span class="fc-view">שהחיינו</span><span class="fc-why">בבבלי אין הטוב והמטיב בלי שותף</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 גר"א</span><span class="fc-view">הטוב והמטיב – כל דבר בחינם</span><span class="fc-why">כירושלמי – מציאה, ירושה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🎁 מתנה</span></div>
+<div class="fc-res ca"><b>הטוב והמטיב</b></div>
+<div class="fc-res cb"><b>שהחיינו</b></div>
+<div class="fc-res cc"><b>הטוב והמטיב</b></div>
+<div class="fc-case"><span>💰 מציאה / ירושה</span></div>
+<div class="fc-res ca"><b>שהחיינו</b></div>
+<div class="fc-res cb"><b>שהחיינו</b></div>
+<div class="fc-res cc"><b>הטוב והמטיב</b></div>
+</div>
+<div class="fc-hal"><b>ביה"ל</b>: במתנה – <b>שהחיינו</b>: כלול בהטוב והמטיב, ובספק מברכים את המינימלית.</div>
+</figure>
 <h2>🤝 ג. ראיית חבר</h2>
 <ul>
 <li>📜 <b>ריב"ל (נח ע"ב):</b> אחרי ל' יום – "שהחיינו"; אחרי י"ב חודש – "מחיה המתים". <b>שו"ע (רכה, א):</b> רק חבר שחביב עליו מאוד ושמח בראייתו (תוספות).</li>
@@ -1654,6 +2497,24 @@ article{margin-inline:auto}
 </ul>
 <div class="note">💡 <b>למעשה לפי הדף:</b> לרי"ף ולרמב"ם – אין ברכה על הלידה אלא בנסיבות מיוחדות. לפי טעמי הרשב"א, כיום אין הבדל בין בן לבת – או שמברכים על שניהם או על אף אחד. "שהחיינו" בפגישת התינוק – לבן ולבת בשווה, אך הגרש"ז מפקפק.</div>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>לידת ילד</span></figcaption>
+<div class="fc-q">"ילדה אשתו זכר – הטוב והמטיב"</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רשב"א</span><span class="fc-view">הטוב והמטיב להורים</span><span class="fc-why">תועלת משותפת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רי"ף · רמב"ם · ערוה"ש</span><span class="fc-view">רק בנסיבות מיוחדות</span><span class="fc-why">מי שהשתוקק לבן</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 ציץ אליעזר</span><span class="fc-view">תמיד – בשורה טובה</span><span class="fc-why">גם על בת</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>👶 נולד בן</span></div>
+<div class="fc-res ca"><b>הטוב והמטיב</b></div>
+<div class="fc-res cb"><b>בדרך כלל לא</b></div>
+<div class="fc-res cc"><b>הטוב והמטיב</b></div>
+<div class="fc-case"><span>👧 נולדה בת</span></div>
+<div class="fc-res ca"><b>כבן</b> (כיום אין הבדל)</div>
+<div class="fc-res cb"><b>בדרך כלל לא</b></div>
+<div class="fc-res cc"><b>הטוב והמטיב</b></div>
+<div class="fc-case"><span>👀 סבא רואה את התינוק לראשונה</span></div>
+<div class="fc-res ca"><b>שהחיינו</b> (מ"ב)</div>
+<div class="fc-res cb"><b>שהחיינו</b> (מ"ב)</div>
+<div class="fc-res cc"><b>שהחיינו</b><span class="fc-s">גרש"ז מפקפק</span></div>
+</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🗓️ "שהחיינו": על הזמן החוזר ועל שמחת הלב.</li>
