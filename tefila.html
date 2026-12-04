@@ -156,6 +156,46 @@ article{margin-inline:auto}
 .wrap.home .idx{position:static!important;max-height:none!important;height:auto!important;width:auto!important;overflow:visible!important;box-shadow:none!important;padding:0!important;border:0!important;background:none!important}
 .wrap.home .idx-in{display:block!important}
 .pn{flex-wrap:wrap}.pn .home-l{font-size:14px}@media(max-width:700px){.pn{gap:6px}.pn a{padding:8px 9px;font-size:14px}}
+
+/*FC-START flowcharts: question -> opinions -> נפקא מינה rows -> למעשה */
+:root{--oa:light-dark(#1d3f8f,#8fb0ff);--oa-bg:light-dark(#eaf0fc,#17244a);--ob:light-dark(#c2334d,#ff7d93);--ob-bg:light-dark(#fdecef,#3a1a24);--oc:light-dark(#0f7a5c,#5fd6ae);--oc-bg:light-dark(#e6f5ef,#12322a);--rule:light-dark(#8a96b3,#4d5a7d)}
+.fc{margin:20px 0 10px;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:18px clamp(10px,2.4vw,22px) 20px;line-height:1.5}
+.fc-cap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 14px}
+.fc-cap b{font:700 13px Heebo,sans-serif;color:#fff;background:var(--acc);border-radius:99px;padding:2px 10px}
+.fc-cap span{font:700 19px/1.3 "Frank Ruhl Libre",serif}
+.fc-q{margin:0 auto;max-width:540px;text-align:center;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:700;line-height:1.45}
+.fc-q small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.fc-fork{position:relative;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px;padding-top:30px}
+.fc-fork::before{content:"";position:absolute;top:0;left:50%;height:15px;border-left:2px solid var(--rule)}
+.fc-br{position:relative;display:flex;flex-direction:column}.fc-br>.fc-op{flex:1}
+.fc-br::before{content:"";position:absolute;top:-15px;left:50%;height:15px;border-left:2px solid var(--rule)}
+.fc-br::after{content:"";position:absolute;top:-15px;border-top:2px solid var(--rule);left:-6px;right:-6px}
+.fc-br:first-child::after{right:50%}.fc-br:last-child::after{left:50%}.fc-br:only-child::after{display:none}
+.fc-op{border-radius:12px;padding:10px 12px;border:2px solid var(--c);background:var(--cb);text-align:center;line-height:1.45}
+.fc-who{display:block;font:700 17px/1.25 "Frank Ruhl Libre",serif;color:var(--c)}
+.fc-view{display:block;font-weight:700;margin-top:3px}
+.fc-why{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.fc .ca{--c:var(--oa);--cb:var(--oa-bg)}.fc .cb{--c:var(--ob);--cb:var(--ob-bg)}.fc .cc{--c:var(--oc);--cb:var(--oc-bg)}
+.fc-tag{display:inline-block;font:700 12.5px Heebo,sans-serif;color:#fff;background:var(--c);border-radius:99px;padding:1px 10px;margin-bottom:4px}
+.fc-nm{margin-top:16px;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));column-gap:12px}
+.fc-nmh{grid-column:1/-1;text-align:center;font:700 14px Heebo,sans-serif;color:var(--acc);margin:2px 0 4px}
+.fc-case{grid-column:1/-1;display:flex;justify-content:center;margin:10px 0 0}
+.fc-case span{background:var(--bg);border:1px dashed var(--rule);border-radius:99px;padding:3px 14px;font-weight:700;font-size:14.5px;text-align:center}
+.fc-res{position:relative;margin-top:22px;border-radius:10px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--c);font-size:14.5px;line-height:1.5;text-align:center}
+.fc-res::before{content:"";position:absolute;top:-20px;left:50%;height:15px;border-left:2px solid var(--c)}
+.fc-res::after{content:"";position:absolute;top:-9px;left:calc(50% - 5px);border:5px solid transparent;border-top:6px solid var(--c)}
+.fc-res b{color:var(--c)}
+.fc-res.all{grid-column:1/-1}
+.fc-s{display:block;color:var(--mute);font-size:12.5px}
+.fc-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fc-mini div{border-radius:8px;background:var(--paper);padding:4px 6px}
+.fc-hal{margin:20px auto 0;max-width:640px;border:2px solid var(--noteb);background:var(--note);border-radius:12px;padding:9px 14px;text-align:center;line-height:1.55}
+.fc-hal::before{content:"⚖️ למעשה";display:block;font:700 13px Heebo,sans-serif;color:light-dark(#8a6512,#e9c77a)}
+.fc-link{display:block;text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+.fc-gate .fc-res{margin-top:22px}.fc-gate+.fc-fork,.fc-q2{margin-top:22px}
+@media(max-width:560px){.fc{padding:14px 8px 16px}.fc-who{font-size:15.5px}.fc-why{display:none}.fc-res,.fc-case span{font-size:13.5px}.fc-fork,.fc-nm{column-gap:7px}.fc-mini{grid-template-columns:1fr}}
+@media print{.fc{break-inside:avoid}}
+/*FC-END*/
 </style>
 </head>
 <body>
@@ -165,6 +205,7 @@ article{margin-inline:auto}
 <h1>סיכומי מורנו הלכות תפילה</h1>
 <p>סיכומי מקורות בסגנון מחברת לימוד. מבוסס על דפי המקורות של ארץ חמדה.</p>
 <a class="ask" id="ask" href="https://claude.ai/artifact/QMuk4db4TEuEh9mTSwztja">שאלו את Claude על הסיכומים ↗</a>
+<a class="ask" href="tefila-charts.html">🗺️ כל תרשימי המחלוקת</a>
 </div></div>
 </header>
 <div class="wrap">
@@ -240,6 +281,21 @@ article{margin-inline:auto}
 <li>❓ <b>למה בכל יום? ולמה אינה זמן גרמא?</b> <b>כסף משנה:</b> עבודה צריכה להיות תדירה. <b>קרית ספר:</b> "וברך את לחמך ואת מימיך" – צרכי כל יום. <b>הגרי"ד:</b> החובה תמידית, ותפילה אחת ביום <b>פוטרת</b> – לכן אינה תלויה בזמן.</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>תפילה – מן התורה?</span></figcaption>
+<div class="fc-q">"ולעבדו בכל לבבכם – זו תפילה". מצווה מן התורה או תקנת חז"ל?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">מן התורה – בכל יום</span><span class="fc-why">חכמים סידרו זמנים, מניין ונוסח</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רמב"ן · תוספות הרא"ש</span><span class="fc-view">מדרבנן</span><span class="fc-why">"ולעבדו" – אסמכתא</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 סמ"ק · רבנו פרץ</span><span class="fc-view">מן התורה – בעת צרה</span><span class="fc-why">"והכל לפי העת"</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>📅 יום רגיל – כמה תפילות מן התורה?</span></div>
+<div class="fc-res ca"><b>אחת</b> – שבח, בקשה והודאה</div>
+<div class="fc-res cb"><b>אין</b> – שלוש מדרבנן</div>
+<div class="fc-res cc"><b>אין</b> – רק בעת צרה</div>
+<div class="fc-case"><span>🆘 עת צרה</span></div>
+<div class="fc-res ca"><b>חייב</b></div>
+<div class="fc-res cb"><b>ראוי לזעוק</b> (אפשרות ג' ברמב"ן)</div>
+<div class="fc-res cc"><b>מצווה מן התורה</b></div>
+</div>
+<span class="fc-link">הגרי"ד: לרמב"ם עצם הקיום האנושי הוא צרה ⇐ כל יום; לרמב"ן – רק מה שנתפס כצרה</span>
+</figure>
 <h2>👩 ב. נפקא מינה – חובת הנשים</h2>
 <ul>
 <li>📗 <b>רא"ש ורמב"ן:</b> הגמרא מצדיקה חיוב בתפילה <b>כתיקון חז"ל</b> ⇐ נשים חייבות בשלוש תפילות.</li>
@@ -255,6 +311,20 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>נשים – כמה תפילות?</span></figcaption>
+<div class="fc-q">נשים חייבות בתפילה "דרחמי נינהו" – באילו תפילות?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 מג"א (לרמב"ם)</span><span class="fc-view">פעם ביום</span><span class="fc-why">מדאורייתא – בכל נוסח</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 מ"ב · במראה הבזק</span><span class="fc-view">שחרית ומנחה</span><span class="fc-why">רוב הפוסקים כרמב"ן; ערבית רשות</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ר' עובדיה (יחו"ד)</span><span class="fc-view">פעם ביום – בסדר</span><span class="fc-why">שבח–בקשה–הודאה, עדיף שחרית</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>👩 אשה שאומרת רק "ברכות השחר" ובקשה קצרה</span></div>
+<div class="fc-res ca"><b>יצאה</b></div>
+<div class="fc-res cb"><b>לא יצאה</b></div>
+<div class="fc-res cc"><b>לא יצאה</b> – צריך את הסדר (הגר"ח)</div>
+<div class="fc-case"><span>👩 אשה שמתפללת שחרית ולא מנחה</span></div>
+<div class="fc-res ca"><b>יצאה</b></div>
+<div class="fc-res cb"><b>לא יצאה</b></div>
+<div class="fc-res cc"><b>יצאה</b></div>
+</div>
+</figure>
 <h2>🗣️ ג. תפילה בכל לשון</h2>
 <ul>
 <li>📜 <b>סוטה (ז, א):</b> תפילה נאמרת בכל לשון. <b>גמרא (לג ע"א):</b> רב יהודה – אל ישאל צרכיו <b>בארמית</b>, שאין מלאכי השרת נזקקין לו ⇐ ביחיד; בציבור – בכל לשון. <b>רש"י:</b> היחיד צריך סיוע המלאכים, הציבור – לא.</li>
@@ -274,6 +344,19 @@ article{margin-inline:auto}
 <li>📗 <b>שו"ע (קא, ד):</b> בכל לשון – בציבור; ביחיד – לה"ק; וי"א שרק בשאלת צרכים.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>תפילה ביחיד – באיזו לשון?</span></figcaption>
+<div class="fc-q">"אל ישאל צרכיו בארמית" – ומה עם שאר הלשונות?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">רבני צרפת</span><span class="fc-view">רק לשון הקודש</span><span class="fc-why">המלאכים מבינים רק לה"ק</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · תוספות</span><span class="fc-view">כל לשון חוץ מארמית</span><span class="fc-why">ארמית אינה מוכרת / מגונה בעיניהם</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">רק במטבע חכמים</span><span class="fc-why">כל השפות משובשות – לכן נוסח קבוע</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🇬🇧 יחיד מתפלל באנגלית</span></div>
+<div class="fc-res ca"><b>לא</b></div>
+<div class="fc-res cb"><b>כן</b></div>
+<div class="fc-res cc"><b>רק בנוסח הקבוע</b></div>
+<div class="fc-case"><span>👥 תפילה בציבור – בכל לשון</span></div>
+<div class="fc-res cc all"><b>כן</b> – הציבור אינו צריך סיוע המלאכים</div>
+</div>
+<div class="fc-hal"><b>שו"ע (קא, ד)</b>: בכל לשון – בציבור; ביחיד – לה"ק; וי"א שרק בשאלת צרכים.</div>
+</figure>
 <h2>🙏 ד. מהי תפילה?</h2>
 <ul>
 <li>📘 <b>רמב"ם (ד, טו):</b> תפילה בלא כוונה – אינה תפילה. אבל <b>(י, א):</b> כיוון בברכה ראשונה – אינו חוזר.</li>
@@ -322,6 +405,20 @@ article{margin-inline:auto}
 <li>📜 <b>ירושלמי (ברכות א, ה):</b> למה קוראים אותן? "שכתוב בהן שכיבה וקימה" – או "שעשרת הדברות כלולים בהן". <b>קרן אורה:</b> עצם השאלה מוכיחה שקריאת <b>הפרשיות האלה</b> – דרבנן.</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>"ודברת בם" – מה מן התורה?</span></figcaption>
+<div class="fc-q">מה ציוותה התורה בקריאת שמע?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רי"ף · רמב"ם</span><span class="fc-view">את הפרשיות האלה</span><span class="fc-why">בוקר וערב</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ריטב"א · תר"י</span><span class="fc-view">פרשה כלשהי</span><span class="fc-why">חז"ל קבעו דווקא שמע</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 תוספות</span><span class="fc-view">ת"ת כללי</span><span class="fc-why">חז"ל יצרו את ק"ש</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>❓ ספק קרא ק"ש</span></div>
+<div class="fc-res ca"><b>חוזר</b> – ספק דאורייתא</div>
+<div class="fc-res cb"><b>חוזר</b> אם לא למד כלל</div>
+<div class="fc-res cc"><b>אינו חוזר</b> – דרבנן (שמואל)</div>
+<div class="fc-case"><span>📚 למד תורה בבוקר בפרשה אחרת</span></div>
+<div class="fc-res ca"><b>לא יצא</b></div>
+<div class="fc-res cb"><b>יצא מדאורייתא</b></div>
+<div class="fc-res cc"><b>יצא מדאורייתא</b></div>
+</div>
+</figure>
 <h2>📏 ב. כמה מתוך קריאת שמע – מן התורה?</h2>
 <table class="stack">
 <thead><tr><th>שיטה</th><th>החובה מן התורה</th></tr></thead>
@@ -334,6 +431,20 @@ article{margin-inline:auto}
 </table>
 <div class="note">⚔️ <b>פרי חדש:</b> ריב"ק שואל למה קדמה שמע לוהיה אם שמוע – אילו האחת דאורייתא והשנייה דרבנן, זה היה הטעם הפשוט ⇐ שתיהן דאורייתא.<br><b>שאגת אריה:</b> אילו שתיהן חובה – היו שתי מצוות, לא אחת; ואין כלל שדאורייתא קודם (ראו בהרחבות).</div>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>כמה מק"ש – מן התורה?</span></figcaption>
+<div class="fc-q">איזה חלק של קריאת שמע הוא חובה מהתורה?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ב"י · חכמי ספרד</span><span class="fc-view">פסוק ראשון</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רש"י · תר"י · יראים</span><span class="fc-view">פרשה ראשונה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 רמב"ם (פמ"ג · גר"ח)</span><span class="fc-view">שלוש הפרשיות</span><span class="fc-why">פרי חדש: שתי הראשונות</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>😴 אמר "שמע ישראל" ונרדם</span></div>
+<div class="fc-res ca"><b>יצא מדאורייתא</b></div>
+<div class="fc-res cb"><b>לא יצא</b></div>
+<div class="fc-res cc"><b>לא יצא</b></div>
+<div class="fc-case"><span>📖 קרא "שמע" ו"ואהבת", לא "והיה"</span></div>
+<div class="fc-res ca"><b>יצא מדאורייתא</b></div>
+<div class="fc-res cb"><b>יצא מדאורייתא</b></div>
+<div class="fc-res cc"><b>לא יצא</b></div>
+</div>
+</figure>
 <h2>🌊 ג. הזכרת יציאת מצרים</h2>
 <ul>
 <li>📜 "<b>למען תזכור את יום צאתך מארץ מצרים כל ימי חייך</b>" (דברים טז, ג). <b>רש"י:</b> מצווה מן התורה להזכיר בכל יום.</li>
@@ -351,6 +462,17 @@ article{margin-inline:auto}
 <li>🌙 <b>מאירי – למה לא בלילה?</b> (א) נזכרת בפרשת ציצית, שאינה נוהגת בלילה; (ב) "יום צאתך".</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>יציאת מצרים בלילה</span></figcaption>
+<div class="fc-q">"כל ימי חייך – לרבות הלילות" (בן זומא). ולפני כן?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">תמיד הזכירו – מן התורה</span><span class="fc-why">החידוש הוא המקור</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ראב"ד</span><span class="fc-view">מחלוקת תנאים</span><span class="fc-why">לחכמים – דרבנן</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רשב"א</span><span class="fc-view">לא קראו בלילה כלל</span><span class="fc-why">בן זומא התקבל – מן התורה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌙 שכח להזכיר יציאת מצרים בלילה</span></div>
+<div class="fc-res ca"><b>ביטל עשה</b></div>
+<div class="fc-res cb"><b>ביטל דרבנן</b></div>
+<div class="fc-res cc"><b>ביטל עשה</b></div>
+</div>
+<span class="fc-link">הגר"ח: ההזכרה היא חלק מקבלת עול מלכות שמיים – לכן הרמב"ם לא מנה אותה בנפרד</span>
+</figure>
 <h2>❓ ד. למה הרמב"ם לא מנה אותה?</h2>
 <ul>
 <li>📘 <b>רמב"ם:</b> מצווה להזכיר יציאת מצרים ביום ובלילה. <b>מנחת חינוך:</b> מדוע אינה במניין המצוות?</li>
@@ -385,6 +507,19 @@ article{margin-inline:auto}
 <li>📗 <b>שו"ע:</b> הנוהג כך – <b>עבריין</b> (ומשמע שיצא). <b>מהר"י עייאש</b> תמה; <b>פמ"ג</b> מתלבט. <b>מ"ב:</b> שינה תנוחה כדי לצאת לב"ש – חוזר; מסיבה אחרת – לא חוזר (אבל עבריין).</li>
 </ul>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>שינה תנוחה כבית שמאי</span></figcaption>
+<div class="fc-q">קרא ק"ש של ערבית בשכיבה כב"ש – יצא?<small>רנב"י: "חייב מיתה"</small></div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רבנו שמעיה · שטמ"ק</span><span class="fc-view">לא יצא</span><span class="fc-why">קנס – חוזר וקורא</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 תוספות · גר"א</span><span class="fc-view">יצא</span><span class="fc-why">אין ערך בחומרה – אבל יצא</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🛏️ שכב כדי לצאת לשיטת ב"ש</span></div>
+<div class="fc-res ca"><b>חוזר</b></div>
+<div class="fc-res cb"><b>יצא</b></div>
+<div class="fc-case"><span>🛏️ שכב מסיבה אחרת</span></div>
+<div class="fc-res ca"><b>חוזר</b></div>
+<div class="fc-res cb"><b>יצא</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע</b>: עבריין. <b>מ"ב</b>: כדי לצאת לב"ש – חוזר; מסיבה אחרת – לא חוזר.</div>
+</figure>
 <h2>🌇 ב. מאימתי קורין את שמע בערבין?</h2>
 <ul>
 <li>📜 המשנה והגמרא – שש שיטות, כולן לפי <b>פעילות אנושית</b>: כהנים נכנסים לאכול בתרומתן, עני לאכול פתו, בני אדם בערבי שבתות, משקדש היום...</li>
@@ -417,6 +552,20 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>ק"ש של ערבית אחרי חצות</span></figcaption>
+<div class="fc-q">חכמים: עד חצות; ר"ג: עד עלות השחר</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רש"י · רא"ש · רשב"א</span><span class="fc-view">קורא – אין סייג</span><span class="fc-why">גם חכמים מודים בדיעבד</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">יצא – חצות סייג</span><span class="fc-why">עיקר המצווה בתחילת הלילה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 תר"י · שו"ע</span><span class="fc-view">רק אם עבר</span><span class="fc-why">לכתחילה עד חצות; בדיעבד כר"ג</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌙 מאחר לכתחילה לאחרי חצות</span></div>
+<div class="fc-res ca"><b>מותר</b></div>
+<div class="fc-res cb"><b>לא</b></div>
+<div class="fc-res cc"><b>אסור</b></div>
+<div class="fc-case"><span>😓 נאנס עד אחרי חצות</span></div>
+<div class="fc-res ca"><b>קורא</b></div>
+<div class="fc-res cb"><b>קורא – יצא</b></div>
+<div class="fc-res cc"><b>קורא</b></div>
+</div>
+</figure>
 <h2>🌅 ד. בין עלות השחר להנץ – שכיבה או קימה?</h2>
 <ul>
 <li>📜 <b>רשב"י:</b> קורא פעמיים – לפני ואחרי עלות השחר. <b>רשב"י בשם ר"ע:</b> לפני ואחרי <b>הנץ</b>.</li>
@@ -434,6 +583,21 @@ article{margin-inline:auto}
 <li>⚖️ <b>תרתי דסתרי:</b> שו"ע כרא"ש – לא שתיהן. <b>אליה רבה, מ"ב:</b> אין סיבה שהמעבר יהיה דווקא בעלות או בהנץ – אפשר לחלק בכל נקודה ביניהם.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>בין עלות השחר להנץ</span></figcaption>
+<div class="fc-q">השעה שבין עלות השחר להנץ – "בשכבך" או "ובקומך"?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוספות</span><span class="fc-view">מחלוקת</span><span class="fc-why">קימת חלק מול שכיבת האחרים</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רא"ש · שו"ע</span><span class="fc-view">אנוס בלבד – ולא שתיהן</span><span class="fc-why">לא תרתי דסתרי</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 רשב"א</span><span class="fc-view">שניהם בערבוביה</span><span class="fc-why">ההגבלות – גזירות</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🚗 יוצא לדרך – קורא ק"ש של שחרית מעלות השחר</span></div>
+<div class="fc-res ca"><b>תלוי</b> בשיטה</div>
+<div class="fc-res cb"><b>יצא</b> – אנוס</div>
+<div class="fc-res cc"><b>יצא</b></div>
+<div class="fc-case"><span>🔁 קורא ערבית וגם שחרית באותו זמן</span></div>
+<div class="fc-res ca"><b>לא</b></div>
+<div class="fc-res cb"><b>לא</b> – תרתי דסתרי</div>
+<div class="fc-res cc"><b>אפשר</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע, מ"ב</b>: אנוס – לכתחילה; חד-פעמי – בדיעבד; מתרגל – לא יצא. <b>מ"ב</b>: אפשר לחלק בכל נקודה ביניהם.</div>
+</figure>
 <h2>☀️ ה. "ובקומך" – עד מתי?</h2>
 <ul>
 <li>📜 <b>משנה:</b> עד הנץ (ר"א) או עד שלוש שעות; הקורא אחר כך "<b>לא הפסיד</b>" – את הברכות.</li>
@@ -448,6 +612,16 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="4"><figcaption class="fc-cap"><b>תרשים 4</b><span>ק"ש אחרי שלוש שעות</span></figcaption>
+<div class="fc-q">"לא הפסיד" – מה עוד אפשר אחרי סוף הזמן?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רב האי</span><span class="fc-view">עם ברכות עד שעה רביעית</span><span class="fc-why">נספח לתפילה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם · פרי חדש</span><span class="fc-view">בברכותיה כל היום</span><span class="fc-why">"ובקומך" – כל היום</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 מג"א · שו"ע · לבוש</span><span class="fc-view">אחרי ד' – בלי ברכות</span><span class="fc-why">לבוש: קבלת עול בעלמא</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>☀️ קורא בשעה החמישית</span></div>
+<div class="fc-res ca"><b>בלי ברכות</b></div>
+<div class="fc-res cb"><b>עם ברכות</b></div>
+<div class="fc-res cc"><b>בלי ברכות</b></div>
+</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🛏️ ק"ש – כל אדם כדרכו; המשנה תנוחה כב"ש – עבריין (מ"ב: אם כדי לצאת לב"ש – חוזר).</li>
@@ -487,6 +661,25 @@ article{margin-inline:auto}
 </table>
 <div class="note">⚖️ <b>פמ"ג:</b> הזיד ולא התפלל עד ד' – יתפלל ויתנה: אם הלכה כפרי חדש – תהא נדבה.</div>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>התפלל שחרית אחרי ארבע שעות</span></figcaption>
+<div class="fc-q">"שכר תפילה בזמנה – אין לו; שכר תפילה – יש לו". עד מתי?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · פרי חדש</span><span class="fc-view">טעה – עד מנחה</span><span class="fc-why">הזיד – אינו משלים</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם · שו"ע</span><span class="fc-view">עד חצות – שכר תפילה</span><span class="fc-why">אחרי חצות – רק תשלומין</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 מאירי</span><span class="fc-view">בדיעבד – עד מנחה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>⏰ בשעה החמישית</span></div>
+<div class="fc-res ca"><b>מתפלל</b> – אם טעה</div>
+<div class="fc-res cb"><b>מתפלל</b> – שכר תפילה</div>
+<div class="fc-res cc"><b>מתפלל</b></div>
+<div class="fc-case"><span>🌤️ אחרי חצות, לפני מנחה</span></div>
+<div class="fc-res ca"><b>מתפלל שחרית</b> (טעה)</div>
+<div class="fc-res cb"><b>לא</b> – משלים במנחה</div>
+<div class="fc-res cc"><b>מתפלל</b></div>
+<div class="fc-case"><span>😠 הזיד ולא התפלל עד ד'</span></div>
+<div class="fc-res ca"><b>אינו משלים</b></div>
+<div class="fc-res cb"><b>עד חצות – כן</b></div>
+<div class="fc-res cc">—</div>
+</div>
+<div class="fc-hal"><b>פמ"ג</b>: הזיד – יתפלל ויתנה: אם הלכה כפרי חדש – תהא נדבה.</div>
+</figure>
 <h2>🌄 ב. תחילת זמן שחרית</h2>
 <ul>
 <li>☀️ <b>ותיקין</b> – עם הנץ החמה (ברכות ט ע"ב, כו ע"א).</li>
@@ -507,6 +700,21 @@ article{margin-inline:auto}
 <li>⚖️ <b>שו"ע (פט, א):</b> התפלל "משעלה עמוד השחר <b>והאיר פני המזרח</b>" – יצא. <b>מג"א:</b> משעלה עמוד השחר (ההמתנה לאור – רק משום טעות). ראו בהרחבות.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>תחילת זמן שחרית בדיעבד</span></figcaption>
+<div class="fc-q">מתפלל לפני הנץ – ממתי יצא?<small>מגילה: מעלות השחר · תמיד: משהאיר פני המזרח</small></div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוספות · מג"א</span><span class="fc-view">זמני היום</span><span class="fc-why">מעלות השחר</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רבנו ירוחם · ב"ח · רא"ש</span><span class="fc-view">זמני התמיד</span><span class="fc-why">מהאיר פני המזרח</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 פרי חדש</span><span class="fc-view">תמיד – ובדיעבד מגילה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌌 התפלל מיד בעלות השחר</span></div>
+<div class="fc-res ca"><b>יצא</b></div>
+<div class="fc-res cb"><b>לא יצא</b></div>
+<div class="fc-res cc"><b>יצא</b> – בדיעבד</div>
+<div class="fc-case"><span>🌅 אינו יכול לכוון להנץ – לפני או אחרי?</span></div>
+<div class="fc-res ca"><b>אחרי ההנץ</b> עדיף</div>
+<div class="fc-res cb"><b>אין עדיפות</b> – משיכיר עד ד'</div>
+<div class="fc-res cc"><b>משיכיר עד ד'</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע (פט, א)</b>: "משעלה עמוד השחר והאיר פני המזרח" – יצא. <b>מג"א</b>: משעלה עמוד השחר.</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>⏳ שחרית עד ד' שעות; עד חצות – שכר תפילה (רמב"ם, שו"ע).</li>
@@ -558,6 +766,17 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מנחה גדולה או קטנה?</span></figcaption>
+<div class="fc-q">מה עדיף – מנחה מוקדמת או מאוחרת?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רי"ף · רא"ש · טור</span><span class="fc-view">מנחה גדולה</span><span class="fc-why">זריזין מקדימין; שלא תתפספס</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם · שו"ע</span><span class="fc-view">מנחה קטנה</span><span class="fc-why">כסדר המקדש</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ר"ח</span><span class="fc-view">סמוך לשקיעה</span><span class="fc-why">הוקשה לקטורת</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🕐 מניין ב-13:00 או ב-17:00 – איזה עדיף?</span></div>
+<div class="fc-res ca"><b>13:00</b></div>
+<div class="fc-res cb"><b>17:00</b></div>
+<div class="fc-res cc"><b>סמוך לשקיעה</b></div>
+</div>
+<div class="fc-hal">תחילת מנחה – חצות וחצי (שו"ע); טעה מחצות – יצא (מ"ב, כה"ח).</div>
+</figure>
 <h2>🌆 ג. סוף מנחה ותחילת ערבית – "דעבד כמר עבד"</h2>
 <ul>
 <li>📜 <b>ברכות (ד, א):</b> מנחה עד הערב; ר' יהודה – עד <b>פלג המנחה</b>. <b>רב חסדא (כז ע"א):</b> פסקנו כר"י בשחרית – אולי גם כאן? מעשים לכאן ולכאן ⇐ "<b>דעבד כמר עבד, ודעבד כמר עבד</b>".</li>
@@ -572,6 +791,21 @@ article{margin-inline:auto}
 </table>
 <div class="note">⚖️ <b>שו"ע ורמ"א:</b> לקבוע כשיטה אחת לכל ימיו (כרא"ש); רמ"א – בדיעבד או בשעת הדחק יוצא בשנייה. <b>מ"ב:</b> כלומר ביום מסוים כשיטה השנייה – לא סתירה בתוך אותו יום; אבל אם תתבטל תפילת הציבור – סומכים על ר"ת והרמב"ם.<br>🕯️ <b>שערי תשובה:</b> האר"י והזוהר – ערבית לפני השקיעה, על סמך ר"ת. <b>ערב שבת:</b> נוהגים כר"י – בה"ג: להוסיף מחול על הקודש; מג"א: בערב שבת שרפו את האברים לפני השקיעה.</div>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>"דעבד כמר עבד" – מנחה וערבית</span></figcaption>
+<div class="fc-q">בין פלג המנחה לשקיעה – זמן מנחה או זמן ערבית?<small>ר' יהודה – מנחה עד פלג; חכמים – עד הערב</small></div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ר"ת · שטמ"ק</span><span class="fc-view">אין הקפדה</span><span class="fc-why">אפשר שתיהן באותו פרק זמן</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · גאונים · שו"ע</span><span class="fc-view">שיטה אחת לתמיד</span><span class="fc-why">בשעת הדחק – השנייה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 מאירי · תר"י</span><span class="fc-view">לא באותו יום</span><span class="fc-why">אותו זמן לא יכול להיות יום ולילה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌆 מנחה ב-17:30 וערבית ב-17:45 (לפני שקיעה)</span></div>
+<div class="fc-res ca"><b>מותר</b></div>
+<div class="fc-res cb"><b>לא</b></div>
+<div class="fc-res cc"><b>לא</b></div>
+<div class="fc-case"><span>📅 היום כר' יהודה, מחר כחכמים</span></div>
+<div class="fc-res ca"><b>מותר</b></div>
+<div class="fc-res cb"><b>לא</b> – רק בשעת הדחק</div>
+<div class="fc-res cc"><b>מותר</b> (תר"י: עקבי)</div>
+</div>
+<div class="fc-hal"><b>מ"ב</b>: לא סתירה בתוך אותו יום; אם תתבטל תפילה בציבור – סומכים על ר"ת. ערב שבת – ערבית מוקדמת (תוספת שבת).</div>
+</figure>
 <h2>🌌 ד. "עד הערב" – שקיעה או צאת הכוכבים?</h2>
 <ul>
 <li>📕 <b>רש"י:</b> "חשכה". <b>תר"י:</b> צאת הכוכבים... (המחלוקת תלויה: האם מותר לזרוק דם התמיד עד צאה"כ – שאג"א מחזק את רש"י; והאם מנחה כנגד זריקת הדם או ההקרבה – פני יהושע).</li>
@@ -586,6 +820,20 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>מנחה אחרי השקיעה</span></figcaption>
+<div class="fc-q">"עד הערב" – שקיעה או צאת הכוכבים?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רמ"א · שאגת אריה</span><span class="fc-view">עד צאה"כ</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ערוה"ש · מ"ב · גרשז"א</span><span class="fc-view">לפני השקיעה</span><span class="fc-why">גרשז"א: גם במחיר המניין</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 אור לציון · שבט הלוי · ר' עובדיה</span><span class="fc-view">לצורך מניין – כרמ"א</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌇 מניין מנחה רבע שעה אחרי השקיעה</span></div>
+<div class="fc-res ca"><b>מתפלל</b></div>
+<div class="fc-res cb"><b>לא</b> – ערבית פעמיים</div>
+<div class="fc-res cc"><b>מתפלל עם המניין</b></div>
+<div class="fc-case"><span>🌇 יחיד אחרי השקיעה</span></div>
+<div class="fc-res ca"><b>מתפלל</b></div>
+<div class="fc-res cb"><b>לא</b></div>
+<div class="fc-res cc"><b>לכתחילה לא</b></div>
+</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🕛 מנחה – מחצות וחצי (שו"ע); מ"ב – טעה מחצות, יצא.</li>
@@ -624,6 +872,18 @@ article{margin-inline:auto}
 </table>
 <div class="note">📗 <b>תוספות (ט ע"ב):</b> הסמיכה אינה רק צמידות "גאל ישראל" לעמידה – אלא כל המהלך: ק"ש בזמן שמאפשר לסיים ולעמוד בהנץ (כרבנו יונה א).</div>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>סמיכת גאולה לתפילה – מה מתעצם?</span></figcaption>
+<div class="fc-q">"תכף לגאולה תפילה" – מה מקבל משמעות מהסמיכה?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רבנו יונה</span><span class="fc-view">הגאולה</span><span class="fc-why">נעשינו עבדיו – ומיד עובדים; ביטחון</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רש"י · ר"י מלוניל</span><span class="fc-view">התפילה</span><span class="fc-why">מקרב את הקב"ה ובעודו קרוב מבקש</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>⏰ קריאת שמע מוקדמת כדי לסיים ולעמוד בהנץ</span></div>
+<div class="fc-res ca"><b>חלק מהסמיכה</b> (תוספות)</div>
+<div class="fc-res cb"><b>העיקר – הצמידות לעמידה</b></div>
+<div class="fc-case"><span>🌙 ערבית – רשות</span></div>
+<div class="fc-res ca"><b>הסמיכה עדיין משמעותית</b></div>
+<div class="fc-res cb"><b>אין צורך בסמיכה</b> – רב עמרם</div>
+</div>
+</figure>
 <h2>🌙 ב. סמיכה בערבית</h2>
 <ul>
 <li>📜 <b>ברכות (ד ע"ב):</b> <b>ר' יוחנן</b> – בן העוה"ב הסומך גאולה לתפילה <b>של ערבית</b>; <b>ריב"ל</b> – תפילות באמצע (ק"ש פותחת וחותמת את היום). שני טעמים: גאולה בלילה – שלמה? ו"בשכבך ובקומך" – היקש.</li>
@@ -654,6 +914,22 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>איחר – ציבור עומד לעמידה</span></figcaption>
+<div class="fc-q">עוד לא הגיע ל"גאל ישראל" והציבור מתחיל עמידה</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רשב"א · שו"ע</span><span class="fc-view">תלוי בתפילה</span><span class="fc-why">שחרית – סמיכה; ערבית – עם הציבור</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 ר"ת · רע"א</span><span class="fc-view">שבת – עם הציבור</span><span class="fc-why">שבת אינה "יום צרה"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>☀️ שחרית חול</span></div>
+<div class="fc-res ca"><b>סומך גאולה לתפילה</b></div>
+<div class="fc-res cb"><b>סומך</b></div>
+<div class="fc-case"><span>🌙 ערבית</span></div>
+<div class="fc-res ca"><b>עם הציבור</b></div>
+<div class="fc-res cb"><b>עם הציבור</b></div>
+<div class="fc-case"><span>🕯️ שחרית שבת</span></div>
+<div class="fc-res ca"><b>סומך</b> (ב"י)</div>
+<div class="fc-res cb"><b>עם הציבור</b></div>
+</div>
+<div class="fc-hal"><b>רמ"א</b>: בשבת טוב להחמיר (לסמוך), אלא במקום צורך. "אמן" אחרי גאל ישראל – אשכנז עונים (רמ"א), ספרד לא (ב"י).</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🚪 רבנו יונה – הסמיכה מעצימה את הגאולה; רש"י ור"י מלוניל – את התפילה.</li>
@@ -696,6 +972,21 @@ article{margin-inline:auto}
 </table>
 <div class="note">⚖️ <b>שו"ע (רלה, א):</b> כתר"י – קורא עם הציבור ק"ש וברכותיה ומתפלל, ובזמן – ק"ש בלא ברכות. לא יחזור ויתפלל בלילה, אלא אם רגיל בפרישות וחסידות – שלא ייראה כיוהרא.</div>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>ערבית מבעוד יום – ומה עם קריאת שמע?</span></figcaption>
+<div class="fc-q">מתפלל ערבית אחרי פלג המנחה – לפני זמן ק"ש<small>ראב"ד: "והלא צריך לסמוך גאולה לתפלה!"</small></div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 גאונים</span><span class="fc-view">עמידה בלבד עכשיו</span><span class="fc-why">ק"ש בברכותיה – בלילה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רש"י · תר"י · שו"ע</span><span class="fc-view">ק"ש וברכות ותפילה עכשיו</span><span class="fc-why">ק"ש שוב בזמנה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ר"ת · רא"ש</span><span class="fc-view">יוצא כבר עכשיו</span><span class="fc-why">היום הבא מתחיל מפלג (ר' יהודה)</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌆 ק"ש עם הציבור לפני השקיעה</span></div>
+<div class="fc-res ca"><b>לא קורא</b> עכשיו</div>
+<div class="fc-res cb"><b>קורא</b> – לסמוך גאולה</div>
+<div class="fc-res cc"><b>קורא – ויוצא</b></div>
+<div class="fc-case"><span>🌙 אחרי צאת הכוכבים</span></div>
+<div class="fc-res ca"><b>ק"ש בברכותיה</b></div>
+<div class="fc-res cb"><b>ק"ש בלא ברכות</b></div>
+<div class="fc-res cc"><b>אין צורך</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע (רלה, א)</b>: כתר"י – קורא עם הציבור ק"ש וברכותיה ומתפלל, ובזמן – ק"ש בלא ברכות.</div>
+</figure>
 <h2>🔍 ג. שלוש דרכים ברמב"ם</h2>
 <table class="stack">
 <thead><tr><th>דרך</th><th>תשובה לראב"ד</th></tr></thead>
@@ -706,6 +997,16 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>מה הרמב"ם עונה לראב"ד?</span></figcaption>
+<div class="fc-q">הרמב"ם מתיר ערבית מוקדמת "ובלבד שיקרא ק"ש בזמנה" – והסמיכה?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 כס"מ · טורי אבן</span><span class="fc-view">ויתור בשעת הדחק</span><span class="fc-why">אין מחלוקת</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 כרש"י ותר"י</span><span class="fc-view">אין ויתור</span><span class="fc-why">מקדימים "גאל ישראל" וסומכים</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 קהלת יעקב</span><span class="fc-view">אין חובת סמיכה</span><span class="fc-why">לפני זמן הגאולה – אין דין סמיכה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌆 ערבית מוקדמת בלי ק"ש לפניה</span></div>
+<div class="fc-res ca"><b>בדיעבד / בדחק</b></div>
+<div class="fc-res cb"><b>חסר</b> – לא סמך</div>
+<div class="fc-res cc"><b>אין חיסרון</b></div>
+</div>
+</figure>
 <h2>📖 ד. ברכות ק"ש בלי ק"ש?</h2>
 <ul>
 <li>❓ לשיטת רש"י ותר"י (ושו"ע): (א) איך מברכים ברכות ק"ש לפני זמנה? (ב) האם אין חיסרון בק"ש בלי ברכותיה?</li>
@@ -742,6 +1043,21 @@ article{margin-inline:auto}
 </table>
 <div class="note">❓ <b>למה אין ברכת מצוות (לרש"י)?</b> <b>מהר"ם שיק:</b> אין ביכולתנו לאמוד שקיימנו כתיקונה. <b>אבודרהם:</b> ברכת המצוות מגדירה מעשה כקבלת עול מלכות שמיים – וק"ש כולה קבלת עול; אין צורך לייחד לה ברכה.</div>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>יש ברכת מצוות על ק"ש?</span></figcaption>
+<div class="fc-q">קורא ק"ש בלי הברכות (על המיטה) – מברך "אקב"ו לקרוא ק"ש"?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רמב"ן · ר' יונה</span><span class="fc-view">אהבה רבה – היא ברכת המצוות</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 גאונים · ריב"א · מאירי</span><span class="fc-view">מברך "על ק"ש"</span><span class="fc-why">כשאינו סמוך לאהבה רבה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 רש"י · רשב"א</span><span class="fc-view">אין ברכת מצוות</span><span class="fc-why">ק"ש כולה קבלת עול (אבודרהם)</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🛏️ ק"ש לבד – בלי ברכותיה</span></div>
+<div class="fc-res ca"><b>חסר</b> – אין ברכת מצוות</div>
+<div class="fc-res cb"><b>מברך אקב"ו</b></div>
+<div class="fc-res cc"><b>אין ברכה</b></div>
+<div class="fc-case"><span>🙏 "אמן" על "הבוחר בעמו ישראל"</span></div>
+<div class="fc-res ca"><b>לא עונים</b> – הפסק</div>
+<div class="fc-res cb"><b>לא</b></div>
+<div class="fc-res cc"><b>עונים</b></div>
+</div>
+<div class="fc-hal">"אמן": <b>שו"ע</b> – לא עונים; <b>רמ"א</b> – ממהר לסיים ועונה, וכך נוהגים; <b>מ"ב</b> – עדיף לסיים עם החזן.</div>
+</figure>
 <h2>📚 ב. "אהבה רבה" כברכת התורה</h2>
 <ul>
 <li>💡 מוטיבים: (א) אהבת ה' ובחירתו בנו; (ב) בקשה שנקבל עולו ונקיים מצוותיו; (ג) שבח על התורה ובקשה להצליח בה ⇐ <b>שמואל:</b> אהבה רבה פוטרת מברכת התורה.</li>
@@ -755,6 +1071,16 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>"אהבה רבה" כברכת התורה</span></figcaption>
+<div class="fc-q">שכח ברכות התורה – אהבה רבה פוטרת. באיזה תנאי?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📜 ר' אבא · שו"ע</span><span class="fc-view">צריך ללמוד מיד</span><span class="fc-why">תר"י: הברכה תוקנה על ק"ש</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ר"י</span><span class="fc-view">אין צורך</span><span class="fc-why">חלה על הלימוד בהמשך היום</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ר' יונה · רמב"ן</span><span class="fc-view">יוצא בשינון ק"ש</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>📚 לא למד מיד אחרי התפילה</span></div>
+<div class="fc-res ca"><b>לא יצא</b> – יברך</div>
+<div class="fc-res cb"><b>יצא</b></div>
+<div class="fc-res cc"><b>יצא</b></div>
+</div>
+</figure>
 <h2>🔇 ג. "אמן" על "הבוחר בעמו ישראל באהבה"</h2>
 <table class="stack">
 <thead><tr><th>שיטה</th><th>הדין</th></tr></thead>
@@ -808,6 +1134,21 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>השלמה אחרי התפילה הסמוכה</span></figcaption>
+<div class="fc-q">שכח שחרית, וגם לא השלים במנחה – משלים בערבית?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">לא – עבר זמנה</span><span class="fc-why">תיקנו רק בסמוכה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 בה"ג · טור</span><span class="fc-view">כן – באותו יום</span><span class="fc-why">שכח שתיים – מנחה שלוש</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רבנו שמחה</span><span class="fc-view">תמיד</span><span class="fc-why">אפילו אחרי חודש – אם יש הצדקה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌙 שכח שחרית ומנחה – בערבית</span></div>
+<div class="fc-res ca"><b>רק את מנחה</b></div>
+<div class="fc-res cb"><b>שלוש</b></div>
+<div class="fc-res cc"><b>שלוש</b></div>
+<div class="fc-case"><span>📅 גילה אחרי שבוע שתפילה הייתה פסולה</span></div>
+<div class="fc-res ca"><b>לא</b></div>
+<div class="fc-res cb"><b>לא</b></div>
+<div class="fc-res cc"><b>משלים</b></div>
+</div>
+<div class="fc-hal"><b>ר' יונה, שו"ע</b>: אפשר לסמוך על המקלים – ויתנה: אם אינו חייב, תהא נדבה.</div>
+</figure>
 <h2>🕯️ ג. כשהתפילה הבאה שונה מזו שהחסיר</h2>
 <ul>
 <li>💡 <b>הגרי"ד:</b> (א) משלם בתפילה <b>הנוכחית</b> פעמיים; (ב) מתפלל את התפילה <b>שהחסיר</b> בזמן אחר.</li>
@@ -823,6 +1164,19 @@ article{margin-inline:auto}
 </table>
 <div class="note">⚖️ <b>רי"ף, שו"ע:</b> אמר בשנייה ולא בראשונה – רק השנייה עולה. <b>שו"ע</b> כמג"א ומרחיב: כל המכוון להקדים תשלומין לחובה – לא יצא. <b>מ"ב:</b> יתפלל שוב ויתנה – אם אינו חייב, נדבה.</div>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>תשלומין בתפילה שונה</span></figcaption>
+<div class="fc-q">שכח מנחה בשבת – ובמוצ"ש, באיזו תפילה "אתה חוננתנו"?<small>הגרי"ד: תשלום בתפילה הנוכחית, או התפילה שהחסיר בזמן אחר?</small></div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 פמ"ג · לבוש</span><span class="fc-view">התפילה שהחסיר</span><span class="fc-why">השנייה היא ערבית</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רע"א · ט"ז</span><span class="fc-view">הנוכחית פעמיים</span><span class="fc-why">חובה חד-פעמית בראשונה</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌙 שכח ערבית במוצ"ש – "אתה חוננתנו"</span></div>
+<div class="fc-res ca"><b>בשנייה</b></div>
+<div class="fc-res cb"><b>בראשונה</b></div>
+<div class="fc-case"><span>🗓️ שכח מנחה בער"ח – "יעלה ויבוא" בשנייה?</span></div>
+<div class="fc-res ca"><b>לא</b></div>
+<div class="fc-res cb"><b>בשתיהן</b></div>
+</div>
+<div class="fc-hal"><b>רי"ף, שו"ע</b>: מוצ"ש – מבדיל בראשונה; אמר בשנייה ולא בראשונה – רק השנייה עולה. <b>מ"ב</b>: יתפלל שוב בתנאי נדבה.</div>
+</figure>
 <h2>➕ ד. תשלומין שאינם משלימים</h2>
 <table class="stack">
 <thead><tr><th>מקרה</th><th>הדין</th></tr></thead>
@@ -834,6 +1188,19 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>מתי אין תשלומין?</span></figcaption>
+<div class="fc-q">תפילות שאי אפשר להשלים</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוספות</span><span class="fc-view">מוסף – אין</span><span class="fc-why">כנגד הקרבן – עבר זמנו בטל קרבנו</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רשב"א</span><span class="fc-view">מוסף – אין</span><span class="fc-why">תפילה של מאורע היום</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🕍 נעילה ביוה"כ</span></div>
+<div class="fc-res ca"><b>משלימים</b><span class="fc-s">פמ"ג – אינה כנגד קרבן</span></div>
+<div class="fc-res cb"><b>אין</b><span class="fc-s">ר' עובדיה – מיוחדת ליוה"כ</span></div>
+<div class="fc-case"><span>🌑 שכח "יעלה ויבוא" במנחה של ר"ח</span></div>
+<div class="fc-res cc all"><b>יחזור ויתנה נדבה</b><span class="fc-s">ר' יונה ופוסקים; רבנו יהודה: אין טעם</span></div>
+<div class="fc-case"><span>😠 הזיד בשאט נפש</span></div>
+<div class="fc-res cb all"><b>אין תשלומין</b>; טרוד/חשב שיספיק – <b>משלים</b><span class="fc-s">רמ"ה, ב"י, ערוה"ש</span></div>
+</div>
+</figure>
 <h2>⚠️ ה. איזו "טעות" מזכה בתשלומין?</h2>
 <ul>
 <li>📜 טעה – משלים; <b>הזיד</b> – לא. ופטור (אונן, עוסק במצווה) – אין מה להשלים.</li>
@@ -879,6 +1246,21 @@ article{margin-inline:auto}
 </table>
 <div class="note">💡 <b>צל"ח:</b> ייתכן שבית הכנסת כשהציבור עדיין שם (אף שסיימו) עדיף על מניין במקום אחר!</div>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>בית הכנסת או הציבור?</span></figcaption>
+<div class="fc-q">יחיד בבית הכנסת – או מניין מחוץ לבית הכנסת?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוספות · טור</span><span class="fc-view">רק בגלל הציבור</span><span class="fc-why">בית כנסת ריק – אין ערך</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 מאירי</span><span class="fc-view">מקום שהכוונה מצויה</span><span class="fc-why">אבל הציבור מעלה גם בלי כוונה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 רש"י · רמב"ם · שו"ע</span><span class="fc-view">מקום תפילת הציבור</span><span class="fc-why">נשמעת בכל עת – גם כשאינם שם</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🕍 יחיד בבית הכנסת אחרי שהציבור סיים</span></div>
+<div class="fc-res ca"><b>אין מעלה</b></div>
+<div class="fc-res cb"><b>מעלה כלשהי</b></div>
+<div class="fc-res cc"><b>יש מעלה</b></div>
+<div class="fc-case"><span>🏠 מניין בבית מול יחיד בביכ"נ</span></div>
+<div class="fc-res ca"><b>מניין</b></div>
+<div class="fc-res cb"><b>מניין</b></div>
+<div class="fc-res cc"><b>מניין</b> עדיף (מגן גיבורים)</div>
+</div>
+<span class="fc-link">צל"ח: בית הכנסת כשהציבור עדיין שם – אולי עדיף על מניין במקום אחר</span>
+</figure>
 <h2>⏰ ב. "עת רצון" – תפילה במקביל לציבור</h2>
 <ul>
 <li>📜 <b>ע"ז (ד ע"ב):</b> רב יוסף – לא יתפלל מוסף של ר"ה ביחיד בשלוש שעות ראשונות, שמא יעיינו בדינו; ושחרית? "כיוון דאיכא צבורא דקא מצלו – לא קא מדחי".</li>
@@ -898,6 +1280,18 @@ article{margin-inline:auto}
 <li>🕯️ <b>איחר בשבת – הציבור במוסף:</b> <b>באר יצחק</b> – מוסף עם הציבור; <b>אגרות משה</b> – שחרית קודם (ראו בהרחבות). <b>גרשז"א:</b> תפילה בבית במקביל לציבור – עדיפה על ביכ"נ ביחיד.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>תפילה שונה במקביל לציבור</span></figcaption>
+<div class="fc-q">הציבור מתפלל ערבית – ואני עוד במנחה<small>"בשעה שהציבור מתפללים" – עת רצון</small></div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 מג"א</span><span class="fc-view">אין מעלה</span><span class="fc-why">תפילה אחרת – לכל היותר "בשעה שמתפללים"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ט"ז</span><span class="fc-view">מנחה במקביל לק"ש שלהם</span><span class="fc-why">קבלת עול משותפת</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 פמ"ג · מ"ב</span><span class="fc-view">יש מעלה</span><span class="fc-why">העומד עמם משתתף בתפילתם</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌆 מנחה בזמן שהציבור בערבית (יש ערבית מאוחרת)</span></div>
+<div class="fc-res ca"><b>ימתין</b></div>
+<div class="fc-res cb"><b>מנחה עכשיו</b></div>
+<div class="fc-res cc"><b>מנחה עכשיו</b>, ערבית עם הבא</div>
+<div class="fc-case"><span>🕯️ איחר בשבת – הציבור במוסף</span></div>
+<div class="fc-res cc all"><b>באר יצחק</b>: מוסף עם הציבור · <b>אג"מ</b>: שחרית קודם</div>
+</div>
+</figure>
 <h2>💪 ג. "לא יכילנא" – כמה לטרוח?</h2>
 <ul>
 <li>📘 <b>רמב"ם (ח, א):</b> "<b>יכול</b>" להתפלל עם הציבור – לא יתפלל ביחיד. <b>רש"י, מג"א:</b> רב נחמן – <b>תש כוחו</b>, לא חולה ⇐ הרף נמוך.</li>
@@ -915,6 +1309,19 @@ article{margin-inline:auto}
 <li>🙅 <b>"טריחא לי מילתא":</b> <b>סמ"ג</b> – אינו רוצה להטריח את הציבור. <b>מג"א:</b> אין חובה להביא מניין, ואין להטריחם.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>לעבור על מצווה בשביל מניין</span></figcaption>
+<div class="fc-q">ר' אליעזר שחרר עבדו להשלים עשרה – "מצווה דרבים"</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רמב"ן · רא"ש</span><span class="fc-view">מותר – ליצור מניין</span><span class="fc-why">לצורך מותר; מצווה של רבים</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 רש"י · חוות יאיר</span><span class="fc-view">רק בשביל קדיש וקדושה</span><span class="fc-why">לא כדי להצטרף למניין קיים</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🔟 אין מניין בלעדיו – לעשות שבות</span></div>
+<div class="fc-res ca"><b>מותר</b></div>
+<div class="fc-res cb"><b>מותר</b></div>
+<div class="fc-case"><span>🚣 להצטרף למניין קיים – שבות דשבות</span></div>
+<div class="fc-res ca"><b>לא</b></div>
+<div class="fc-res cb"><b>לא</b><span class="fc-s">חוות יאיר</span></div>
+</div>
+<div class="fc-hal">"ישתדל" (שו"ע צ, ט) – השתדלות רצינית: ד' מילין לפניו (טור); אג"מ – אך לא מוחלטת.</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🕍 שו"ע – יש ערך בבית הכנסת גם ביחיד; אבל מניין עדיף.</li>
@@ -955,12 +1362,32 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>להקדים את הציבור כדי להספיק לקדושה</span></figcaption>
+<div class="fc-q">מתפלל לאט – מתחיל מעט לפני הציבור<small>ר' יוחנן: אסור להקדים תפילתו לתפילת הציבור</small></div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תר"י · פרי תבואה · ר' עובדיה</span><span class="fc-view">מותר – ונחשב ציבור</span><span class="fc-why">האיסור – לבטל מעלת הציבור; כאן עומד עמם</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 אורחות חיים</span><span class="fc-view">אסור – כבוד הציבור</span><span class="fc-why">אולי נחשב ציבור</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 מעשה רקח · עמודי אש</span><span class="fc-view">אסור</span><span class="fc-why">וגם אינו תפילה בציבור</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>⏱️ מתחיל שתי דקות לפני הציבור</span></div>
+<div class="fc-res ca"><b>מותר</b></div>
+<div class="fc-res cb"><b>אסור</b></div>
+<div class="fc-res cc"><b>אסור</b></div>
+</div>
+<div class="fc-hal"><b>אג"מ</b>: להתפלל כמה שיותר במקביל; החלק שבמקביל נחשב ציבור.</div>
+</figure>
 <h2>🔟 ב. מניין או רוב מניין?</h2>
 <ul>
 <li>📗 <b>אגרות משה (א, כח–ל):</b> מעלת ציבור – רק כש<b>כל העשרה</b> מתפללים; אין "רובו ככולו" בשיעור ומספר. (קדיש וקדושה – שאלה אחרת: האם יש ציבור <b>חייב</b>; שם המיעוט בטל לרוב.)</li>
 <li>📗 <b>יחוה דעת (ה, ז):</b> חולק – די ברוב (על פי הרמב"ם; ראו בהרחבות).</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>עשרה מתפללים – או רוב?</span></figcaption>
+<div class="fc-q">מה אם רק שבעה מתוך העשרה מתפללים?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 אגרות משה</span><span class="fc-view">צריך עשרה</span><span class="fc-why">אין "רובו ככולו" במספר</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 יחוה דעת</span><span class="fc-view">די ברוב</span><span class="fc-why">על פי הרמב"ם</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>👥 שבעה מתפללים, שלושה כבר התפללו</span></div>
+<div class="fc-res ca"><b>אין תפילה בציבור</b> (קדיש וקדושה – כן)</div>
+<div class="fc-res cb"><b>תפילה בציבור</b></div>
+</div>
+</figure>
 <h2>🧱 ג. איך מצטרפים למניין?</h2>
 <ul>
 <li>📜 <b>פסחים (פה ע"ב):</b> ריב"ל – "<b>אפילו מחיצה של ברזל אינה מפסקת בין ישראל לאביהם שבשמים</b>". <b>סוטה (לח ע"ב)</b> – הלכה כמותו. אבל <b>עירובין (צב ע"ב):</b> שתי חצרות שנפרצו – מצטרפים רק אם תשעה בגדולה ואחד בקטנה.</li>
@@ -979,6 +1406,18 @@ article{margin-inline:auto}
 <li>⚖️ <b>שו"ע (נה, יט):</b> כתירוץ א (מ"ב: חידוש שהש"ץ בתיבה מצטרף; העומד על המפתן מצרף פנים וחוץ). <b>(נה, יד):</b> המראה פניו בחלון – מצטרף. <b>שכנה"ג:</b> רק כשיש קשר בין המקומות; <b>ערוה"ש:</b> מחיצה בתוך מקום אחד ≠ רשות אחרת, ורק אחד לעשרה; <b>פרי חדש, מ"ב:</b> תוספות ועירובין – כשאינם רואים; רואים – מצטרפים.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>"מחיצה של ברזל אינה מפסקת"</span></figcaption>
+<div class="fc-q">עומד מחוץ לחדר – מצטרף למניין?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רש"י</span><span class="fc-view">משלים את העשרה</span><span class="fc-why">שני צדי המחיצה יוצרים "עדת אל"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות · שו"ע</span><span class="fc-view">שותף – אינו משלים</span><span class="fc-why">רק אחרי שיש עשרה במקום אחד</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 רשב"א · מ"ב</span><span class="fc-view">רואים – מצטרפים</span><span class="fc-why">כבזימון (רשב"ש, בה"ל חולקים)</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🚪 תשעה בפנים, אחד בחדר סמוך שרואה</span></div>
+<div class="fc-res ca"><b>מצטרף</b></div>
+<div class="fc-res cb"><b>אינו מצטרף</b></div>
+<div class="fc-res cc"><b>מצטרף</b></div>
+<div class="fc-case"><span>🪟 מראה פניו בחלון</span></div>
+<div class="fc-res cc all"><b>מצטרף</b><span class="fc-s">שו"ע נה, יד</span></div>
+</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🙇 המאחר – רק אם יסיים לפני קדושה/מודים.</li>
@@ -1015,6 +1454,16 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>למה חוזרים כשכולם בקיאים?</span></figcaption>
+<div class="fc-q">הש"ץ מוציא רק את שאינם בקיאים – ואם כולם בקיאים?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">"לא פלוג"</span><span class="fc-why">אם נבחר מתי – נבטל גם בצורך</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש</span><span class="fc-view">קדושה ומודים</span><span class="fc-why">תוקנו – אי אפשר לוותר</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 בן איש חי (האר"י)</span><span class="fc-view">משמעות קבלית</span><span class="fc-why">עומדת בפני עצמה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>⏩ מניין שכולו בקיאים – "הייכע קדושה"</span></div>
+<div class="fc-res ca"><b>חוזרים</b> – לא פלוג</div>
+<div class="fc-res cb"><b>די בקדושה</b> (כרב האי)</div>
+<div class="fc-res cc"><b>חזרה מלאה</b></div>
+</div>
+</figure>
 <h2>🧩 ב. השלמה בשמיעה מהש"ץ</h2>
 <ul>
 <li>📜 <b>ברכות (כט ע"א); בה"ג; שו"ע:</b> שכח הזכרה המחייבת חזרה ("יעלה ויבוא") – ישמע מהש"ץ מתחילה ועד סוף. <b>תוספות:</b> כבר התפלל את עיקר התפילה – לכן גם בקי.</li>
@@ -1022,6 +1471,15 @@ article{margin-inline:auto}
 <li>📗 <b>ברכי יוסף:</b> גם במקום תשלומין (ומאוחרים צמצמו בערבית, שהיא רשות).</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>שכח "יעלה ויבוא" – לשמוע מהש"ץ</span></figcaption>
+<div class="fc-q">במקום לחזור ולהתפלל – לשמוע את החזרה מתחילה ועד סוף</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 בה"ג · שו"ע</span><span class="fc-view">יוצא</span><span class="fc-why">כבר התפלל עיקר התפילה – גם בקי</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 מהרש"ל · ב"ח · מ"ב</span><span class="fc-view">עדיף לא לסמוך</span><span class="fc-why">צריך לכוון לכל מילה</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌑 שכח יעלה ויבוא בר"ח – שומע מהש"ץ</span></div>
+<div class="fc-res ca"><b>יצא</b></div>
+<div class="fc-res cb"><b>יתפלל שוב</b></div>
+</div>
+</figure>
 <h2>🤝 ג. תפילה עם הש"ץ – תפילה בציבור?</h2>
 <table class="stack">
 <thead><tr><th>ראיה</th><th>אגרות משה – לא</th><th>הצד השני</th></tr></thead>
@@ -1036,6 +1494,16 @@ article{margin-inline:auto}
 <li>📕 <b>אגרות משה:</b> אם כך – למה הרמב"ם והרא"ש כתבו תשובות חלשות? ולמה לא נתפלל תמיד עם הש"ץ? (<b>אשל אברהם</b> מבוטשאטש דוחה את ראייתו מהמאחר.)</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>תפילה עם הש"ץ – תפילה בציבור?</span></figcaption>
+<div class="fc-q">מתפלל מילה במילה עם הש"ץ בחזרה</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 אגרות משה</span><span class="fc-view">לא</span><span class="fc-why">רמ"א: המאחר יתחיל רק אחרי "האל הקדוש"</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רמב"ם · פמ"ג · מ"ב</span><span class="fc-view">כן</span><span class="fc-why">מתפלל עם הש"ץ</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 חת"ס · גרי"ד</span><span class="fc-view">תפילת הציבור</span><span class="fc-why">החזרה – עיקר תפילת הציבור</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>⏰ איחר – מתחיל עם הש"ץ</span></div>
+<div class="fc-res ca"><b>רק אחרי האל הקדוש</b></div>
+<div class="fc-res cb"><b>מילה במילה מההתחלה</b></div>
+<div class="fc-res cc"><b>מילה במילה</b></div>
+</div>
+</figure>
 <h2>⚡ ד. "הייכע קדושה" – איך מקצרים?</h2>
 <table class="stack">
 <thead><tr><th>שיטה</th><th>תפילת היחיד</th><th>הש"ץ בקול</th></tr></thead>
@@ -1099,6 +1567,21 @@ article{margin-inline:auto}
 </table>
 <div class="note">⚖️ <b>שו"ע:</b> הציבור אינם אומרים "נקדש", אבל המתפלל במקביל לש"ץ – אומר הכל. <b>רמ"א:</b> לכתחילה לא להתחיל עם הש"ץ – <b>מג"א:</b> לא לערב קדושת ציבור באמצע לחש. <b>מג"א, רע"א – המקובלים:</b> כל הציבור יאמרו הכל. <b>שו"ע הרב:</b> לכתחילה – הש"ץ לבד; אין איסור בלחש; ועל פי הקבלה – יחד.</div>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>מי אומר "נקדש"?</span></figcaption>
+<div class="fc-q">המתפלל עם הש"ץ – אומר את כל הקדושה, או רק עונה?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוספות · רי"ף · תר"י</span><span class="fc-view">אומר הכל</span><span class="fc-why">תפילתו אינה תפילת יחיד</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם (מרכבת המשנה)</span><span class="fc-view">רק הפסוקים</span><span class="fc-why">רק הש"ץ קורא</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 רש"י (הגרי"ד)</span><span class="fc-view">אומר</span><span class="fc-why">קדושה – מהות חלק מהעמידה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>👥 הציבור שאינו מתפלל עם הש"ץ – "נקדש"</span></div>
+<div class="fc-res ca"><b>לא אומרים</b></div>
+<div class="fc-res cb"><b>לא אומרים</b></div>
+<div class="fc-res cc"><b>לא אומרים</b></div>
+<div class="fc-case"><span>🙏 המתפלל מילה במילה עם הש"ץ</span></div>
+<div class="fc-res ca"><b>אומר הכל</b></div>
+<div class="fc-res cb"><b>רק פסוקים</b></div>
+<div class="fc-res cc"><b>אומר הכל</b></div>
+</div>
+<div class="fc-hal"><b>שו"ע</b>: הציבור לא אומרים "נקדש"; המתפלל עם הש"ץ – אומר. <b>מג"א, רע"א</b> בשם המקובלים: כל הציבור יאמרו הכל.</div>
+</figure>
 <h2>✨ ג. שלוש הקדושות</h2>
 <table class="stack">
 <thead><tr><th>שאלה</th><th>הדין</th></tr></thead>
@@ -1110,6 +1593,17 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>קדושת יוצר וסדרא – ביחיד?</span></figcaption>
+<div class="fc-q">אומר "קדוש קדוש קדוש" בברכת יוצר – בלי מניין</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רמב"ם · רשב"א</span><span class="fc-view">לא</span><span class="fc-why">דבר שבקדושה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רא"ש · שו"ע</span><span class="fc-view">כן</span><span class="fc-why">סיפור דברי המלאכים – לא "ונקדשתי"</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧍 יחיד – קדושת יוצר</span></div>
+<div class="fc-res ca"><b>ידלג</b></div>
+<div class="fc-res cb"><b>אומר</b></div>
+<div class="fc-case"><span>🙇 באמצע לחש – לענות לקדושה של מניין אחר</span></div>
+<div class="fc-res cc all"><b>לא</b> – הקדושות שונות (רשב"א); מוסף בזמן שחרית – שו"ע: לא, רמ"א: כן</div>
+</div>
+</figure>
 <h2>🕯️ ד. קדיש יתום</h2>
 <ul>
 <li>📗 <b>רמ"א (קלב, ב) על פי מהרי"ל:</b> שלושה סוגים – (א) קדישי הש"ץ בתפילה; (ב) אחרי <b>עלינו</b> – ליתומים, ואם אין – מי שאין לו אב ואם (ואף מי שיש לו); (ג) אחרי פיטום הקטורת ושיר של יום – ליתומים, אין הכרח.</li>
@@ -1119,6 +1613,15 @@ article{margin-inline:auto}
 <li>💡 הקדיש מגדיל את שמו – ומתוך מעשי הבן מתקדש השם שהאב יצר; אבל אם הכוונה <b>רק</b> לנפטר – לא קידש כלל. <b>שלמת חיים (הרב זוננפלד):</b> כוונה להועיל להוריו – גם היא מצווה: <b>כיבוד אב ואם</b>.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>קדיש יתום – לכוון לנפטר?</span></figcaption>
+<div class="fc-q">אומר קדיש כדי להועיל לנשמת אביו</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 יד אליהו</span><span class="fc-view">רק להלל את ה'</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 כף החיים · שלמת חיים</span><span class="fc-view">מותר לכוון לנפטר</span><span class="fc-why">תוספות: כשאינו מתנה; כיבוד אב ואם</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🕯️ "לעילוי נשמת..." לפני הקדיש</span></div>
+<div class="fc-res ca"><b>לא</b></div>
+<div class="fc-res cb"><b>ראוי לציין</b></div>
+</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🔟 קדושה רק בעשרה; הלכה כריב"ל – המאחר ממתין לקדושה.</li>
@@ -1154,6 +1657,17 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>ברכת כהנים – עיקרה במקדש?</span></figcaption>
+<div class="fc-q">במקדש – שם המפורש וידיים מעל הראש. ובגבולין?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ראב"ד</span><span class="fc-view">העיקר במקדש</span><span class="fc-why">בגבולין – משנית</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">אין היררכיה</span><span class="fc-why">מפרט בהלכות תפילה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 מור וקציעה</span><span class="fc-view">בגבולין – דרבנן</span><span class="fc-why">רוב הפוסקים חולקים</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🌍 לבטל נשיאת כפיים יומית בחו"ל</span></div>
+<div class="fc-res ca"><b>קל יותר לוותר</b></div>
+<div class="fc-res cb"><b>קשה להצדיק</b></div>
+<div class="fc-res cc"><b>דרבנן – אפשר</b></div>
+</div>
+<div class="fc-hal"><b>מהרי"ל</b>: טבילה לקרי, טרחת הציבור, נכרים. <b>רמ"א</b>: אין שמחה בחו"ל. <b>שו"ע</b> – לא נוח לו בביטול.</div>
+</figure>
 <h2>🌍 ב. נשיאת כפיים בחוץ לארץ</h2>
 <ul>
 <li>📗 <b>מהרי"ל:</b> (א) נהגו לטבול לקרי – לא תמיד אפשרי; (ב) לא לעכב את הציבור מעבודה ותורה; (ג) הברכה לישראל בלבד – קשה למנוע נוכחות נכרים. ופוסקים מוסיפים: לראב"ד העיקר במקדש – קל יותר לוותר.</li>
@@ -1192,6 +1706,34 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>ברכת כהנים – עבודת מקדש?</span></figcaption>
+<div class="fc-q">"מוקשת לעבודה" – רק מאפיינים משותפים, או עבודה ממש?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📘 רמב"ם · תוספות · מג"א</span><span class="fc-view">כעבודה</span><span class="fc-why">נטילה כקידוש ידיים; שכרות כעבודה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 מסורה ברש"י · ר' אברהם בן הרמב"ם</span><span class="fc-view">רק נקיות</span><span class="fc-why">נטל בבוקר – אינו צריך שוב</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>💧 נטל ידיו בבוקר – לפני הדוכן</span></div>
+<div class="fc-res ca"><b>נוטל שוב</b> – עד הפרק</div>
+<div class="fc-res cb"><b>אין צורך</b></div>
+<div class="fc-case"><span>🍷 כהן ששתה רביעית יין</span></div>
+<div class="fc-res ca"><b>אינו עולה</b> – כעבודה</div>
+<div class="fc-res cb"><b>כנזיר</b> – תלוי</div>
+</div>
+<div class="fc-hal"><b>שו"ע</b>: נוטלים שנית ולא מברכים. <b>נו"ב</b>: נטל שחרית עד הקשרים – עד הפרק ויברך.</div>
+</figure>
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>נשיאת כפיים במנחה של תענית</span></figcaption>
+<div class="fc-q">ר' יוסי: לא במנחה (שכרות) – אבל סמוך לשקיעה נוהגים לישא</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוספות</span><span class="fc-view">לא במנחה גדולה</span><span class="fc-why">קטנה – כן</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">רק ביום בלי נעילה</span><span class="fc-why">"הואיל וסמוכה לשקיעה"</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 חזו"א</span><span class="fc-view">גם במנחה גדולה</span><span class="fc-why">ובדיעבד – לא ירדו</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🕐 מנחה גדולה בי"ז בתמוז</span></div>
+<div class="fc-res ca"><b>לא</b></div>
+<div class="fc-res cb"><b>לא</b> – לא סמוכה</div>
+<div class="fc-res cc"><b>נושאים</b></div>
+<div class="fc-case"><span>🌇 מנחה סמוך לשקיעה בתענית ציבור</span></div>
+<div class="fc-res ca"><b>נושאים</b></div>
+<div class="fc-res cb"><b>נושאים</b></div>
+<div class="fc-res cc"><b>נושאים</b></div>
+</div>
+<div class="fc-hal"><b>לבוש, מחצה"ש, שבט הלוי, גרשז"א</b>: לא במנחה גדולה.</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🏛️ ראב"ד – העיקר במקדש; רמב"ם – אין היררכיה.</li>
@@ -1231,6 +1773,16 @@ article{margin-inline:auto}
 </table>
 <div class="note">❓ <b>למה המתברך צריך להתרכז – הרי הוא סביל?</b> <b>ריטב"א (סוכה לא ע"ב):</b> אין חיוב על ישראל – מצוות הכהן בלבד. <b>חרדים:</b> ישראל "נמי בכלל המצווה". <b>יהודה יעלה:</b> אין מחלוקת – לישראל חובה <b>לסייע</b> לכהן לקיים מצוותו.</div>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>למה לא להביט בכהנים?</span></figcaption>
+<div class="fc-q">אסור להביט בכהנים בשעת הברכה – למה?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רש"י</span><span class="fc-view">השכינה – עיניו כהות</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 תוספות · רמב"ם · שו"ע</span><span class="fc-view">היסח הדעת</span><span class="fc-why">כהות עיניים – רק במקדש</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 זוהר</span><span class="fc-view">חוצפה כלפי שמיא</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>👁️ מבט רגעי</span></div>
+<div class="fc-res ca"><b>אסור</b></div>
+<div class="fc-res cb"><b>אין פגם</b> (מ"ב)</div>
+<div class="fc-res cc"><b>אסור</b></div>
+</div>
+</figure>
 <h2>🗣️ ג. "אמור להם" – כאדם האומר לחברו</h2>
 <ul>
 <li>📜 <b>סוטה (לח ע"א):</b> (א) <b>בקול רם</b> – תוספות: אף שהקב"ה פועל את הברכה; (ב) <b>פנים כנגד פנים</b>, לא עורף.</li>
@@ -1248,6 +1800,16 @@ article{margin-inline:auto}
 <li>❤️ "<b>לברך את עמו ישראל באהבה</b>": <b>באר שבע</b> – "אמור להם" – לא כחפצא, אלא חיבור בין מברך למתברך. <b>מג"א (זוהר):</b> כהן שאינו אוהב מישהו בציבור – לא ישא כפיו שם.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>ברכת המצווה – לאן פונים?</span></figcaption>
+<div class="fc-q">הכהן מברך "אשר קדשנו... לברך את עמו ישראל" – לפני שפונה לעם, או אחרי?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 מאירי · שו"ע</span><span class="fc-view">פונים אל העם</span><span class="fc-why">המתברכים חלק מהמצווה – עובר לעשייתן</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📘 רמב"ם</span><span class="fc-view">לארון, ואז לעם</span><span class="fc-why">הכהן רק צינור</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 ברכי יוסף · פרי חדש</span><span class="fc-view">מסתובבים באמצע</span><span class="fc-why">פשרה – התקבל</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🙌 מנהג רוב הקהילות</span></div>
+<div class="fc-res ca">—</div>
+<div class="fc-res cb">—</div>
+<div class="fc-res cc"><b>מסתובבים באמצע הברכה</b></div>
+</div>
+</figure>
 <h2>🚫 ד. ישראל שעולה לדוכן?</h2>
 <ul>
 <li>📜 <b>כתובות (כד ע"ב):</b> זר שנושא כפיו – עובר בעשה. אבל <b>שבת (קיח ע"ב):</b> ר' יוסי – אילו אמרו לי חבריי עלה לדוכן – הייתי עולה. <b>ר"י:</b> מותר, ובלבד שלא יברך (לבטלה).</li>
@@ -1263,6 +1825,16 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>ישראל שעולה לדוכן</span></figcaption>
+<div class="fc-q">זר שנושא כפיו – עובר בעשה. ור' יוסי: "הייתי עולה"?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רמ"א</span><span class="fc-view">עם הכהנים – לא עובר</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ב"ח</span><span class="fc-view">מברך בלי נשיאת כפיים</span><span class="fc-why">שינוי</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 מגן גיבורים · כה"ח · מ"ב</span><span class="fc-view">בלי כוונה לברכת כהנים</span><span class="fc-why">מצוות צריכות כוונה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧍 ישראל אומר "יברכך" לבנו בליל שבת</span></div>
+<div class="fc-res ca"><b>מותר</b> – לבד, אבל לא כנשיאת כפיים</div>
+<div class="fc-res cb"><b>מותר</b> – בלי נשיאת כפיים</div>
+<div class="fc-res cc"><b>מותר</b> – אינו מכוון לברכת כהנים</div>
+</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>🩹 בעל מום – פסול רק אם מסיח דעת; "דש בעירו" – כשר.</li>
@@ -1300,6 +1872,24 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>קריאת התורה – לקרוא, לשמוע או חובת ציבור?</span></figcaption>
+<div class="fc-q">על מי מוטלת חובת קריאת התורה, ומה היא?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 ראב"ן · תוספות</span><span class="fc-view">כל יחיד לקרוא</span><span class="fc-why">הקורא מוציא את השומעים</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 מאירי · בה"ל · אג"מ</span><span class="fc-view">כל יחיד לשמוע</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📘 רמב"ן · ריטב"א · הגר"מ</span><span class="fc-view">הציבור יקרא וישמיע</span><span class="fc-why">חובת ציבור</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧑‍🦯 סומא</span></div>
+<div class="fc-res ca"><b>פטור</b> – אינו יכול לקרוא</div>
+<div class="fc-res cb"><b>חייב לשמוע</b></div>
+<div class="fc-res cc"><b>חלק מהציבור</b></div>
+<div class="fc-case"><span>🔇 בעל קורא שהכריז שאינו מכוון להוציא</span></div>
+<div class="fc-res ca"><b>לא יצאו</b></div>
+<div class="fc-res cb"><b>לא יצאו</b></div>
+<div class="fc-res cc"><b>יצאו</b> – הציבור קרא</div>
+<div class="fc-case"><span>👦 קטן קורא בתורה</span></div>
+<div class="fc-res ca"><b>לא מוציא</b></div>
+<div class="fc-res cb"><b>כשר</b> – העיקר שישמעו</div>
+<div class="fc-res cc"><b>כשר</b></div>
+</div>
+</figure>
 <h2>🧑‍🤝‍🧑 ג. האם היחיד חייב להצטרף?</h2>
 <ul>
 <li>📗 <b>צפנת פענח:</b> אם יש קריאה בקהילה – אין חובה על כל יחיד; אבל אם הציבור לא התכנס (מת הנשיא) – חובה ליצור ציבור. (<b>גרשז"א</b> – להפך; ראו בהרחבות.)</li>
@@ -1327,12 +1917,35 @@ article{margin-inline:auto}
 <li>📕 <b>בה"ל מגביל:</b> (א) שניים מקרא בשעת הקריאה (אור זרוע, תה"ד) – רק כשיש עשרה מאזינים; (ב) ישן – אינו מצטרף (פמ"ג הסתפק); (ג) <b>שבלי הלקט</b> דוחה את התוספות; וכל ההיתר – רק במי שכבר שמע; מי שלא – חייב להאזין (וכך אגרות משה).</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>ללמוד בשעת קריאת התורה</span></figcaption>
+<div class="fc-q">רב ששת היה הופך פניו ולומד בשעת הקריאה</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 בה"ג · תוספות</span><span class="fc-view">אין חובה להקשיב</span><span class="fc-why">אם יש עשרה ששומעים / אינו מפריע</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 רי"ף · ראבי"ה</span><span class="fc-view">רב ששת היה פטור</span><span class="fc-why">תורתו אומנותו / כבר קרא שמו"ת</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 בה"ל · אג"מ</span><span class="fc-view">מי שלא שמע – חייב להאזין</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>📚 לומד גמרא בזמן הקריאה, עשרה אחרים מאזינים</span></div>
+<div class="fc-res ca"><b>מותר</b></div>
+<div class="fc-res cb"><b>רק לתלמיד חכם</b></div>
+<div class="fc-res cc"><b>אסור</b> – אם לא שמע</div>
+<div class="fc-case"><span>📖 קורא שניים מקרא בשעת הקריאה</span></div>
+<div class="fc-res ca"><b>מותר</b></div>
+<div class="fc-res cb"><b>מותר</b></div>
+<div class="fc-res cc"><b>רק כשיש עשרה מאזינים</b></div>
+</div>
+</figure>
 <h2>⏰ ה. קריאה מאוחרת והשלמה</h2>
 <ul>
 <li>📘 <b>רמב"ם:</b> בשחרית; <b>שו"ע</b> השמיט. <b>מ"ב:</b> לכתחילה להקדים, בדיעבד – כל היום (חת"ס, הגר"ח עשו כך – לא לקבע).</li>
 <li>❓ <b>לא קראו ביום שני – יקראו בשלישי?</b> <b>עטרת זקנים:</b> כן – שלא יעברו שלושה ימים. <b>גורן דוד, רוב הפוסקים:</b> לא – הקריאה של שני היא של כלל ישראל יחד.</li>
 </ul>
 
+<figure class="fc" data-fc="3"><figcaption class="fc-cap"><b>תרשים 3</b><span>לא קראו ביום שני – יקראו בשלישי?</span></figcaption>
+<div class="fc-q">קריאה שהוחמצה – משלימים למחרת?</div>
+<div class="fc-fork" style="--n:2"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 עטרת זקנים</span><span class="fc-view">כן</span><span class="fc-why">שלא יעברו שלושה ימים</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 גורן דוד · רוב הפוסקים</span><span class="fc-view">לא</span><span class="fc-why">הקריאה של שני – של כלל ישראל יחד</span></div></div></div>
+<div class="fc-nm" style="--n:2"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>📅 לא היה ספר תורה ביום שני</span></div>
+<div class="fc-res ca"><b>קוראים בשלישי</b></div>
+<div class="fc-res cb"><b>לא</b></div>
+</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>📜 משה – שמיעה; עזרא – הבנה (גרי"ד).</li>
@@ -1388,6 +2001,18 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>שניים מקרא ואחד תרגום – למה ועד מתי?</span></figcaption>
+<div class="fc-q">"לעולם ישלים אדם פרשיותיו עם הציבור"</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 תוספות · רמב"ם</span><span class="fc-view">עד שבת</span><span class="fc-why">ממנחת שבת הקודמת; חובה שבועית</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 כלבו</span><span class="fc-view">עד יום שלישי</span><span class="fc-why">כהבדלה</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 אבודרהם · רבנו שמחה</span><span class="fc-view">עד שמחת תורה</span><span class="fc-why">לא אחרי סיום התורה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>📅 לא הספיק בשבת – קורא ביום ראשון</span></div>
+<div class="fc-res ca"><b>איחר</b></div>
+<div class="fc-res cb"><b>עדיין בזמן</b></div>
+<div class="fc-res cc"><b>עדיין בזמן</b></div>
+<div class="fc-case"><span>🎉 מועדים והפטרות</span></div>
+<div class="fc-res cc all"><b>שו"ע</b>: אין חובה במועדים · <b>רמ"א</b>: אין חובה בהפטרות – ונהגו</div>
+</div>
+</figure>
 <h2>🔁 ג. חובת הציבור להשלים</h2>
 <ul>
 <li>📗 <b>אור זרוע:</b> קהילה שביטלה את הקריאה – משלימים בשבת הבאה. אין "פרשת שבוע" קבועה – רק הפרשה שרוב ישראל קוראים.</li>
@@ -1407,6 +2032,21 @@ article{margin-inline:auto}
 <li>🚫 <b>לא היה מניין:</b> <b>שערי אפרים</b> – לא חלה חובה, אינם משלימים. <b>שבות יעקב</b> – משלימים (אבל אם מתבטל תדיר – לא). <b>חיד"א</b> – עיקר הציבור קרא – פטורים; לא התכנס – משלימים. <b>במנחה של אותה שבת?</b> חיד"א – לא; <b>דגול מרבבה, מ"ב</b> – כן.</li>
 </ul>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>קריאה שבוטלה – כמה משלימים?</span></figcaption>
+<div class="fc-q">הקהילה לא קראה בשבת – בשבת הבאה קוראים גם את הפרשה הקודמת?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 אור זרוע · רמ"א</span><span class="fc-view">משלימים</span><span class="fc-why">אין "פרשת שבוע" קבועה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📕 מהר"ם מינץ</span><span class="fc-view">רק פרשה אחת, מאותו חומש</span><span class="fc-why">יש פרשת השבוע; טורח ציבור</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 אליה רבה · ערוה"ש</span><span class="fc-view">משלימים הכל</span><span class="fc-why">מה לי שתיים ומה לי שלוש</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>📜 החמיצו שתי פרשיות</span></div>
+<div class="fc-res ca"><b>שתיהן</b></div>
+<div class="fc-res cb"><b>רק אחת</b></div>
+<div class="fc-res cc"><b>שתיהן</b></div>
+<div class="fc-case"><span>📚 הפרשה שהוחמצה בחומש הקודם</span></div>
+<div class="fc-res ca"><b>משלימים</b></div>
+<div class="fc-res cb"><b>לא</b></div>
+<div class="fc-res cc"><b>משלימים</b> (פרי חדש)</div>
+</div>
+<div class="fc-hal">לא היה מניין – <b>שערי אפרים</b>: לא חלה חובה; <b>שבות יעקב</b>: משלימים. במנחה של אותה שבת – <b>דגמ"ר, מ"ב</b>: כן.</div>
+</figure>
 <h2>🔑 נקודות לזכור</h2>
 <ol>
 <li>📖 שניים מקרא ואחד תרגום – חובה (רמב"ם, שו"ע), בשבוע של הפרשה.</li>
@@ -1445,6 +2085,17 @@ article{margin-inline:auto}
 </table>
 <div class="note">💡 <b>איך העולה "מוציא" בלחש?</b> לפי התפיסה שהחובה היא שהציבור <b>יתאגד ומישהו יקרא</b> (יחידה 16) – העולה קורא (בשמיעה או בלחש), והחזן משמיע לעשרה. שתי חובות, שני מקורות (קושיית גרשז"א).</div>
 
+<figure class="fc" data-fc="1"><figcaption class="fc-cap"><b>תרשים 1</b><span>העולה שאינו יודע לקרוא</span></figcaption>
+<div class="fc-q">הבעל קורא קורא – ומה עושה העולה?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📗 רא"ש · שו"ע</span><span class="fc-view">קורא בלחש עם החזן</span><span class="fc-why">שלא תהיה ברכה לבטלה</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 ב"י (זוהר)</span><span class="fc-view">יוצא בשומע כעונה</span><span class="fc-why">אין שניים קוראים יחד</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📗 מנהג רומניא</span><span class="fc-view">חוזר אחרי החזן</span><span class="fc-why">אינם קוראים יחד</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🗣️ העולה שותק ומקשיב</span></div>
+<div class="fc-res ca"><b>חסר</b> – צריך לקרוא בלחש</div>
+<div class="fc-res cb"><b>יצא</b></div>
+<div class="fc-res cc"><b>חסר</b></div>
+</div>
+<div class="fc-hal"><b>רמ"א</b>: כל עוד הציבור שומע קול אחד – אין בעיה.</div>
+</figure>
 <h2>👁️ ג. סומא ובור</h2>
 <table class="stack">
 <thead><tr><th>שיטה</th><th>הדין</th><th>הטעם</th></tr></thead>
@@ -1457,6 +2108,21 @@ article{margin-inline:auto}
 </tbody>
 </table>
 
+<figure class="fc" data-fc="2"><figcaption class="fc-cap"><b>תרשים 2</b><span>סומא ובור – עולים לתורה?</span></figcaption>
+<div class="fc-q">מי שאינו יכול לקרוא בעצמו – יכול לעלות?</div>
+<div class="fc-fork" style="--n:3"><div class="fc-br"><div class="fc-op ca"><span class="fc-who">📕 רא"ש · שו"ע</span><span class="fc-view">לא</span><span class="fc-why">העולה חייב לקרוא</span></div></div><div class="fc-br"><div class="fc-op cb"><span class="fc-who">📗 מהרי"ל · רמ"א</span><span class="fc-view">כן</span><span class="fc-why">שומע כעונה; כך נהגו</span></div></div><div class="fc-br"><div class="fc-op cc"><span class="fc-who">📕 יעב"ץ</span><span class="fc-view">סומא – לא</span><span class="fc-why">אמירה בלי ראייה אינה קריאה</span></div></div></div>
+<div class="fc-nm" style="--n:3"><div class="fc-nmh">🔀 נפקא מינה</div>
+<div class="fc-case"><span>🧑‍🦯 סומא</span></div>
+<div class="fc-res ca"><b>לא עולה</b></div>
+<div class="fc-res cb"><b>עולה</b></div>
+<div class="fc-res cc"><b>לא עולה</b></div>
+<div class="fc-case"><span>📖 בור שאינו יודע לקרוא</span></div>
+<div class="fc-res ca"><b>לא עולה</b></div>
+<div class="fc-res cb"><b>עולה</b></div>
+<div class="fc-res cc"><b>עולה</b> בשומע כעונה</div>
+</div>
+<div class="fc-hal"><b>בה"ל</b>: כמהרי"ל – או רק כדי שלא יימנעו לעולם, ולכתחילה כרא"ש.</div>
+</figure>
 <h2>⚡ ד. מקרים</h2>
 <ul>
 <li>📿 <b>נקרא לתורה באמצע ק"ש:</b> <b>מנהיג</b> – יעלה ויקרא; <b>רשב"א, שו"ע</b> – לא יפסיק; <b>לבוש</b> – חולק; <b>אליה רבה</b> – יעלה וישמע, ויקרא בשומע כעונה!</li>
