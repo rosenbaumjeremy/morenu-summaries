@@ -162,7 +162,15 @@ article{margin-inline:auto}
 .pn{flex-wrap:wrap}.pn .home-l{font-size:14px}@media(max-width:700px){.pn{gap:6px}.pn a{padding:8px 9px;font-size:14px}}
 
 /* landing */
-.topics{max-width:980px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.topics{max-width:1280px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.topics .topic h2{font-size:clamp(22px,2.2vw,30px)}
+/* 4 across: topics in row 1, their charts underneath in row 2. Narrower: each pair of topics followed by their charts; phone: each chart card right after its topic */
+@media(max-width:1000px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.topics>:nth-child(1){order:1}.topics>:nth-child(2){order:2}.topics>:nth-child(5){order:3}.topics>:nth-child(6){order:4}
+.topics>:nth-child(3){order:5}.topics>:nth-child(4){order:6}.topics>:nth-child(7){order:7}.topics>:nth-child(8){order:8}}
+@media(max-width:600px){.topics{grid-template-columns:1fr}
+.topics>:nth-child(1){order:1}.topics>:nth-child(5){order:2}.topics>:nth-child(2){order:3}.topics>:nth-child(6){order:4}
+.topics>:nth-child(3){order:5}.topics>:nth-child(7){order:6}.topics>:nth-child(4){order:7}.topics>:nth-child(8){order:8}}
 .topic{display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
 a.topic:hover{border-color:var(--blue);transform:translateY(-2px)}
 a.topic:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
@@ -172,7 +180,7 @@ a.topic:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .topic .go{margin-top:auto;font:500 15px Heebo,sans-serif;color:var(--blue)}
 .topic.soon{opacity:.6;border-style:dashed}
 .topic.soon .go{color:inherit}
-.lnote{max-width:980px;margin:0 auto 40px;padding:0 max(4vw,16px);font-size:14px;opacity:.8}
+.lnote{max-width:1280px;margin:0 auto 40px;padding:0 max(4vw,16px);font-size:14px;opacity:.8}
 </style>
 </head>
 <body>
